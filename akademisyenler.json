@@ -1,0 +1,6303 @@
+{
+  "Mustafa Özgür Cingiz": {
+    "universite": "Bursa Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Doç. Dr.",
+    "openalex_id": "A5035629555",
+    "profil_alanlari": [
+      "Deep Learning",
+      "Large Language Models",
+      "Autonomous Agents",
+      "Bioinformatics",
+      "Software Engineering"
+    ],
+    "yayin_alanlari": [
+      "Gene Network Inference",
+      "Recommender Systems",
+      "Software Testing",
+      "Text Classification"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 2,
+        "2023": 1,
+        "2024": 2,
+        "2025": 1
+      },
+      "yillik_ortalama": 2.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://sayfam.btu.edu.tr/mustafa.cingiz",
+      "openalex_yazar": "https://openalex.org/A5035629555"
+    }
+  },
+  "Kubilay Demir": {
+    "universite": "Bursa Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Doç. Dr.",
+    "openalex_id": "A5008561661",
+    "profil_alanlari": [
+      "Image Processing",
+      "Artificial Intelligence",
+      "Reinforcement Learning",
+      "Robotics"
+    ],
+    "yayin_alanlari": [
+      "Smart Grids",
+      "Machine Learning for Agriculture",
+      "Network Security",
+      "Network Traffic Management",
+      "Unmanned Aerial Vehicles"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 2,
+        "2023": 0,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 1.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://sayfam.btu.edu.tr/kubilay.demir",
+      "openalex_yazar": "https://openalex.org/A5008561661"
+    }
+  },
+  "Turgay Tugay Bilgin": {
+    "universite": "Bursa Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5065952441",
+    "profil_alanlari": [
+      "Machine Learning",
+      "Intelligent Systems",
+      "Data Mining",
+      "Cognitive Computing"
+    ],
+    "yayin_alanlari": [
+      "Machine Learning",
+      "Feature Selection",
+      "Sentiment Analysis",
+      "Recommender Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 2,
+        "2023": 6,
+        "2024": 12,
+        "2025": 16
+      },
+      "yillik_ortalama": 8.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://sayfam.btu.edu.tr/turgay.bilgin",
+      "openalex_yazar": "https://openalex.org/A5065952441"
+    }
+  },
+  "Haydar Özkan": {
+    "universite": "Bursa Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5021459444",
+    "profil_alanlari": [
+      "Machine Learning",
+      "Deep Learning",
+      "Image Processing",
+      "Signal Processing",
+      "Biomedical Technologies",
+      "Telemedicine"
+    ],
+    "yayin_alanlari": [
+      "Medical Image Segmentation",
+      "Computer-Aided Diagnosis",
+      "Biosensors"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 1,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://sayfam.btu.edu.tr/haydar.ozkan",
+      "openalex_yazar": "https://openalex.org/A5021459444"
+    }
+  },
+  "Ergün Gümüş": {
+    "universite": "Bursa Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Doç. Dr.",
+    "openalex_id": "A5027379422",
+    "profil_alanlari": [
+      "Machine Learning",
+      "Pattern Recognition",
+      "Image Processing",
+      "Bioinformatics"
+    ],
+    "yayin_alanlari": [
+      "Medical Image Analysis",
+      "Feature Extraction",
+      "Feature Selection",
+      "Multi-Objective Optimization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 2,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://sayfam.btu.edu.tr/ergun.gumus",
+      "openalex_yazar": "https://openalex.org/A5027379422"
+    }
+  },
+  "Erdem Yavuz": {
+    "universite": "Bursa Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Doç. Dr.",
+    "openalex_id": "A5050470177",
+    "profil_alanlari": [
+      "Machine Learning",
+      "Chaos-Based Cryptography",
+      "Speech Recognition",
+      "Biomedical Signal Processing"
+    ],
+    "yayin_alanlari": [
+      "Chaos-Based Image Encryption"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null
+      },
+      "yillik_ortalama": null
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://sayfam.btu.edu.tr/erdem.yavuz",
+      "openalex_yazar": "https://openalex.org/A5050470177"
+    }
+  },
+  "Cevdet Aykanat": {
+    "universite": "Bilkent University",
+    "ulke": "Türkiye",
+    "bolum": "Computer Engineering",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5087435011",
+    "profil_alanlari": [
+      "High-Performance Computing",
+      "Parallel Algorithms",
+      "Graph and Hypergraph Partitioning",
+      "Load Balancing",
+      "Information Retrieval"
+    ],
+    "yayin_alanlari": [
+      "Parallel Algorithms",
+      "Hypergraph Partitioning",
+      "Load Balancing",
+      "Tensor Decomposition"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 2,
+        "2023": 5,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 2.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.bilkent.edu.tr/~aykanat/doku.php?id=start",
+      "openalex_yazar": "https://openalex.org/A5087435011"
+    }
+  },
+  "Selim Aksoy": {
+    "universite": "Bilkent University",
+    "ulke": "Türkiye",
+    "bolum": "Computer Engineering",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5003826893",
+    "profil_alanlari": [
+      "Computer Vision",
+      "Statistical and Structural Pattern Recognition",
+      "Machine Learning",
+      "Data Mining",
+      "Remote Sensing Image Analysis",
+      "Medical Imaging"
+    ],
+    "yayin_alanlari": [
+      "Remote Sensing Image Classification",
+      "Image Retrieval",
+      "Image Segmentation",
+      "Digital Pathology Image Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 0.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.bilkent.edu.tr/~saksoy/",
+      "openalex_yazar": "https://openalex.org/A5003826893"
+    }
+  },
+  "Can Alkan": {
+    "universite": "Bilkent University",
+    "ulke": "Türkiye",
+    "bolum": "Computer Engineering",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5074885623",
+    "profil_alanlari": [
+      "Bioinformatics Algorithms",
+      "Sequencing Data Analysis",
+      "Pangenomics",
+      "Hardware Acceleration"
+    ],
+    "yayin_alanlari": [
+      "Structural Variant Detection",
+      "Read Mapping",
+      "Genome Assembly",
+      "Genomic Data Compression"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 6,
+        "2023": 3,
+        "2024": 4,
+        "2025": 2
+      },
+      "yillik_ortalama": 3.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.bilkent.edu.tr/~calkan/",
+      "openalex_yazar": "https://openalex.org/A5074885623"
+    }
+  },
+  "Uğur Doğrusöz": {
+    "universite": "Bilkent University",
+    "ulke": "Türkiye",
+    "bolum": "Computer Engineering",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5006798669",
+    "profil_alanlari": [
+      "Big Data Analytics",
+      "Data Visualization",
+      "Bioinformatics",
+      "Graph Algorithms",
+      "Machine Learning"
+    ],
+    "yayin_alanlari": [
+      "Network Visualization",
+      "Graph Layout Algorithms",
+      "Biological Pathway Visualization",
+      "Cancer Genomics"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 1,
+        "2023": 2,
+        "2024": 0,
+        "2025": 3
+      },
+      "yillik_ortalama": 1.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.bilkent.edu.tr/~ugur/",
+      "openalex_yazar": "https://openalex.org/A5006798669"
+    }
+  },
+  "Özgür Ulusoy": {
+    "universite": "Bilkent University",
+    "ulke": "Türkiye",
+    "bolum": "Computer Engineering",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5064442733",
+    "profil_alanlari": [
+      "Text-to-SQL",
+      "Web Information Retrieval",
+      "Social Network Analysis",
+      "Multimedia Databases",
+      "Mobile and Wireless Systems",
+      "Peer-to-Peer Systems"
+    ],
+    "yayin_alanlari": [
+      "Real-Time Databases",
+      "Web Information Retrieval",
+      "Distributed Databases",
+      "Multimedia Databases",
+      "Peer-to-Peer Networks"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 2,
+        "2023": 4,
+        "2024": 1,
+        "2025": 1
+      },
+      "yillik_ortalama": 2.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.bilkent.edu.tr/~oulusoy/",
+      "openalex_yazar": "https://openalex.org/A5064442733"
+    }
+  },
+  "Mohammad Mahmoody": {
+    "universite": "Bilkent University",
+    "ulke": "Türkiye",
+    "bolum": "Computer Engineering",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5070147229",
+    "profil_alanlari": [
+      "Theoretical Cryptography",
+      "Trustworthy AI",
+      "Theoretical Computer Science"
+    ],
+    "yayin_alanlari": [
+      "Theoretical Cryptography",
+      "Cryptographic Lower Bounds",
+      "Adversarial Robustness",
+      "Privacy-Preserving Machine Learning"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 0,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 0.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.bilkent.edu.tr/~m.mahmoody/",
+      "openalex_yazar": "https://openalex.org/A5070147229"
+    }
+  },
+  "Deniz Turgay Altılar": {
+    "universite": "İstanbul Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5089363168",
+    "profil_alanlari": [
+      "Parallel and Distributed Computing",
+      "Cloud Computing",
+      "Computer Networks"
+    ],
+    "yayin_alanlari": [
+      "Vehicular Ad Hoc Networks",
+      "Cognitive Radio Networks",
+      "Wireless Sensor Networks",
+      "Parallel and Distributed Computing",
+      "Cloud Computing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 3,
+        "2023": 2,
+        "2024": 1,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://akademi.itu.edu.tr/altilar/",
+      "openalex_yazar": "https://openalex.org/A5089363168"
+    }
+  },
+  "Tolga Ovatman": {
+    "universite": "İstanbul Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5004929878",
+    "profil_alanlari": [
+      "Algorithms and Theory of Computation",
+      "Software Engineering",
+      "Cloud Computing",
+      "Formal Verification"
+    ],
+    "yayin_alanlari": [
+      "Parallel Computing",
+      "Cloud Computing",
+      "Fault-Tolerant Distributed Systems",
+      "Formal Verification",
+      "Software Testing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 3,
+        "2023": 1,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://akademi.itu.edu.tr/ovatman/Tolga-Ovatman/",
+      "openalex_yazar": "https://openalex.org/A5004929878"
+    }
+  },
+  "Mehmet Keskinöz": {
+    "universite": "İstanbul Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5047234866",
+    "profil_alanlari": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Data Mining"
+    ],
+    "yayin_alanlari": [
+      "Wireless Sensor Networks",
+      "Distributed Detection",
+      "Digital Watermarking",
+      "Error-Correcting Codes",
+      "Optical Data Storage"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://akademi.itu.edu.tr/keskinoz/",
+      "openalex_yazar": "https://openalex.org/A5047234866"
+    }
+  },
+  "Ayşe Tosun Kühn": {
+    "universite": "İstanbul Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Doç. Dr.",
+    "openalex_id": "A5089239701",
+    "profil_alanlari": [
+      "Computer Software"
+    ],
+    "yayin_alanlari": [
+      "Software Engineering",
+      "Software Defect Prediction",
+      "Software Metrics",
+      "Software Testing",
+      "Software Quality"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 3,
+        "2023": 0,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 2.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://akademi.itu.edu.tr/tosunay/",
+      "openalex_yazar": "https://openalex.org/A5089239701"
+    }
+  },
+  "Ali Çakmak": {
+    "universite": "İstanbul Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Doç. Dr.",
+    "openalex_id": "A5035836413",
+    "profil_alanlari": [
+      "Data Mining",
+      "Bioinformatics",
+      "Data Science",
+      "Database Systems",
+      "Medical Informatics"
+    ],
+    "yayin_alanlari": [
+      "Bioinformatics",
+      "Metabolic Network Analysis",
+      "Biomedical Text Mining",
+      "Biomarker Discovery",
+      "Database Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 0,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 0.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://akademi.itu.edu.tr/tr/alicakmak/",
+      "openalex_yazar": "https://openalex.org/A5035836413"
+    }
+  },
+  "Yavuz Köroğlu": {
+    "universite": "İstanbul Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Dr. Öğr. Üyesi",
+    "openalex_id": "A5088608816",
+    "profil_alanlari": [
+      "Software Engineering",
+      "Symbolic Computation",
+      "Machine Learning",
+      "Software Testing",
+      "Artificial Intelligence"
+    ],
+    "yayin_alanlari": [
+      "Software Testing",
+      "Automated Test Generation",
+      "Mobile Application Testing",
+      "Model-Based Testing",
+      "Reinforcement Learning"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 1,
+        "2023": 0,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://akademi.itu.edu.tr/tr/yakoroglu/",
+      "openalex_yazar": "https://openalex.org/A5088608816"
+    }
+  },
+  "Mehmet Ali Sarıkaya": {
+    "universite": "İstanbul Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Dr. Öğr. Üyesi",
+    "openalex_id": "A5106929888",
+    "profil_alanlari": [
+      "Human–Computer Interaction",
+      "Virtual Reality",
+      "Augmented Reality",
+      "Artificial Intelligence",
+      "Brain–Computer Interfaces"
+    ],
+    "yayin_alanlari": [
+      "Emotion Recognition",
+      "EEG Signal Processing",
+      "Virtual Reality"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 1,
+        "2024": 1,
+        "2025": 2
+      },
+      "yillik_ortalama": 0.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://akademi.itu.edu.tr/tr/sarikayameh/Mehmet-Ali-Sar%C4%B1kaya/",
+      "openalex_yazar": "https://openalex.org/A5106929888"
+    }
+  },
+  "İsmail Hakkı Toroslu": {
+    "universite": "Orta Doğu Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5039253696",
+    "profil_alanlari": [
+      "Database Systems",
+      "Data Mining",
+      "Machine Learning",
+      "Graph Algorithms",
+      "Logic Programming"
+    ],
+    "yayin_alanlari": [
+      "Data Mining",
+      "Database Systems",
+      "Recommender Systems",
+      "Graph Algorithms",
+      "Sentiment Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 4,
+        "2023": 1,
+        "2024": 4,
+        "2025": 4
+      },
+      "yillik_ortalama": 3.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://user.ceng.metu.edu.tr/~toroslu/",
+      "openalex_yazar": "https://openalex.org/A5039253696"
+    }
+  },
+  "Pınar Karagöz": {
+    "universite": "Orta Doğu Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5046020736",
+    "profil_alanlari": [
+      "Web Service Discovery and Composition",
+      "Workflow Management",
+      "Data Mining",
+      "Ontologies"
+    ],
+    "yayin_alanlari": [
+      "Recommender Systems",
+      "Data Mining",
+      "Sentiment Analysis",
+      "Topic Modeling",
+      "Business Process Modeling"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 8,
+        "2023": 2,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 3.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://user.ceng.metu.edu.tr/~karagoz/",
+      "openalex_yazar": "https://openalex.org/A5046020736"
+    }
+  },
+  "Murat Manguoğlu": {
+    "universite": "Orta Doğu Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5081187349",
+    "profil_alanlari": [
+      "Parallel Computing",
+      "Numerical Linear Algebra"
+    ],
+    "yayin_alanlari": [
+      "Numerical Linear Algebra",
+      "Sparse Linear Systems",
+      "Iterative Solvers",
+      "Parallel Algorithms"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 1,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://user.ceng.metu.edu.tr/~manguoglu/",
+      "openalex_yazar": "https://openalex.org/A5081187349"
+    }
+  },
+  "Erol Şahin": {
+    "universite": "Orta Doğu Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5070564886",
+    "profil_alanlari": [
+      "Swarm Robotics",
+      "Cognitive Robotics",
+      "Evolutionary Systems"
+    ],
+    "yayin_alanlari": [
+      "Swarm Robotics",
+      "Multi-Robot Systems",
+      "Human–Robot Interaction",
+      "Reinforcement Learning in Robotics",
+      "Embodied Cognition"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 1,
+        "2023": 2,
+        "2024": 2,
+        "2025": 0
+      },
+      "yillik_ortalama": 1.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://user.ceng.metu.edu.tr/~erol/",
+      "openalex_yazar": "https://openalex.org/A5070564886"
+    }
+  },
+  "Ahmet Oğuz Akyüz": {
+    "universite": "Orta Doğu Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5026211041",
+    "profil_alanlari": [
+      "High Dynamic Range Imaging",
+      "Computer Graphics",
+      "Visual Perception"
+    ],
+    "yayin_alanlari": [
+      "High Dynamic Range Imaging",
+      "Tone Mapping",
+      "Computer Graphics",
+      "Image Quality Assessment"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 0,
+        "2023": 1,
+        "2024": 3,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://user.ceng.metu.edu.tr/~akyuz/",
+      "openalex_yazar": "https://openalex.org/A5026211041"
+    }
+  },
+  "Ertan Onur": {
+    "universite": "Orta Doğu Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5030797492",
+    "profil_alanlari": [
+      "Wireless and Mobile Networks",
+      "Computer Networks",
+      "Network Security",
+      "Internet of Things"
+    ],
+    "yayin_alanlari": [
+      "Wireless Sensor Networks",
+      "Mobile Ad Hoc Networks",
+      "Software-Defined Networking",
+      "5G Wireless Networks",
+      "Network Security"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 2,
+        "2023": 0,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://eonur.ceng.metu.edu.tr/",
+      "openalex_yazar": "https://openalex.org/A5030797492"
+    }
+  },
+  "Faruk Polat": {
+    "universite": "Orta Doğu Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5016249943",
+    "profil_alanlari": [
+      "Autonomous Agents",
+      "Multi-Agent Systems",
+      "Artificial Intelligence"
+    ],
+    "yayin_alanlari": [
+      "Reinforcement Learning",
+      "Multi-Agent Path Finding",
+      "Robotic Path Planning",
+      "Gene Regulatory Network Analysis",
+      "Recommender Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 2,
+        "2023": 1,
+        "2024": 4,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://user.ceng.metu.edu.tr/~polat/",
+      "openalex_yazar": "https://openalex.org/A5016249943"
+    }
+  },
+  "Moses Charikar": {
+    "universite": "Stanford University",
+    "ulke": "United States",
+    "bolum": "Computer Science",
+    "unvan": "Donald E. Knuth Professor of Computer Science",
+    "openalex_id": "A5071016611",
+    "profil_alanlari": [
+      "Approximation Algorithms",
+      "Computational Social Choice",
+      "High-Dimensional Data Algorithms",
+      "Machine Learning Optimization",
+      "Metric Embeddings"
+    ],
+    "yayin_alanlari": [
+      "Approximation Algorithms",
+      "Graph Algorithms",
+      "Clustering Algorithms",
+      "Computational Social Choice"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 2,
+        "2023": 1,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 1.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.stanford.edu/people/moses-charikar",
+      "openalex_yazar": "https://openalex.org/A5071016611"
+    }
+  },
+  "Jure Leskovec": {
+    "universite": "Stanford University",
+    "ulke": "United States",
+    "bolum": "Computer Science",
+    "unvan": "Alfred and Rebecca Lin Professor of Computer Science",
+    "openalex_id": "A5091272738",
+    "profil_alanlari": [
+      "Graph Neural Networks",
+      "Social Network Analysis",
+      "Data Mining",
+      "Machine Learning",
+      "Computational Drug Discovery"
+    ],
+    "yayin_alanlari": [
+      "Graph Neural Networks",
+      "Large Language Models",
+      "Knowledge Graphs",
+      "Computational Drug Discovery",
+      "Recommender Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 14,
+        "2022": 5,
+        "2023": 6,
+        "2024": 5,
+        "2025": 4
+      },
+      "yillik_ortalama": 6.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.stanford.edu/people/jure-leskovec",
+      "openalex_yazar": "https://openalex.org/A5091272738"
+    }
+  },
+  "Yusuf Sinan Akgül": {
+    "universite": "Gebze Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5076768060",
+    "profil_alanlari": [
+      "Computer Vision",
+      "Computer Graphics",
+      "Medical Imaging",
+      "Natural Language Processing",
+      "Machine Learning",
+      "Pattern Recognition"
+    ],
+    "yayin_alanlari": [
+      "Medical Image Segmentation",
+      "Stereo Matching",
+      "Computer Vision",
+      "Human Action Recognition"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 2,
+        "2023": 1,
+        "2024": 1,
+        "2025": 3
+      },
+      "yillik_ortalama": 1.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.gtu.edu.tr/tr/personel/98/10416/display.aspx",
+      "openalex_yazar": "https://openalex.org/A5076768060"
+    }
+  },
+  "Yakup Genç": {
+    "universite": "Gebze Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Doç. Dr.",
+    "openalex_id": "A5010447124",
+    "profil_alanlari": [
+      "Computer Vision",
+      "Augmented Reality",
+      "Robotics",
+      "Unmanned Aerial Vehicles",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "yayin_alanlari": [
+      "Augmented Reality",
+      "Computer Vision",
+      "Visual Tracking",
+      "Predictive Maintenance",
+      "Federated Learning"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 5,
+        "2023": 3,
+        "2024": 3,
+        "2025": 1
+      },
+      "yillik_ortalama": 3.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.gtu.edu.tr/tr/personel/98/69174163/display.aspx",
+      "openalex_yazar": "https://openalex.org/A5010447124"
+    }
+  },
+  "Mehmet Göktürk": {
+    "universite": "Gebze Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5068565858",
+    "profil_alanlari": [
+      "Human–Computer Interaction",
+      "User Interface Design",
+      "Mobile and Ubiquitous Computing",
+      "Multimodal Interfaces",
+      "Usability",
+      "Software Engineering"
+    ],
+    "yayin_alanlari": [
+      "Human–Computer Interaction",
+      "Usability",
+      "Eye Tracking",
+      "Open-Source Software",
+      "Recommender Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 0,
+        "2023": 1,
+        "2024": 1,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.gtu.edu.tr/tr/personel/98/1049/display.aspx",
+      "openalex_yazar": "https://openalex.org/A5068565858"
+    }
+  },
+  "Erkan Zergeroğlu": {
+    "universite": "Gebze Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5054699757",
+    "profil_alanlari": [
+      "Nonlinear Control",
+      "Model-Based Control",
+      "Output Feedback Control",
+      "Adaptive Control",
+      "Robust Control",
+      "Real-Time Systems"
+    ],
+    "yayin_alanlari": [
+      "Nonlinear Control",
+      "Adaptive Control",
+      "Robust Control",
+      "Iterative Learning Control",
+      "Robot Manipulator Control"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 4,
+        "2023": 3,
+        "2024": 12,
+        "2025": 16
+      },
+      "yillik_ortalama": 7.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.gtu.edu.tr/tr/personel/98/10414/display.aspx",
+      "openalex_yazar": "https://openalex.org/A5054699757"
+    }
+  },
+  "Didem Gözüpek Kocaman": {
+    "universite": "Gebze Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5075381303",
+    "profil_alanlari": [
+      "Structural Graph Theory",
+      "Graph Algorithms",
+      "Communication Network Optimization"
+    ],
+    "yayin_alanlari": [
+      "Structural Graph Theory",
+      "Graph Algorithms",
+      "Cognitive Radio Networks",
+      "Software-Defined Networking",
+      "Network Optimization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 1,
+        "2023": 0,
+        "2024": 1,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.gtu.edu.tr/tr/personel/98/887900896/display.aspx",
+      "openalex_yazar": "https://openalex.org/A5075381303"
+    }
+  },
+  "Habil Kalkan": {
+    "universite": "Gebze Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Doç. Dr.",
+    "openalex_id": "A5030583543",
+    "profil_alanlari": [
+      "Machine Learning",
+      "Data Fusion",
+      "Image Processing",
+      "Signal Processing",
+      "Hyperspectral Imaging",
+      "Computer-Aided Diagnosis"
+    ],
+    "yayin_alanlari": [
+      "Hyperspectral Imaging",
+      "Multispectral Imaging",
+      "Image Classification",
+      "Computer-Aided Diagnosis",
+      "Spectral Imaging for Food Quality"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 1,
+        "2023": 3,
+        "2024": 1,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.gtu.edu.tr/tr/personel/98/95302931/display.aspx",
+      "openalex_yazar": "https://openalex.org/A5030583543"
+    }
+  },
+  "Banu Diri": {
+    "universite": "Yıldız Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5058834408",
+    "profil_alanlari": [
+      "Natural Language Processing",
+      "Text and Document Processing",
+      "Machine Learning",
+      "Pattern Recognition",
+      "Artificial Intelligence"
+    ],
+    "yayin_alanlari": [
+      "Natural Language Processing",
+      "Text Classification",
+      "Sentiment Analysis",
+      "Topic Modeling",
+      "Software Defect Prediction"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 3,
+        "2023": 3,
+        "2024": 1,
+        "2025": 4
+      },
+      "yillik_ortalama": 3.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://avesis.yildiz.edu.tr/diri/",
+      "openalex_yazar": "https://openalex.org/A5058834408"
+    }
+  },
+  "Gökhan Bilgin": {
+    "universite": "Yıldız Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5082045666",
+    "profil_alanlari": [
+      "Remote Sensing Image Analysis",
+      "Signal Processing",
+      "Image and Video Processing",
+      "Pattern Recognition",
+      "Computer Vision",
+      "Machine Learning"
+    ],
+    "yayin_alanlari": [
+      "Hyperspectral Image Classification",
+      "Digital Pathology Image Analysis",
+      "Feature Extraction",
+      "Computer-Aided Diagnosis",
+      "Transfer Learning"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 3,
+        "2023": 1,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 2.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://avesis.yildiz.edu.tr/gbilgin/",
+      "openalex_yazar": "https://openalex.org/A5082045666"
+    }
+  },
+  "Mehmet Fatih Amasyalı": {
+    "universite": "Yıldız Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5080453744",
+    "profil_alanlari": [
+      "Simulation and Modeling",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Pattern Recognition",
+      "Natural Language Processing",
+      "Neural Networks"
+    ],
+    "yayin_alanlari": [
+      "Natural Language Processing",
+      "Text Classification",
+      "Topic Modeling",
+      "Large Language Models",
+      "Robotic Localization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 3,
+        "2023": 6,
+        "2024": 6,
+        "2025": 8
+      },
+      "yillik_ortalama": 5.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://avesis.yildiz.edu.tr/amasyali/",
+      "openalex_yazar": "https://openalex.org/A5080453744"
+    }
+  },
+  "Mine Elif Karslıgil": {
+    "universite": "Yıldız Teknik Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5056353753",
+    "profil_alanlari": [
+      "Computer Vision",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Pattern Recognition",
+      "Image Processing",
+      "Neural Networks"
+    ],
+    "yayin_alanlari": [
+      "Human Activity Recognition",
+      "Video Analysis",
+      "Handwritten Text Recognition",
+      "Medical Image Analysis",
+      "Computer-Aided Diagnosis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 0,
+        "2023": 0,
+        "2024": 1,
+        "2025": 3
+      },
+      "yillik_ortalama": 1.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://avesis.yildiz.edu.tr/elif/",
+      "openalex_yazar": "https://openalex.org/A5056353753"
+    }
+  },
+  "Öznur Özkasap": {
+    "universite": "Koç Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5086472593",
+    "profil_alanlari": [
+      "Parallel and Distributed Computing",
+      "Peer-to-Peer Networks",
+      "Computer Networks",
+      "Cloud Computing",
+      "Edge Computing",
+      "Energy Efficiency"
+    ],
+    "yayin_alanlari": [
+      "Peer-to-Peer Networks",
+      "Delay-Tolerant Networks",
+      "Blockchain",
+      "Fault-Tolerant Distributed Systems",
+      "Network Traffic Management"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 3,
+        "2023": 1,
+        "2024": 3,
+        "2025": 2
+      },
+      "yillik_ortalama": 3.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://research.hub.ku.edu.tr/entities/person/9b92fabc-2d3d-4057-a6d8-4fe3d5625c42",
+      "openalex_yazar": "https://openalex.org/A5086472593"
+    }
+  },
+  "Attila Gürsoy": {
+    "universite": "Koç Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5036278069",
+    "profil_alanlari": [
+      "Computational Biology",
+      "Bioinformatics",
+      "Parallel Algorithms",
+      "High-Performance Computing"
+    ],
+    "yayin_alanlari": [
+      "Protein Structure and Dynamics",
+      "Bioinformatics",
+      "Computational Drug Discovery",
+      "Machine Learning",
+      "Enzyme Structure and Function"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 3,
+        "2023": 2,
+        "2024": 8,
+        "2025": 5
+      },
+      "yillik_ortalama": 4.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://research.hub.ku.edu.tr/entities/person/e286a571-a9a0-4760-8587-d3cafb01d5db",
+      "openalex_yazar": "https://openalex.org/A5036278069"
+    }
+  },
+  "Deniz Yuret": {
+    "universite": "Koç Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5013522667",
+    "profil_alanlari": [
+      "Natural Language Processing",
+      "Machine Learning"
+    ],
+    "yayin_alanlari": [
+      "Natural Language Processing",
+      "Topic Modeling",
+      "Syntax and Semantics",
+      "Dialogue Systems",
+      "Sentiment Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 0,
+        "2023": 2,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://research.hub.ku.edu.tr/entities/person/6409f975-f3c1-4a10-97fa-bab14b222e08",
+      "openalex_yazar": "https://openalex.org/A5013522667"
+    }
+  },
+  "Alptekin Küpçü": {
+    "universite": "Koç Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5084813943",
+    "profil_alanlari": [
+      "Cryptography",
+      "Cybersecurity",
+      "Data Privacy",
+      "Cloud Security"
+    ],
+    "yayin_alanlari": [
+      "Cryptography",
+      "Cloud Security",
+      "Blockchain",
+      "Authentication Protocols",
+      "Privacy-Preserving Technologies"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 3,
+        "2023": 2,
+        "2024": 2,
+        "2025": 3
+      },
+      "yillik_ortalama": 2.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://research.hub.ku.edu.tr/entities/person/956345fc-1e7a-4952-a2a9-bfab09ee3495",
+      "openalex_yazar": "https://openalex.org/A5084813943"
+    }
+  },
+  "Barış Akgün": {
+    "universite": "Koç Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Dr. Öğr. Üyesi",
+    "openalex_id": "A5007552528",
+    "profil_alanlari": [
+      "Robot Learning",
+      "Learning from Demonstration",
+      "Human–Robot Interaction",
+      "Reinforcement Learning",
+      "Transfer Learning"
+    ],
+    "yayin_alanlari": [
+      "Reinforcement Learning in Robotics",
+      "Robot Manipulation",
+      "Human–Robot Interaction",
+      "Automated Planning"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 2,
+        "2023": 0,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 0.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://research.hub.ku.edu.tr/entities/person/099c316d-ed14-4fd8-ab7d-a64702e6b796",
+      "openalex_yazar": "https://openalex.org/A5007552528"
+    }
+  },
+  "Lale Akarun": {
+    "universite": "Boğaziçi Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5064788653",
+    "profil_alanlari": [
+      "Computer Vision",
+      "Image Processing",
+      "Computer Graphics",
+      "Biometrics",
+      "Gesture Recognition",
+      "Sign Language Recognition"
+    ],
+    "yayin_alanlari": [
+      "Gesture Recognition",
+      "Face Recognition",
+      "Facial Expression Recognition",
+      "Human Action Recognition",
+      "Biometrics"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 2,
+        "2024": 3,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cmpe.bogazici.edu.tr/u/lale.akarun/",
+      "openalex_yazar": "https://openalex.org/A5064788653"
+    }
+  },
+  "Cem Ersoy": {
+    "universite": "Boğaziçi Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5047492236",
+    "profil_alanlari": [
+      "Wireless and Mobile Networks",
+      "Internet of Things",
+      "5G Wireless Networks",
+      "Software-Defined Networking",
+      "Cloud Computing",
+      "Edge Computing"
+    ],
+    "yayin_alanlari": [
+      "Wireless Sensor Networks",
+      "Human Activity Recognition",
+      "Network Security",
+      "Mobile Ad Hoc Networks",
+      "Network Traffic Management"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 8,
+        "2022": 6,
+        "2023": 1,
+        "2024": 4,
+        "2025": 0
+      },
+      "yillik_ortalama": 3.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cmpe.bogazici.edu.tr/u/cem.ersoy/",
+      "openalex_yazar": "https://openalex.org/A5047492236"
+    }
+  },
+  "Tunga Güngör": {
+    "universite": "Boğaziçi Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5030496360",
+    "profil_alanlari": [
+      "Artificial Intelligence",
+      "Natural Language Processing",
+      "Machine Translation",
+      "Machine Learning",
+      "Pattern Recognition"
+    ],
+    "yayin_alanlari": [
+      "Natural Language Processing",
+      "Topic Modeling",
+      "Dialogue Systems",
+      "Syntax and Semantics",
+      "Text Mining"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 3,
+        "2023": 3,
+        "2024": 5,
+        "2025": 3
+      },
+      "yillik_ortalama": 3.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cmpe.bogazici.edu.tr/u/tunga.gungor/",
+      "openalex_yazar": "https://openalex.org/A5030496360"
+    }
+  },
+  "Can Özturan": {
+    "universite": "Boğaziçi Üniversitesi",
+    "ulke": "Türkiye",
+    "bolum": "Bilgisayar Mühendisliği",
+    "unvan": "Prof. Dr.",
+    "openalex_id": "A5045058167",
+    "profil_alanlari": [
+      "High-Performance Computing",
+      "Parallel Computing",
+      "Scientific Computing",
+      "Graph Algorithms",
+      "Cloud Computing",
+      "Blockchain"
+    ],
+    "yayin_alanlari": [
+      "Parallel and Distributed Computing",
+      "Blockchain",
+      "Computational Geometry",
+      "Mesh Generation",
+      "Cloud Computing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 2,
+        "2023": 1,
+        "2024": 4,
+        "2025": 0
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://avesis.bogazici.edu.tr/ozturaca",
+      "openalex_yazar": "https://openalex.org/A5045058167"
+    }
+  },
+  "Erik Demaine": {
+    "universite": "Massachusetts Institute of Technology",
+    "ulke": "United States",
+    "bolum": "Electrical Engineering and Computer Science",
+    "unvan": "Professor of Computer Science",
+    "openalex_id": "A5083684609",
+    "profil_alanlari": [
+      "Computational Origami",
+      "Computational Geometry",
+      "Data Structures",
+      "Graph Algorithms",
+      "Complexity of Games and Puzzles"
+    ],
+    "yayin_alanlari": [
+      "Graph Algorithms",
+      "Computational Geometry",
+      "Structural Graph Theory",
+      "Combinatorics",
+      "Computational Complexity"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 11,
+        "2022": 6,
+        "2023": 13,
+        "2024": 7,
+        "2025": 13
+      },
+      "yillik_ortalama": 10.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.eecs.mit.edu/people/erik-demaine/",
+      "openalex_yazar": "https://openalex.org/A5083684609"
+    }
+  },
+  "Piotr Indyk": {
+    "universite": "Massachusetts Institute of Technology",
+    "ulke": "United States",
+    "bolum": "Electrical Engineering and Computer Science",
+    "unvan": "Thomas D. and Virginia W. Cabot Professor",
+    "openalex_id": "A5076056716",
+    "profil_alanlari": [
+      "High-Dimensional Data Algorithms",
+      "Approximate Nearest Neighbor Search",
+      "Locality-Sensitive Hashing",
+      "Streaming Algorithms",
+      "Sparse Recovery",
+      "Compressed Sensing"
+    ],
+    "yayin_alanlari": [
+      "Approximate Nearest Neighbor Search",
+      "Locality-Sensitive Hashing",
+      "Streaming Algorithms",
+      "Compressed Sensing",
+      "Sparse Fourier Transforms"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 1,
+        "2023": 1,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.eecs.mit.edu/people/piotr-indyk/",
+      "openalex_yazar": "https://openalex.org/A5076056716"
+    }
+  },
+  "Daniela Rus": {
+    "universite": "Massachusetts Institute of Technology",
+    "ulke": "United States",
+    "bolum": "Electrical Engineering and Computer Science",
+    "unvan": "Panasonic Professor of Computer Science",
+    "openalex_id": "A5066830185",
+    "profil_alanlari": [
+      "Multi-Robot Systems",
+      "Modular Robotics",
+      "Soft Robotics",
+      "Human–Robot Interaction",
+      "Mobile and Ubiquitous Computing",
+      "Data Science"
+    ],
+    "yayin_alanlari": [
+      "Modular Robotics",
+      "Swarm Robotics",
+      "Soft Robotics",
+      "Robotic Path Planning",
+      "Robot Dynamics",
+      "Distributed Control"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 14,
+        "2022": 21,
+        "2023": 23,
+        "2024": 7,
+        "2025": 13
+      },
+      "yillik_ortalama": 15.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.eecs.mit.edu/people/daniela-rus/",
+      "openalex_yazar": "https://openalex.org/A5066830185"
+    }
+  },
+  "Samuel Madden": {
+    "universite": "Massachusetts Institute of Technology",
+    "ulke": "United States",
+    "bolum": "Electrical Engineering and Computer Science",
+    "unvan": "Distinguished College of Computing Professor",
+    "openalex_id": "A5037742794",
+    "profil_alanlari": [
+      "Database Systems",
+      "Query Processing",
+      "Column-Oriented Databases",
+      "Learned Database Indexes",
+      "Sensor Data Management"
+    ],
+    "yayin_alanlari": [
+      "Query Processing",
+      "Data Management",
+      "Cloud Computing",
+      "Wireless Sensor Networks",
+      "Fault-Tolerant Distributed Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 4,
+        "2023": 10,
+        "2024": 8,
+        "2025": 3
+      },
+      "yillik_ortalama": 6.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.eecs.mit.edu/people/samuel-madden/",
+      "openalex_yazar": "https://openalex.org/A5037742794"
+    }
+  },
+  "Silvio Micali": {
+    "universite": "Massachusetts Institute of Technology",
+    "ulke": "United States",
+    "bolum": "Electrical Engineering and Computer Science",
+    "unvan": "Ford Professor of Engineering (Post-Tenure)",
+    "openalex_id": "A5030198184",
+    "profil_alanlari": [
+      "Theoretical Cryptography",
+      "Zero-Knowledge Proofs",
+      "Pseudorandomness",
+      "Secure Protocols",
+      "Mechanism Design",
+      "Blockchain"
+    ],
+    "yayin_alanlari": [
+      "Public-Key Cryptography",
+      "Zero-Knowledge Proofs",
+      "Digital Signatures",
+      "Secure Multiparty Computation",
+      "Pseudorandom Functions"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.eecs.mit.edu/people/silvio-micali/",
+      "openalex_yazar": "https://openalex.org/A5030198184"
+    }
+  },
+  "Guy Blelloch": {
+    "universite": "Carnegie Mellon University",
+    "ulke": "United States",
+    "bolum": "Computer Science Department",
+    "unvan": "U.A. and Helen Whitaker University Professor",
+    "openalex_id": "A5033930662",
+    "profil_alanlari": [
+      "Parallel Algorithms",
+      "Concurrent Data Structures",
+      "Parallel Prefix Sums",
+      "Data-Parallel Programming Languages",
+      "Parallel Graph Algorithms"
+    ],
+    "yayin_alanlari": [
+      "Parallel Algorithms",
+      "Data-Parallel Programming Languages",
+      "Parallel Graph Processing",
+      "Concurrent Data Structures",
+      "Parallel and Distributed Computing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 2,
+        "2023": 1,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.csd.cs.cmu.edu/people/faculty/guy-blelloch",
+      "openalex_yazar": "https://openalex.org/A5033930662"
+    }
+  },
+  "Daniel Sleator": {
+    "universite": "Carnegie Mellon University",
+    "ulke": "United States",
+    "bolum": "Computer Science Department",
+    "unvan": "Professor of Computer Science",
+    "openalex_id": "A5003281880",
+    "profil_alanlari": [
+      "Splay Trees",
+      "Dynamic Trees",
+      "Amortized Analysis",
+      "Link Grammar Parsing",
+      "Computational Music Analysis"
+    ],
+    "yayin_alanlari": [
+      "Self-Adjusting Data Structures",
+      "Amortized Analysis",
+      "Online Algorithms",
+      "Graph Algorithms",
+      "Combinatorial Games"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.csd.cs.cmu.edu/people/faculty/danny-sleator",
+      "openalex_yazar": "https://openalex.org/A5003281880"
+    }
+  },
+  "Tuomas Sandholm": {
+    "universite": "Carnegie Mellon University",
+    "ulke": "United States",
+    "bolum": "Computer Science Department",
+    "unvan": "Angel Jordan University Professor of Computer Science",
+    "openalex_id": "A5023571961",
+    "profil_alanlari": [
+      "Computational Game Theory",
+      "Equilibrium Computation",
+      "Mechanism Design",
+      "Combinatorial Auctions",
+      "Organ Exchange",
+      "Combinatorial Optimization"
+    ],
+    "yayin_alanlari": [
+      "Computational Game Theory",
+      "Computational Social Choice",
+      "Combinatorial Auctions",
+      "AI for Imperfect-Information Games",
+      "Multi-Agent Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 2,
+        "2023": 1,
+        "2024": 2,
+        "2025": 2
+      },
+      "yillik_ortalama": 2.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.csd.cs.cmu.edu/people/faculty/tuomas-sandholm",
+      "openalex_yazar": "https://openalex.org/A5023571961"
+    }
+  },
+  "Mor Harchol-Balter": {
+    "universite": "Carnegie Mellon University",
+    "ulke": "United States",
+    "bolum": "Computer Science Department",
+    "unvan": "Bruce J. Nelson Professor of Computer Science",
+    "openalex_id": "A5009970116",
+    "profil_alanlari": [
+      "Stochastic Performance Modeling",
+      "Queueing Theory",
+      "Resource Allocation",
+      "Job Scheduling",
+      "Load Balancing"
+    ],
+    "yayin_alanlari": [
+      "Queueing Theory",
+      "Job Scheduling",
+      "Load Balancing",
+      "Resource Allocation",
+      "Age of Information"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 10,
+        "2022": 6,
+        "2023": 4,
+        "2024": 2,
+        "2025": 1
+      },
+      "yillik_ortalama": 4.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.csd.cs.cmu.edu/people/faculty/mor-harcholbalter",
+      "openalex_yazar": "https://openalex.org/A5009970116"
+    }
+  },
+  "David P. Woodruff": {
+    "universite": "Carnegie Mellon University",
+    "ulke": "United States",
+    "bolum": "Computer Science Department",
+    "unvan": "Professor (on leave)",
+    "openalex_id": "A5102861589",
+    "profil_alanlari": [
+      "Data Stream Sketching",
+      "Numerical Linear Algebra",
+      "Sparse Recovery",
+      "Machine Learning"
+    ],
+    "yayin_alanlari": [
+      "Streaming Algorithms",
+      "Sketching Algorithms",
+      "Randomized Numerical Linear Algebra",
+      "Low-Rank Approximation",
+      "Compressed Sensing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 14,
+        "2022": 5,
+        "2023": 9,
+        "2024": 4,
+        "2025": 8
+      },
+      "yillik_ortalama": 8.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.cmu.edu/~dwoodruf/",
+      "openalex_yazar": "https://openalex.org/A5102861589"
+    }
+  },
+  "Umesh Vazirani": {
+    "universite": "University of California, Berkeley",
+    "ulke": "United States",
+    "bolum": "Electrical Engineering and Computer Sciences",
+    "unvan": "Roger A. Strauch Chair in Electrical Engineering & Computer Sciences",
+    "openalex_id": "A5071039750",
+    "profil_alanlari": [
+      "Quantum Computing",
+      "Quantum Algorithms",
+      "Quantum Complexity Theory",
+      "Hamiltonian Complexity",
+      "Computational Learning Theory"
+    ],
+    "yayin_alanlari": [
+      "Quantum Algorithms",
+      "Quantum Information",
+      "Quantum Cryptography",
+      "Graph Partitioning",
+      "Computational Complexity"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 2,
+        "2023": 1,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 1.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www2.eecs.berkeley.edu/Faculty/Homepages/vazirani.html",
+      "openalex_yazar": "https://openalex.org/A5071039750"
+    }
+  },
+  "Katherine A. Yelick": {
+    "universite": "University of California, Berkeley",
+    "ulke": "United States",
+    "bolum": "Electrical Engineering and Computer Sciences",
+    "unvan": "Robert S. Pepper Distinguished Professor in Electrical Engineering & Computer Sciences",
+    "openalex_id": "A5091741596",
+    "profil_alanlari": [
+      "High-Performance Computing",
+      "Parallel Programming Languages",
+      "Parallel Algorithms",
+      "Automatic Performance Tuning",
+      "Optimizing Compilers",
+      "Computational Genomics"
+    ],
+    "yayin_alanlari": [
+      "Parallel and Distributed Computing",
+      "Parallel Programming Languages",
+      "High-Performance Computing",
+      "Fault-Tolerant Distributed Systems",
+      "Numerical Linear Algebra"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 1,
+        "2024": 2,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www2.eecs.berkeley.edu/Faculty/Homepages/yelick.html",
+      "openalex_yazar": "https://openalex.org/A5091741596"
+    }
+  },
+  "Satish Rao": {
+    "universite": "University of California, Berkeley",
+    "ulke": "United States",
+    "bolum": "Electrical Engineering and Computer Sciences",
+    "unvan": "Professor",
+    "openalex_id": "A5082369624",
+    "profil_alanlari": [
+      "Combinatorial Optimization",
+      "Approximation Algorithms",
+      "Graph Partitioning",
+      "Network Flow Algorithms",
+      "Metric Embeddings"
+    ],
+    "yayin_alanlari": [
+      "Graph Algorithms",
+      "Graph Partitioning",
+      "Approximation Algorithms",
+      "Metric Embeddings",
+      "Phylogenetic Inference"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www2.eecs.berkeley.edu/Faculty/Homepages/rao.html",
+      "openalex_yazar": "https://openalex.org/A5082369624"
+    }
+  },
+  "Sanjam Garg": {
+    "universite": "University of California, Berkeley",
+    "ulke": "United States",
+    "bolum": "Electrical Engineering and Computer Sciences",
+    "unvan": "Associate Professor",
+    "openalex_id": "A5009985076",
+    "profil_alanlari": [
+      "Theoretical Cryptography",
+      "Indistinguishability Obfuscation",
+      "Functional Encryption",
+      "Secure Multiparty Computation",
+      "Data Privacy"
+    ],
+    "yayin_alanlari": [
+      "Public-Key Cryptography",
+      "Indistinguishability Obfuscation",
+      "Functional Encryption",
+      "Cloud Security",
+      "Authentication Protocols"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 3,
+        "2023": 1,
+        "2024": 1,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://people.eecs.berkeley.edu/~sanjamg/",
+      "openalex_yazar": "https://openalex.org/A5009985076"
+    }
+  },
+  "Stuart J. Russell": {
+    "universite": "University of California, Berkeley",
+    "ulke": "United States",
+    "bolum": "Electrical Engineering and Computer Sciences",
+    "unvan": "Professor Emeritus, Professor in the Graduate School",
+    "openalex_id": "A5007305440",
+    "profil_alanlari": [
+      "AI Safety",
+      "Inverse Reinforcement Learning",
+      "Hierarchical Planning",
+      "Probabilistic Reasoning",
+      "Bounded Rationality"
+    ],
+    "yayin_alanlari": [
+      "Automated Planning",
+      "Inverse Reinforcement Learning",
+      "Knowledge Representation",
+      "Bayesian Modeling",
+      "Machine Learning"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 2,
+        "2023": 1,
+        "2024": 3,
+        "2025": 5
+      },
+      "yillik_ortalama": 2.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www2.eecs.berkeley.edu/Faculty/Homepages/russell.html",
+      "openalex_yazar": "https://openalex.org/A5007305440"
+    }
+  },
+  "Jon Kleinberg": {
+    "universite": "Cornell University",
+    "ulke": "United States",
+    "bolum": "Department of Computer Science",
+    "unvan": "Tisch University Professor of Computer Science and Information Science",
+    "openalex_id": "A5055710645",
+    "profil_alanlari": [
+      "Social Network Analysis",
+      "Information Networks",
+      "Web Search",
+      "Graph Algorithms",
+      "Computational Social Science"
+    ],
+    "yayin_alanlari": [
+      "Social Network Analysis",
+      "Graph Algorithms",
+      "Computational Social Choice",
+      "Computational Game Theory"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 4,
+        "2023": 7,
+        "2024": 2,
+        "2025": 1
+      },
+      "yillik_ortalama": 4.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.cornell.edu/people/jon-kleinberg",
+      "openalex_yazar": "https://openalex.org/A5055710645"
+    }
+  },
+  "Éva Tardos": {
+    "universite": "Cornell University",
+    "ulke": "United States",
+    "bolum": "Department of Computer Science",
+    "unvan": "Jacob Gould Schurman Professor of Computer Science",
+    "openalex_id": "A5025175846",
+    "profil_alanlari": [
+      "Computational Game Theory",
+      "Selfish Routing",
+      "Auction Design",
+      "Combinatorial Optimization",
+      "Approximation Algorithms",
+      "Network Flow Algorithms"
+    ],
+    "yayin_alanlari": [
+      "Graph Algorithms",
+      "Computational Game Theory",
+      "Combinatorial Optimization",
+      "Auction Theory",
+      "Approximation Algorithms"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 2,
+        "2023": 2,
+        "2024": 1,
+        "2025": 5
+      },
+      "yillik_ortalama": 3.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.cornell.edu/people/tardos",
+      "openalex_yazar": "https://openalex.org/A5025175846"
+    }
+  },
+  "Andrew Myers": {
+    "universite": "Cornell University",
+    "ulke": "United States",
+    "bolum": "Department of Computer Science",
+    "unvan": "Class of 1912 Professor of Engineering",
+    "openalex_id": "A5101697549",
+    "profil_alanlari": [
+      "Programming Languages",
+      "Language-Based Security",
+      "Information Flow Control",
+      "Secure Distributed Systems",
+      "Persistent Programming Systems",
+      "Extensible Compilers"
+    ],
+    "yayin_alanlari": [
+      "Type Systems",
+      "Information Flow Control",
+      "Software Verification",
+      "Access Control",
+      "Fault-Tolerant Distributed Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 1,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.cornell.edu/people/andrew-myers",
+      "openalex_yazar": "https://openalex.org/A5101697549"
+    }
+  },
+  "Carla Gomes": {
+    "universite": "Cornell University",
+    "ulke": "United States",
+    "bolum": "Department of Computer Science",
+    "unvan": "Ronald C. and Antonia V. Nielsen Professor of Computing and Information Science",
+    "openalex_id": "A5069030030",
+    "profil_alanlari": [
+      "Constraint Reasoning",
+      "Combinatorial Optimization",
+      "Machine Learning",
+      "Computational Sustainability",
+      "AI for Scientific Discovery"
+    ],
+    "yayin_alanlari": [
+      "Constraint Satisfaction",
+      "Combinatorial Optimization",
+      "Graph Algorithms",
+      "Machine Learning for Materials Science",
+      "Automated Planning"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 10,
+        "2022": 8,
+        "2023": 4,
+        "2024": 1,
+        "2025": 7
+      },
+      "yillik_ortalama": 6.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.cornell.edu/people/carla-gomes",
+      "openalex_yazar": "https://openalex.org/A5069030030"
+    }
+  },
+  "David Bindel": {
+    "universite": "Cornell University",
+    "ulke": "United States",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor of Computer Science",
+    "openalex_id": "A5073697071",
+    "profil_alanlari": [
+      "Numerical Linear Algebra",
+      "Nonlinear Eigenvalue Problems",
+      "Spectral Network Analysis",
+      "Verified Numerics",
+      "Parallel Surrogate Optimization",
+      "Stellarator Optimization"
+    ],
+    "yayin_alanlari": [
+      "Numerical Linear Algebra",
+      "Nonlinear Eigenvalue Problems",
+      "MEMS Modeling",
+      "Spectral Graph Theory",
+      "Parallel Optimization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 5,
+        "2024": 1,
+        "2025": 3
+      },
+      "yillik_ortalama": 2.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.cornell.edu/people/david-bindel",
+      "openalex_yazar": "https://openalex.org/A5073697071"
+    }
+  },
+  "Torsten Hoefler": {
+    "universite": "ETH Zürich",
+    "ulke": "Switzerland",
+    "bolum": "Department of Computer Science",
+    "unvan": "Full Professor",
+    "openalex_id": "A5026990786",
+    "profil_alanlari": [
+      "High-Performance Computing",
+      "Data-Centric Parallel Programming",
+      "MPI Collective Communication",
+      "Data Center Networking",
+      "Distributed Deep Learning",
+      "Performance Modeling"
+    ],
+    "yayin_alanlari": [
+      "Parallel and Distributed Computing",
+      "Parallel Algorithms",
+      "High-Performance Interconnects",
+      "Fault-Tolerant Distributed Systems",
+      "Performance Modeling"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 11,
+        "2022": 4,
+        "2023": 10,
+        "2024": 10,
+        "2025": 13
+      },
+      "yillik_ortalama": 9.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://inf.ethz.ch/people/person-detail.hoefler.html",
+      "openalex_yazar": "https://openalex.org/A5026990786"
+    }
+  },
+  "Gustavo Alonso": {
+    "universite": "ETH Zürich",
+    "ulke": "Switzerland",
+    "bolum": "Department of Computer Science",
+    "unvan": "Full Professor",
+    "openalex_id": "A5103144919",
+    "profil_alanlari": [
+      "Database Systems",
+      "Distributed Systems",
+      "Cloud Computing",
+      "FPGA Acceleration",
+      "Hardware–Software Co-Design"
+    ],
+    "yayin_alanlari": [
+      "Database Systems",
+      "Query Processing",
+      "Fault-Tolerant Distributed Systems",
+      "Parallel and Distributed Computing",
+      "FPGA Acceleration"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 3,
+        "2023": 4,
+        "2024": 3,
+        "2025": 11
+      },
+      "yillik_ortalama": 5.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://people.inf.ethz.ch/alonso/index.html",
+      "openalex_yazar": "https://openalex.org/A5103144919"
+    }
+  },
+  "Timothy Roscoe": {
+    "universite": "ETH Zürich",
+    "ulke": "Switzerland",
+    "bolum": "Department of Computer Science",
+    "unvan": "Full Professor",
+    "openalex_id": "A5072227627",
+    "profil_alanlari": [
+      "Operating Systems",
+      "Multikernel Operating Systems",
+      "Distributed Systems",
+      "Computer Networks",
+      "Hardware–Software Interface Specifications"
+    ],
+    "yayin_alanlari": [
+      "Operating Systems",
+      "Parallel and Distributed Computing",
+      "Fault-Tolerant Distributed Systems",
+      "Cloud Computing",
+      "Software-Defined Networking"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 0.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://inf.ethz.ch/people/person-detail.timothy-roscoe.html",
+      "openalex_yazar": "https://openalex.org/A5072227627"
+    }
+  },
+  "Andreas Krause": {
+    "universite": "ETH Zürich",
+    "ulke": "Switzerland",
+    "bolum": "Department of Computer Science",
+    "unvan": "Full Professor",
+    "openalex_id": "A5003040843",
+    "profil_alanlari": [
+      "Machine Learning",
+      "Probabilistic Inference",
+      "Bayesian Optimization",
+      "Submodular Optimization",
+      "Reinforcement Learning"
+    ],
+    "yayin_alanlari": [
+      "Bandit Algorithms",
+      "Reinforcement Learning in Robotics",
+      "Gaussian Processes",
+      "Bayesian Optimization",
+      "Machine Learning Optimization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 3,
+        "2023": 5,
+        "2024": 5,
+        "2025": 6
+      },
+      "yillik_ortalama": 4.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://inf.ethz.ch/people/person-detail.krausea.html",
+      "openalex_yazar": "https://openalex.org/A5003040843"
+    }
+  },
+  "Thomas Hofmann": {
+    "universite": "ETH Zürich",
+    "ulke": "Switzerland",
+    "bolum": "Department of Computer Science",
+    "unvan": "Full Professor",
+    "openalex_id": "A5102981763",
+    "profil_alanlari": [
+      "Machine Learning",
+      "Natural Language Understanding",
+      "Information Retrieval",
+      "User Analytics",
+      "Probabilistic Latent Semantic Analysis"
+    ],
+    "yayin_alanlari": [
+      "Topic Modeling",
+      "Natural Language Processing",
+      "Neural Networks",
+      "Machine Learning",
+      "Stochastic Optimization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 2,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://inf.ethz.ch/people/person-detail.hofmann.html",
+      "openalex_yazar": "https://openalex.org/A5102981763"
+    }
+  },
+  "Martin Odersky": {
+    "universite": "École polytechnique fédérale de Lausanne",
+    "ulke": "Switzerland",
+    "bolum": "School of Computer and Communication Sciences",
+    "unvan": "Full Professor",
+    "openalex_id": "A5085410724",
+    "profil_alanlari": [
+      "Scala",
+      "Type Systems",
+      "Programming Language Semantics",
+      "Programming Language Design",
+      "Functional Programming",
+      "Compiler Construction"
+    ],
+    "yayin_alanlari": [
+      "Type Systems",
+      "Programming Language Design",
+      "Functional Programming",
+      "Concurrent Programming",
+      "Formal Methods"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 1,
+        "2023": 1,
+        "2024": 1,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://people.epfl.ch/martin.odersky?lang=en",
+      "openalex_yazar": "https://openalex.org/A5085410724"
+    }
+  },
+  "Rachid Guerraoui": {
+    "universite": "École polytechnique fédérale de Lausanne",
+    "ulke": "Switzerland",
+    "bolum": "School of Computer and Communication Sciences",
+    "unvan": "Full Professor",
+    "openalex_id": "A5049321288",
+    "profil_alanlari": [
+      "Distributed Algorithms",
+      "Transactional Memory",
+      "Secure Distributed Storage",
+      "Fault-Tolerant Distributed Systems",
+      "Robust Machine Learning"
+    ],
+    "yayin_alanlari": [
+      "Distributed Consensus",
+      "Fault-Tolerant Distributed Systems",
+      "Concurrent Programming",
+      "Transactional Memory",
+      "Formal Verification"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 6,
+        "2023": 6,
+        "2024": 2,
+        "2025": 1
+      },
+      "yillik_ortalama": 4.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://people.epfl.ch/rachid.guerraoui?lang=en",
+      "openalex_yazar": "https://openalex.org/A5049321288"
+    }
+  },
+  "Anastasia Ailamaki": {
+    "universite": "École polytechnique fédérale de Lausanne",
+    "ulke": "Switzerland",
+    "bolum": "School of Computer and Communication Sciences",
+    "unvan": "Full Professor",
+    "openalex_id": "A5070907021",
+    "profil_alanlari": [
+      "Database Systems",
+      "Real-Time Query Processing",
+      "Physical Database Design",
+      "Hardware-Aware Data Management",
+      "Serverless Analytics"
+    ],
+    "yayin_alanlari": [
+      "Query Processing",
+      "Parallel and Distributed Computing",
+      "Data Management",
+      "Cloud Computing",
+      "Distributed Databases"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 3,
+        "2023": 5,
+        "2024": 2,
+        "2025": 1
+      },
+      "yillik_ortalama": 2.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://people.epfl.ch/anastasia.ailamaki?lang=en",
+      "openalex_yazar": "https://openalex.org/A5070907021"
+    }
+  },
+  "Babak Falsafi": {
+    "universite": "École polytechnique fédérale de Lausanne",
+    "ulke": "Switzerland",
+    "bolum": "School of Computer and Communication Sciences",
+    "unvan": "Full Professor",
+    "openalex_id": "A5057697787",
+    "profil_alanlari": [
+      "Data Center Architecture",
+      "Multiprocessor Architecture",
+      "Cache Coherence",
+      "Memory Prefetching",
+      "Energy-Efficient Computing"
+    ],
+    "yayin_alanlari": [
+      "Multiprocessor Architecture",
+      "Energy-Efficient Computing",
+      "Memory Hierarchy",
+      "Network Packet Processing",
+      "Interconnection Networks"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 0,
+        "2023": 2,
+        "2024": 1,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://people.epfl.ch/babak.falsafi?lang=en",
+      "openalex_yazar": "https://openalex.org/A5057697787"
+    }
+  },
+  "Viktor Kuncak": {
+    "universite": "École polytechnique fédérale de Lausanne",
+    "ulke": "Switzerland",
+    "bolum": "School of Computer and Communication Sciences",
+    "unvan": "Associate Professor",
+    "openalex_id": "A5008699657",
+    "profil_alanlari": [
+      "Formal Verification",
+      "Program Synthesis",
+      "Automated Theorem Proving",
+      "Programming Languages",
+      "Automated Program Repair"
+    ],
+    "yayin_alanlari": [
+      "Formal Verification",
+      "Program Synthesis",
+      "Type Systems",
+      "Software Testing",
+      "Automated Program Repair",
+      "Automata Theory"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 3,
+        "2024": 2,
+        "2025": 0
+      },
+      "yillik_ortalama": 1.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://people.epfl.ch/177241?lang=en",
+      "openalex_yazar": "https://openalex.org/A5008699657"
+    }
+  },
+  "Thomas Neumann": {
+    "universite": "Technical University of Munich",
+    "ulke": "Germany",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor of Data Science and Engineering",
+    "openalex_id": "A5101880157",
+    "profil_alanlari": [
+      "Database Systems",
+      "Query Optimization",
+      "Distributed Query Processing",
+      "Graph Databases",
+      "Query Compilation",
+      "In-Memory Databases"
+    ],
+    "yayin_alanlari": [
+      "Query Optimization",
+      "Query Processing",
+      "Database Systems",
+      "Parallel Query Processing",
+      "Graph Databases"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 10,
+        "2023": 3,
+        "2024": 6,
+        "2025": 6
+      },
+      "yillik_ortalama": 5.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.professoren.tum.de/en/neumann-thomas",
+      "openalex_yazar": "https://openalex.org/A5101880157"
+    }
+  },
+  "Javier Esparza": {
+    "universite": "Technical University of Munich",
+    "ulke": "Germany",
+    "bolum": "Department of Computer Science",
+    "unvan": "Full Professor of Theoretical Computer Science",
+    "openalex_id": "A5090378914",
+    "profil_alanlari": [
+      "Model Checking",
+      "Formal Verification",
+      "Automata Theory",
+      "Petri Nets",
+      "Program Analysis",
+      "Computational Complexity"
+    ],
+    "yayin_alanlari": [
+      "Formal Verification",
+      "Model Checking",
+      "Automata Theory",
+      "Petri Nets",
+      "Program Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 4,
+        "2023": 3,
+        "2024": 3,
+        "2025": 2
+      },
+      "yillik_ortalama": 3.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.professoren.tum.de/en/esparza-estaun-francisco-javier",
+      "openalex_yazar": "https://openalex.org/A5090378914"
+    }
+  },
+  "Stephan Günnemann": {
+    "universite": "Technical University of Munich",
+    "ulke": "Germany",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor (W3, tenured) for Data Analytics and Machine Learning",
+    "openalex_id": "A5074504351",
+    "profil_alanlari": [
+      "Robust Machine Learning",
+      "Graph Neural Networks",
+      "Temporal Data Modeling",
+      "Graph Representation Learning",
+      "Adversarial Robustness"
+    ],
+    "yayin_alanlari": [
+      "Adversarial Robustness",
+      "Graph Neural Networks",
+      "Clustering Algorithms",
+      "Graph Algorithms",
+      "Network Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 8,
+        "2023": 6,
+        "2024": 2,
+        "2025": 7
+      },
+      "yillik_ortalama": 5.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.professoren.tum.de/en/guennemann-stephan",
+      "openalex_yazar": "https://openalex.org/A5074504351"
+    }
+  },
+  "Hans-Joachim Bungartz": {
+    "universite": "Technical University of Munich",
+    "ulke": "Germany",
+    "bolum": "Department of Computer Science",
+    "unvan": "Full Professor (C4) for Scientific Computing",
+    "openalex_id": "A5068403289",
+    "profil_alanlari": [
+      "Scientific Computing",
+      "Sparse Grid Methods",
+      "Parallel Numerical Algorithms",
+      "High-Performance Computing",
+      "Multiscale Simulation"
+    ],
+    "yayin_alanlari": [
+      "High-Performance Computing",
+      "Sparse Grid Methods",
+      "Numerical Analysis",
+      "Parallel and Distributed Computing",
+      "Scientific Visualization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 8,
+        "2022": 2,
+        "2023": 6,
+        "2024": 4,
+        "2025": 1
+      },
+      "yillik_ortalama": 4.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.professoren.tum.de/en/bungartz-hans-joachim",
+      "openalex_yazar": "https://openalex.org/A5068403289"
+    }
+  },
+  "Alexander Pretschner": {
+    "universite": "Technical University of Munich",
+    "ulke": "Germany",
+    "bolum": "Department of Computer Science",
+    "unvan": "Full Professor of Software and Systems Engineering",
+    "openalex_id": "A5002011805",
+    "profil_alanlari": [
+      "Software Engineering",
+      "Model-Based Testing",
+      "Software Testing",
+      "Information Security",
+      "Data Usage Control"
+    ],
+    "yayin_alanlari": [
+      "Software Testing",
+      "Model-Based Testing",
+      "Software Engineering",
+      "Formal Verification",
+      "Data Usage Control"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 3,
+        "2023": 4,
+        "2024": 4,
+        "2025": 1
+      },
+      "yillik_ortalama": 3.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.professoren.tum.de/en/pretschner-alexander",
+      "openalex_yazar": "https://openalex.org/A5002011805"
+    }
+  },
+  "Arie van Deursen": {
+    "universite": "Delft University of Technology",
+    "ulke": "Netherlands",
+    "bolum": "Department of Software Technology",
+    "unvan": "Professor of Software Engineering",
+    "openalex_id": "A5090401584",
+    "profil_alanlari": [
+      "Software Engineering",
+      "Software Testing",
+      "Software Architecture",
+      "Trustworthy AI",
+      "Language Models for Code",
+      "Human Factors in Software Engineering"
+    ],
+    "yayin_alanlari": [
+      "Empirical Software Engineering",
+      "Software Evolution",
+      "Software Architecture",
+      "Software Testing",
+      "Model-Driven Engineering"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 1,
+        "2023": 2,
+        "2024": 1,
+        "2025": 2
+      },
+      "yillik_ortalama": 2.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://research.tudelft.nl/en/persons/a-van-deursen/",
+      "openalex_yazar": "https://openalex.org/A5090401584"
+    }
+  },
+  "Andy Zaidman": {
+    "universite": "Delft University of Technology",
+    "ulke": "Netherlands",
+    "bolum": "Department of Software Technology",
+    "unvan": "Full Professor of Software Engineering",
+    "openalex_id": "A5046237164",
+    "profil_alanlari": [
+      "Software Testing",
+      "Software Evolution",
+      "Mutation Testing",
+      "Automated Test Generation",
+      "Empirical Software Engineering"
+    ],
+    "yayin_alanlari": [
+      "Software Testing",
+      "Software Evolution",
+      "Mining Software Repositories",
+      "Empirical Software Engineering",
+      "Software Reliability"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 5,
+        "2023": 3,
+        "2024": 4,
+        "2025": 2
+      },
+      "yillik_ortalama": 3.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://serg.ewi.tudelft.nl/members/andy-zaidman/",
+      "openalex_yazar": "https://openalex.org/A5046237164"
+    }
+  },
+  "Mathijs de Weerdt": {
+    "universite": "Delft University of Technology",
+    "ulke": "Netherlands",
+    "bolum": "Department of Software Technology",
+    "unvan": "Full Professor on Algorithms for Planning and Scheduling",
+    "openalex_id": "A5070981277",
+    "profil_alanlari": [
+      "Planning and Scheduling Algorithms",
+      "Constraint Programming",
+      "Decision Diagrams",
+      "Combinatorial Optimization",
+      "Multi-Objective Optimization"
+    ],
+    "yayin_alanlari": [
+      "Multi-Agent Systems",
+      "Automated Planning",
+      "Constraint Satisfaction",
+      "Power System Optimization",
+      "Computational Game Theory"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 4,
+        "2023": 3,
+        "2024": 1,
+        "2025": 3
+      },
+      "yillik_ortalama": 2.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.tudelft.nl/en/eemcs/the-faculty/departments/software-technology/algorithmics/people/mathijs-de-weerdt",
+      "openalex_yazar": "https://openalex.org/A5070981277"
+    }
+  },
+  "Neil Yorke-Smith": {
+    "universite": "Delft University of Technology",
+    "ulke": "Netherlands",
+    "bolum": "Department of Software Technology",
+    "unvan": "Associate Professor of Socio-Technical Algorithmics",
+    "openalex_id": "A5006046553",
+    "profil_alanlari": [
+      "Data-Driven Optimization",
+      "Reinforcement Learning",
+      "Agent-Based Modeling",
+      "Social Simulation",
+      "Decision Support"
+    ],
+    "yayin_alanlari": [
+      "Automated Planning",
+      "Multi-Agent Systems",
+      "Constraint Satisfaction",
+      "Knowledge Representation",
+      "Planning and Scheduling Algorithms"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 5,
+        "2023": 7,
+        "2024": 6,
+        "2025": 5
+      },
+      "yillik_ortalama": 5.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.tudelft.nl/en/eemcs/the-faculty/departments/software-technology/algorithmics/people/neil-yorke-smith",
+      "openalex_yazar": "https://openalex.org/A5006046553"
+    }
+  },
+  "Johan Pouwelse": {
+    "universite": "Delft University of Technology",
+    "ulke": "Netherlands",
+    "bolum": "Department of Software Technology",
+    "unvan": "Associate Professor",
+    "openalex_id": "A5042627015",
+    "profil_alanlari": [
+      "Peer-to-Peer Networks",
+      "Decentralized Systems",
+      "Blockchain",
+      "Cooperative Resource Management"
+    ],
+    "yayin_alanlari": [
+      "Peer-to-Peer Networks",
+      "Blockchain",
+      "Network Traffic Management",
+      "Distributed Trust"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 1,
+        "2023": 2,
+        "2024": 2,
+        "2025": 0
+      },
+      "yillik_ortalama": 1.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.tudelft.nl/en/eemcs/the-faculty/departments/software-technology/data-intensive-systems/people/johan-pouwelse-1",
+      "openalex_yazar": "https://openalex.org/A5042627015"
+    }
+  },
+  "Antoine Miné": {
+    "universite": "Sorbonne Université",
+    "ulke": "France",
+    "bolum": "Laboratoire d’informatique de Sorbonne Université (LIP6)",
+    "unvan": "Full Professor",
+    "openalex_id": "A5069148908",
+    "profil_alanlari": [
+      "Static Analysis",
+      "Abstract Interpretation",
+      "Numerical Abstract Domains",
+      "Floating-Point Analysis",
+      "Embedded Software Verification",
+      "Concurrent Program Analysis"
+    ],
+    "yayin_alanlari": [
+      "Static Analysis",
+      "Abstract Interpretation",
+      "Formal Verification",
+      "Type Systems",
+      "Numerical Abstract Domains"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 1,
+        "2023": 2,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://mine.perso.lip6.fr/",
+      "openalex_yazar": "https://openalex.org/A5069148908"
+    }
+  },
+  "Isabelle Bloch": {
+    "universite": "Sorbonne Université",
+    "ulke": "France",
+    "bolum": "Laboratoire d’informatique de Sorbonne Université (LIP6)",
+    "unvan": "Full Professor",
+    "openalex_id": "A5088407901",
+    "profil_alanlari": [
+      "Hybrid AI",
+      "Explainable AI",
+      "Spatial Reasoning",
+      "Mathematical Morphology",
+      "Fuzzy Logic",
+      "Medical Image Analysis"
+    ],
+    "yayin_alanlari": [
+      "Medical Image Segmentation",
+      "Image Processing",
+      "Medical Image Analysis",
+      "Mathematical Morphology",
+      "Knowledge Representation"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 10,
+        "2023": 7,
+        "2024": 8,
+        "2025": 7
+      },
+      "yillik_ortalama": 7.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.lip6.fr/actualite/personnes-fiche.php?ident=P1486",
+      "openalex_yazar": "https://openalex.org/A5088407901"
+    }
+  },
+  "Serge Fdida": {
+    "universite": "Sorbonne Université",
+    "ulke": "France",
+    "bolum": "Laboratoire d’informatique de Sorbonne Université (LIP6)",
+    "unvan": "Full Professor",
+    "openalex_id": "A5104706314",
+    "profil_alanlari": [
+      "Internet Architecture",
+      "Network Testbeds",
+      "5G and Beyond",
+      "Radio Access Network Optimization",
+      "Internet Resilience"
+    ],
+    "yayin_alanlari": [
+      "Network Traffic Management",
+      "Software-Defined Networking",
+      "5G Wireless Networks",
+      "Mobile Ad Hoc Networks",
+      "Peer-to-Peer Networks"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 2,
+        "2023": 1,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 1.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.lip6.fr/actualite/personnes-fiche.php?ident=P1600",
+      "openalex_yazar": "https://openalex.org/A5104706314"
+    }
+  },
+  "Anne Fladenmuller": {
+    "universite": "Sorbonne Université",
+    "ulke": "France",
+    "bolum": "Laboratoire d’informatique de Sorbonne Université (LIP6)",
+    "unvan": "Full Professor",
+    "openalex_id": "A5040567817",
+    "profil_alanlari": [
+      "Wireless and Mobile Networks",
+      "Passive Wi-Fi Measurement",
+      "Wireless Mesh Networks",
+      "Wireless Intrusion Detection",
+      "Software-Defined Networking"
+    ],
+    "yayin_alanlari": [
+      "Mobile Ad Hoc Networks",
+      "Wireless and Mobile Networks",
+      "Delay-Tolerant Networks",
+      "Wireless Localization",
+      "Network Traffic Management"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 1,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 0.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.lip6.fr/actualite/personnes-fiche.php?ident=P1527",
+      "openalex_yazar": "https://openalex.org/A5040567817"
+    }
+  },
+  "Pierre Sens": {
+    "universite": "Sorbonne Université",
+    "ulke": "France",
+    "bolum": "Laboratoire d’informatique de Sorbonne Université (LIP6)",
+    "unvan": "Full Professor",
+    "openalex_id": "A5046707342",
+    "profil_alanlari": [
+      "Fault-Tolerant Distributed Systems",
+      "Failure Detection",
+      "Peer-to-Peer File Systems",
+      "Distributed Data Management",
+      "Dynamic Distributed Systems"
+    ],
+    "yayin_alanlari": [
+      "Fault-Tolerant Distributed Systems",
+      "Parallel and Distributed Computing",
+      "Cloud Computing",
+      "Resource Allocation",
+      "Peer-to-Peer Networks"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 1,
+        "2023": 1,
+        "2024": 2,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.lip6.fr/actualite/personnes-fiche.php?ident=P1365",
+      "openalex_yazar": "https://openalex.org/A5046707342"
+    }
+  },
+  "Alessandro Mei": {
+    "universite": "Sapienza University of Rome",
+    "ulke": "Italy",
+    "bolum": "Dipartimento di Informatica",
+    "unvan": "Full Professor",
+    "openalex_id": "A5050834543",
+    "profil_alanlari": [
+      "Distributed Systems",
+      "Computer Networks",
+      "Computer Systems Security",
+      "Blockchain",
+      "Cloud Computing"
+    ],
+    "yayin_alanlari": [
+      "Wireless Sensor Networks",
+      "Network Security",
+      "Mobile Ad Hoc Networks",
+      "Blockchain",
+      "Delay-Tolerant Networks"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 2,
+        "2024": 1,
+        "2025": 7
+      },
+      "yillik_ortalama": 2.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.di.uniroma1.it/en/docenti/Mei%20Alessandro",
+      "openalex_yazar": "https://openalex.org/A5050834543"
+    }
+  },
+  "Walter Quattrociocchi": {
+    "universite": "Sapienza University of Rome",
+    "ulke": "Italy",
+    "bolum": "Dipartimento di Informatica",
+    "unvan": "Full Professor",
+    "openalex_id": "A5008291667",
+    "profil_alanlari": [
+      "Computational Social Science",
+      "Social Network Analysis",
+      "Misinformation",
+      "Echo Chambers",
+      "Online Polarization"
+    ],
+    "yayin_alanlari": [
+      "Misinformation",
+      "Social Network Analysis",
+      "Social Media and Politics",
+      "Opinion Dynamics",
+      "Online Polarization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 5,
+        "2023": 5,
+        "2024": 10,
+        "2025": 12
+      },
+      "yillik_ortalama": 7.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.di.uniroma1.it/en/docenti/Quattrociocchi%20Walter",
+      "openalex_yazar": "https://openalex.org/A5008291667"
+    }
+  },
+  "Emanuele Rodolà": {
+    "universite": "Sapienza University of Rome",
+    "ulke": "Italy",
+    "bolum": "Dipartimento di Informatica",
+    "unvan": "Full Professor",
+    "openalex_id": "A5087051832",
+    "profil_alanlari": [
+      "Representation Learning",
+      "Model Merging",
+      "Geometric Deep Learning",
+      "Graph Neural Networks",
+      "Multimodal Learning"
+    ],
+    "yayin_alanlari": [
+      "3D Shape Analysis",
+      "Computer Graphics",
+      "Geometric Data Analysis",
+      "Domain Adaptation",
+      "3D Reconstruction"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 6,
+        "2023": 1,
+        "2024": 4,
+        "2025": 1
+      },
+      "yillik_ortalama": 3.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.di.uniroma1.it/en/docenti/Rodol%C3%A0%20Emanuele",
+      "openalex_yazar": "https://openalex.org/A5087051832"
+    }
+  },
+  "Enrico Tronci": {
+    "universite": "Sapienza University of Rome",
+    "ulke": "Italy",
+    "bolum": "Dipartimento di Informatica",
+    "unvan": "Full Professor",
+    "openalex_id": "A5010524910",
+    "profil_alanlari": [
+      "Model Checking",
+      "Formal Verification",
+      "Cyber-Physical Systems",
+      "Automatic Controller Synthesis",
+      "Hybrid Systems"
+    ],
+    "yayin_alanlari": [
+      "Formal Verification",
+      "Model Checking",
+      "Controller Synthesis",
+      "Embedded Systems",
+      "Software Testing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 9,
+        "2022": 2,
+        "2023": 4,
+        "2024": 1,
+        "2025": 1
+      },
+      "yillik_ortalama": 3.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.di.uniroma1.it/en/docenti/Tronci%20Enrico",
+      "openalex_yazar": "https://openalex.org/A5010524910"
+    }
+  },
+  "Daniele Venturi": {
+    "universite": "Sapienza University of Rome",
+    "ulke": "Italy",
+    "bolum": "Dipartimento di Informatica",
+    "unvan": "Full Professor",
+    "openalex_id": "A5028263902",
+    "profil_alanlari": [
+      "Theoretical Cryptography",
+      "Leakage-Resilient Cryptography",
+      "Tamper-Resilient Cryptography",
+      "Zero-Knowledge Proofs",
+      "Secure Multiparty Computation"
+    ],
+    "yayin_alanlari": [
+      "Public-Key Cryptography",
+      "Leakage-Resilient Cryptography",
+      "Zero-Knowledge Proofs",
+      "Authentication Protocols",
+      "Quantum Cryptography"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 3,
+        "2023": 0,
+        "2024": 2,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.di.uniroma1.it/en/docenti/Venturi%20Daniele",
+      "openalex_yazar": "https://openalex.org/A5028263902"
+    }
+  },
+  "Leslie Ann Goldberg": {
+    "universite": "University of Oxford",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor of Computer Science",
+    "openalex_id": "A5029293569",
+    "profil_alanlari": [
+      "Randomized Algorithms",
+      "Computational Complexity",
+      "Approximate Counting",
+      "Random Sampling",
+      "Spin Systems",
+      "Contention Resolution"
+    ],
+    "yayin_alanlari": [
+      "Computational Complexity",
+      "Approximate Counting",
+      "Approximation Algorithms",
+      "Graph Algorithms",
+      "Markov Chain Monte Carlo"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 4,
+        "2023": 2,
+        "2024": 9,
+        "2025": 3
+      },
+      "yillik_ortalama": 5.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.ox.ac.uk/people/leslieann.goldberg/",
+      "openalex_yazar": "https://openalex.org/A5029293569"
+    }
+  },
+  "Michael Wooldridge": {
+    "universite": "University of Oxford",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science",
+    "unvan": "Ashall Professor of Foundations of Artificial Intelligence",
+    "openalex_id": "A5065393757",
+    "profil_alanlari": [
+      "Artificial Intelligence",
+      "Multi-Agent Systems",
+      "Computational Game Theory",
+      "Rational Verification",
+      "Reasoning About Rational Agents"
+    ],
+    "yayin_alanlari": [
+      "Multi-Agent Systems",
+      "Computational Game Theory",
+      "Computational Social Choice",
+      "Temporal Logic",
+      "Formal Verification"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 11,
+        "2023": 6,
+        "2024": 4,
+        "2025": 0
+      },
+      "yillik_ortalama": 5.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.ox.ac.uk/people/michael.wooldridge/",
+      "openalex_yazar": "https://openalex.org/A5065393757"
+    }
+  },
+  "Nobuko Yoshida": {
+    "universite": "University of Oxford",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science",
+    "unvan": "Christopher Strachey Professor of Computer Science",
+    "openalex_id": "A5054171989",
+    "profil_alanlari": [
+      "Multiparty Session Types",
+      "Process Calculi",
+      "Concurrency Theory",
+      "Protocol Verification",
+      "Information Flow Control"
+    ],
+    "yayin_alanlari": [
+      "Multiparty Session Types",
+      "Type Systems",
+      "Process Calculi",
+      "Formal Verification",
+      "Concurrent Programming"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 6,
+        "2023": 3,
+        "2024": 5,
+        "2025": 6
+      },
+      "yillik_ortalama": 5.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.ox.ac.uk/people/nobuko.yoshida/",
+      "openalex_yazar": "https://openalex.org/A5054171989"
+    }
+  },
+  "Ian Horrocks": {
+    "universite": "University of Oxford",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor of Computer Science",
+    "openalex_id": "A5060350556",
+    "profil_alanlari": [
+      "Knowledge Representation",
+      "Description Logics",
+      "Ontology Languages",
+      "Automated Reasoning",
+      "Semantic Web",
+      "Knowledge Graphs"
+    ],
+    "yayin_alanlari": [
+      "Semantic Web",
+      "Ontology Engineering",
+      "Description Logics",
+      "Knowledge Representation",
+      "Biomedical Ontologies",
+      "Ontology-Based Query Answering"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 3,
+        "2023": 4,
+        "2024": 1,
+        "2025": 1
+      },
+      "yillik_ortalama": 2.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.ox.ac.uk/ian.horrocks/",
+      "openalex_yazar": "https://openalex.org/A5060350556"
+    }
+  },
+  "Neil Lawrence": {
+    "universite": "University of Cambridge",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science and Technology",
+    "unvan": "The DeepMind Professor of Machine Learning",
+    "openalex_id": "A5023849469",
+    "profil_alanlari": [
+      "Machine Learning",
+      "Probabilistic Modeling",
+      "Gaussian Processes",
+      "Uncertainty Quantification",
+      "Data Governance"
+    ],
+    "yayin_alanlari": [
+      "Gaussian Processes",
+      "Bayesian Modeling",
+      "Latent Variable Models",
+      "Neural Networks",
+      "Gene Regulatory Network Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 2,
+        "2023": 3,
+        "2024": 2,
+        "2025": 5
+      },
+      "yillik_ortalama": 2.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cst.cam.ac.uk/people/ndl21",
+      "openalex_yazar": "https://openalex.org/A5023849469"
+    }
+  },
+  "Cecilia Mascolo": {
+    "universite": "University of Cambridge",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science and Technology",
+    "unvan": "Professor of Mobile Systems",
+    "openalex_id": "A5010623957",
+    "profil_alanlari": [
+      "Mobile and Wearable Systems",
+      "Mobile Sensing",
+      "Mobile Health",
+      "On-Device Machine Learning",
+      "Audio Sensing"
+    ],
+    "yayin_alanlari": [
+      "Human Activity Recognition",
+      "Delay-Tolerant Networks",
+      "Human Mobility Modeling",
+      "Mobile Sensing",
+      "Social Network Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 9,
+        "2023": 3,
+        "2024": 5,
+        "2025": 5
+      },
+      "yillik_ortalama": 5.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cst.cam.ac.uk/people/cm542",
+      "openalex_yazar": "https://openalex.org/A5010623957"
+    }
+  },
+  "Peter Sewell": {
+    "universite": "University of Cambridge",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science and Technology",
+    "unvan": "Professor of Computer Science",
+    "openalex_id": "A5083405043",
+    "profil_alanlari": [
+      "Programming Language Semantics",
+      "Instruction Set Architecture Semantics",
+      "Weak Memory Models",
+      "Formal Verification",
+      "Concurrency Theory"
+    ],
+    "yayin_alanlari": [
+      "Programming Language Semantics",
+      "Weak Memory Models",
+      "Concurrent Programming",
+      "Formal Verification",
+      "Type Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 1,
+        "2023": 3,
+        "2024": 2,
+        "2025": 3
+      },
+      "yillik_ortalama": 1.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cst.cam.ac.uk/people/pes20",
+      "openalex_yazar": "https://openalex.org/A5083405043"
+    }
+  },
+  "Andrew Davison": {
+    "universite": "Imperial College London",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computing",
+    "unvan": "Professor of Robot Vision",
+    "openalex_id": "A5108137333",
+    "profil_alanlari": [
+      "Robot Vision",
+      "Simultaneous Localization and Mapping",
+      "3D Scene Reconstruction",
+      "Semantic Mapping"
+    ],
+    "yayin_alanlari": [
+      "Simultaneous Localization and Mapping",
+      "Robotic Localization",
+      "3D Scene Reconstruction",
+      "Visual Tracking"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 5,
+        "2023": 1,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 1.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://profiles.imperial.ac.uk/a.davison",
+      "openalex_yazar": "https://openalex.org/A5108137333"
+    }
+  },
+  "Francesca Toni": {
+    "universite": "Imperial College London",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computing",
+    "unvan": "Professor in Computational Logic",
+    "openalex_id": "A5078354590",
+    "profil_alanlari": [
+      "Computational Argumentation",
+      "Assumption-Based Argumentation",
+      "Explainable AI",
+      "Computational Logic"
+    ],
+    "yayin_alanlari": [
+      "Computational Argumentation",
+      "Logic Programming",
+      "Multi-Agent Systems",
+      "Explainable AI"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 0,
+        "2023": 9,
+        "2024": 3,
+        "2025": 3
+      },
+      "yillik_ortalama": 3.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://profiles.imperial.ac.uk/f.toni",
+      "openalex_yazar": "https://openalex.org/A5078354590"
+    }
+  },
+  "Philippa Gardner": {
+    "universite": "Imperial College London",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computing",
+    "unvan": "Professor of Theoretical Computer Science",
+    "openalex_id": "A5047951273",
+    "profil_alanlari": [
+      "Formal Verification",
+      "Concurrent Separation Logic",
+      "Symbolic Execution",
+      "Compositional Testing"
+    ],
+    "yayin_alanlari": [
+      "Separation Logic",
+      "Formal Verification",
+      "Programming Language Semantics",
+      "Program Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 1,
+        "2024": 2,
+        "2025": 3
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://profiles.imperial.ac.uk/p.gardner",
+      "openalex_yazar": "https://openalex.org/A5047951273"
+    }
+  },
+  "Wayne Luk": {
+    "universite": "Imperial College London",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computing",
+    "unvan": "Professor of Computer Engineering",
+    "openalex_id": "A5057940557",
+    "profil_alanlari": [
+      "Reconfigurable Computing",
+      "Custom Computing",
+      "FPGA Acceleration",
+      "Hardware–Software Co-Design"
+    ],
+    "yayin_alanlari": [
+      "Reconfigurable Computing",
+      "FPGA Acceleration",
+      "Embedded Systems",
+      "Parallel Computing",
+      "Hardware Design Automation"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 13,
+        "2022": 8,
+        "2023": 5,
+        "2024": 7,
+        "2025": 4
+      },
+      "yillik_ortalama": 7.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://profiles.imperial.ac.uk/w.luk",
+      "openalex_yazar": "https://openalex.org/A5057940557"
+    }
+  },
+  "Paul Kelly": {
+    "universite": "Imperial College London",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computing",
+    "unvan": "Professor of Software Technology",
+    "openalex_id": "A5000319133",
+    "profil_alanlari": [
+      "Optimizing Compilers",
+      "Parallel Computing",
+      "Domain-Specific Languages",
+      "Performance Modeling"
+    ],
+    "yayin_alanlari": [
+      "Optimizing Compilers",
+      "Parallel Computing",
+      "Domain-Specific Languages",
+      "Performance Optimization",
+      "Finite Element Methods"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 5,
+        "2023": 4,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 2.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://profiles.imperial.ac.uk/p.kelly",
+      "openalex_yazar": "https://openalex.org/A5000319133"
+    }
+  },
+  "David Silver": {
+    "universite": "University College London",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor of Computer Science",
+    "openalex_id": "A5091771290",
+    "profil_alanlari": [
+      "Reinforcement Learning",
+      "Monte Carlo Tree Search",
+      "Self-Play",
+      "Game-Playing AI"
+    ],
+    "yayin_alanlari": [
+      "Deep Reinforcement Learning",
+      "Model-Based Reinforcement Learning",
+      "Monte Carlo Tree Search",
+      "Self-Play"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 2,
+        "2023": 1,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 2.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://profiles.ucl.ac.uk/15149-david-silver",
+      "openalex_yazar": "https://openalex.org/A5091771290"
+    }
+  },
+  "Niloy Mitra": {
+    "universite": "University College London",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor of Geometry Processing",
+    "openalex_id": "A5058170430",
+    "profil_alanlari": [
+      "Geometry Processing",
+      "Generative Models",
+      "3D Shape Modeling",
+      "Appearance Modeling"
+    ],
+    "yayin_alanlari": [
+      "3D Shape Modeling",
+      "Geometry Processing",
+      "Computer Graphics",
+      "Shape Correspondence",
+      "3D Generative Models"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 12,
+        "2022": 6,
+        "2023": 3,
+        "2024": 2,
+        "2025": 5
+      },
+      "yillik_ortalama": 5.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://profiles.ucl.ac.uk/31667",
+      "openalex_yazar": "https://openalex.org/A5058170430"
+    }
+  },
+  "Anna Cox": {
+    "universite": "University College London",
+    "ulke": "United Kingdom",
+    "bolum": "UCL Interaction Centre",
+    "unvan": "Professor of Human-Computer Interaction",
+    "openalex_id": "A5043657725",
+    "profil_alanlari": [
+      "Human–Computer Interaction",
+      "Digital Work",
+      "Workplace Wellbeing",
+      "Work–Life Boundaries",
+      "Digital Health"
+    ],
+    "yayin_alanlari": [
+      "User Interface Design",
+      "Personal Information Management",
+      "Digital Wellbeing",
+      "Game User Experience",
+      "Gamification"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 3,
+        "2023": 2,
+        "2024": 7,
+        "2025": 3
+      },
+      "yillik_ortalama": 4.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://profiles.ucl.ac.uk/4715-anna-cox",
+      "openalex_yazar": "https://openalex.org/A5043657725"
+    }
+  },
+  "David Barber": {
+    "universite": "University College London",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor of Machine Learning",
+    "openalex_id": "A5101763101",
+    "profil_alanlari": [
+      "Probabilistic Modeling",
+      "Probabilistic Reasoning",
+      "Trustworthy AI",
+      "Neural Network Architectures"
+    ],
+    "yayin_alanlari": [
+      "Bayesian Modeling",
+      "Gaussian Processes",
+      "Approximate Inference",
+      "Neural Networks"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 0,
+        "2023": 2,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://profiles.ucl.ac.uk/9842-david-barber",
+      "openalex_yazar": "https://openalex.org/A5101763101"
+    }
+  },
+  "Arthur Gretton": {
+    "universite": "University College London",
+    "ulke": "United Kingdom",
+    "bolum": "Gatsby Computational Neuroscience Unit",
+    "unvan": "Professor of Machine Learning",
+    "openalex_id": "A5004160420",
+    "profil_alanlari": [
+      "Kernel Methods",
+      "Nonparametric Hypothesis Testing",
+      "Generative Models",
+      "Causal Inference",
+      "Representation Learning"
+    ],
+    "yayin_alanlari": [
+      "Kernel Methods",
+      "Kernel Two-Sample Tests",
+      "Maximum Mean Discrepancy",
+      "Causal Inference",
+      "Generative Models"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 1,
+        "2023": 3,
+        "2024": 0,
+        "2025": 3
+      },
+      "yillik_ortalama": 1.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://profiles.ucl.ac.uk/28698-arthur-gretton",
+      "openalex_yazar": "https://openalex.org/A5004160420"
+    }
+  },
+  "Jane Hillston": {
+    "universite": "University of Edinburgh",
+    "ulke": "United Kingdom",
+    "bolum": "School of Informatics",
+    "unvan": "Professor of Quantitative Modelling",
+    "openalex_id": "A5035860397",
+    "profil_alanlari": [
+      "Quantitative Modelling",
+      "Stochastic Process Algebras",
+      "Collective Adaptive Systems",
+      "Performance Modelling"
+    ],
+    "yayin_alanlari": [
+      "Formal Verification",
+      "Petri Nets",
+      "Stochastic Modelling",
+      "Simulation",
+      "Systems Biology"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 1,
+        "2023": 1,
+        "2024": 2,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://homepages.inf.ed.ac.uk/jeh/",
+      "openalex_yazar": "https://openalex.org/A5035860397"
+    }
+  },
+  "Amos Storkey": {
+    "universite": "University of Edinburgh",
+    "ulke": "United Kingdom",
+    "bolum": "School of Informatics",
+    "unvan": "Personal Chair of Machine Learning & Artificial Intelligence",
+    "openalex_id": "A5007901825",
+    "profil_alanlari": [
+      "Data-Efficient Machine Learning",
+      "Reinforcement Learning",
+      "Continual Learning",
+      "Generative Models",
+      "Bayesian Methods"
+    ],
+    "yayin_alanlari": [
+      "Few-Shot Learning",
+      "Domain Adaptation",
+      "Neural Networks",
+      "Bayesian Inference",
+      "Brain Connectivity"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 3,
+        "2023": 5,
+        "2024": 4,
+        "2025": 1
+      },
+      "yillik_ortalama": 3.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.research.ed.ac.uk/en/persons/amos-storkey/",
+      "openalex_yazar": "https://openalex.org/A5007901825"
+    }
+  },
+  "Frank Keller": {
+    "universite": "University of Edinburgh",
+    "ulke": "United Kingdom",
+    "bolum": "School of Informatics",
+    "unvan": "Personal Chair in Computational Cognitive Science",
+    "openalex_id": "A5054936589",
+    "profil_alanlari": [
+      "Natural Language Processing",
+      "Language and Vision",
+      "Computational Narrative"
+    ],
+    "yayin_alanlari": [
+      "Psycholinguistics",
+      "Syntax and Semantics",
+      "Natural Language Processing",
+      "Multimodal Learning",
+      "Text Summarization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 1,
+        "2024": 3,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.research.ed.ac.uk/en/persons/frank-keller/",
+      "openalex_yazar": "https://openalex.org/A5054936589"
+    }
+  },
+  "Michael Rovatsos": {
+    "universite": "University of Edinburgh",
+    "ulke": "United Kingdom",
+    "bolum": "School of Informatics",
+    "unvan": "Personal Chair of Artificial Intelligence",
+    "openalex_id": "A5004220968",
+    "profil_alanlari": [
+      "Artificial Intelligence",
+      "Multi-Agent Systems",
+      "Collective Intelligence",
+      "Social Computation",
+      "AI Ethics"
+    ],
+    "yayin_alanlari": [
+      "Multi-Agent Systems",
+      "Negotiation",
+      "Trust",
+      "Automated Planning",
+      "Responsible AI"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 0,
+        "2023": 1,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 0.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.research.ed.ac.uk/en/persons/michael-rovatsos/",
+      "openalex_yazar": "https://openalex.org/A5004220968"
+    }
+  },
+  "Sophia Ananiadou": {
+    "universite": "University of Manchester",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science",
+    "unvan": "Chair in Computer Science",
+    "openalex_id": "A5077976343",
+    "profil_alanlari": [
+      "Natural Language Processing",
+      "Text Mining",
+      "Computational Terminology",
+      "Information Extraction",
+      "Emotion Detection"
+    ],
+    "yayin_alanlari": [
+      "Biomedical Text Mining",
+      "Information Extraction",
+      "Natural Language Processing",
+      "Topic Modelling",
+      "Terminology Mining"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 10,
+        "2023": 6,
+        "2024": 5,
+        "2025": 3
+      },
+      "yillik_ortalama": 6.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://research.manchester.ac.uk/en/persons/sophia.ananiadou/",
+      "openalex_yazar": "https://openalex.org/A5077976343"
+    }
+  },
+  "Uli Sattler": {
+    "universite": "University of Manchester",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5072391425",
+    "profil_alanlari": [
+      "Description Logics",
+      "Modal and Dynamic Logics",
+      "Automated Deduction",
+      "Ontology Engineering"
+    ],
+    "yayin_alanlari": [
+      "Description Logics",
+      "Semantic Web",
+      "Ontology Reasoning",
+      "Knowledge Representation",
+      "Biomedical Ontologies"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://research.manchester.ac.uk/en/persons/uli.sattler/",
+      "openalex_yazar": "https://openalex.org/A5072391425"
+    }
+  },
+  "Carole Goble": {
+    "universite": "University of Manchester",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5027899893",
+    "profil_alanlari": [
+      "Digital Research Infrastructure",
+      "Computational Workflows",
+      "Research Reproducibility",
+      "Semantic Web",
+      "FAIR Data"
+    ],
+    "yayin_alanlari": [
+      "Scientific Workflows",
+      "Research Data Management",
+      "Semantic Web and Ontologies",
+      "Distributed Computing",
+      "Bioinformatics Infrastructure"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 8,
+        "2022": 9,
+        "2023": 5,
+        "2024": 2,
+        "2025": 8
+      },
+      "yillik_ortalama": 6.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://research.manchester.ac.uk/en/persons/carole.goble/",
+      "openalex_yazar": "https://openalex.org/A5027899893"
+    }
+  },
+  "Andrew Stewart": {
+    "universite": "University of Manchester",
+    "ulke": "United Kingdom",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor of Cognitive Science and Head of Department",
+    "openalex_id": "A5011469121",
+    "profil_alanlari": [
+      "Data Visualisation",
+      "Language",
+      "Open Science",
+      "Reproducible Research"
+    ],
+    "yayin_alanlari": [
+      "Data Visualisation",
+      "Language Processing",
+      "Psycholinguistics",
+      "Reading Comprehension",
+      "Open Research"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 1,
+        "2023": 2,
+        "2024": 1,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://research.manchester.ac.uk/en/persons/andrew.j.stewart/",
+      "openalex_yazar": "https://openalex.org/A5011469121"
+    }
+  },
+  "Jie Tang": {
+    "universite": "Tsinghua University",
+    "ulke": "China",
+    "bolum": "Department of Computer Science and Technology",
+    "unvan": "WeBank Chair Professor",
+    "openalex_id": "A5044791875",
+    "profil_alanlari": [
+      "Artificial Intelligence",
+      "Social Network Analysis",
+      "Data Mining",
+      "Machine Learning",
+      "Knowledge Graphs",
+      "Large Language Models"
+    ],
+    "yayin_alanlari": [
+      "Social Network Analysis",
+      "Graph Representation Learning",
+      "Recommender Systems",
+      "Information Retrieval",
+      "Large Language Models"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 16,
+        "2022": 7,
+        "2023": 10,
+        "2024": 8,
+        "2025": 10
+      },
+      "yillik_ortalama": 10.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.tsinghua.edu.cn/csen/info/1303/4319.htm",
+      "openalex_yazar": "https://openalex.org/A5044791875"
+    }
+  },
+  "Juanzi Li": {
+    "universite": "Tsinghua University",
+    "ulke": "China",
+    "bolum": "Department of Computer Science and Technology",
+    "unvan": "Professor",
+    "openalex_id": "A5003324011",
+    "profil_alanlari": [
+      "Semantic Web",
+      "Knowledge Graphs",
+      "Ontology Engineering",
+      "Text Mining",
+      "Social Network Analysis"
+    ],
+    "yayin_alanlari": [
+      "Semantic Web and Ontologies",
+      "Knowledge Graphs",
+      "Natural Language Processing",
+      "Topic Modeling",
+      "Graph Neural Networks"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 3,
+        "2023": 5,
+        "2024": 4,
+        "2025": 5
+      },
+      "yillik_ortalama": 4.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.tsinghua.edu.cn/csen/info/1303/4318.htm",
+      "openalex_yazar": "https://openalex.org/A5003324011"
+    }
+  },
+  "Guoliang Li": {
+    "universite": "Tsinghua University",
+    "ulke": "China",
+    "bolum": "Department of Computer Science and Technology",
+    "unvan": "Professor",
+    "openalex_id": "A5100451576",
+    "profil_alanlari": [
+      "Database Systems",
+      "Machine Learning for Databases",
+      "Crowdsourcing",
+      "Spatiotemporal Data Management",
+      "Data Cleaning and Integration"
+    ],
+    "yayin_alanlari": [
+      "Query Optimization",
+      "Database Tuning",
+      "String Similarity Search",
+      "Data Cleaning and Integration",
+      "Crowdsourcing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 18,
+        "2022": 15,
+        "2023": 17,
+        "2024": 27,
+        "2025": 17
+      },
+      "yillik_ortalama": 18.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.tsinghua.edu.cn/csen/info/1303/4317.htm",
+      "openalex_yazar": "https://openalex.org/A5100451576"
+    }
+  },
+  "Maosong Sun": {
+    "universite": "Tsinghua University",
+    "ulke": "China",
+    "bolum": "Department of Computer Science and Technology",
+    "unvan": "Professor",
+    "openalex_id": "A5046448314",
+    "profil_alanlari": [
+      "Computational Linguistics",
+      "Natural Language Processing",
+      "Chinese Language Processing",
+      "Information Retrieval",
+      "Social Computing"
+    ],
+    "yayin_alanlari": [
+      "Chinese Language Processing",
+      "Natural Language Processing",
+      "Large Language Models",
+      "Knowledge Graphs",
+      "Multimodal Learning"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 14,
+        "2022": 5,
+        "2023": 8,
+        "2024": 9,
+        "2025": 4
+      },
+      "yillik_ortalama": 8.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.tsinghua.edu.cn/csen/info/1312/4394.htm",
+      "openalex_yazar": "https://openalex.org/A5046448314"
+    }
+  },
+  "Tao Xie": {
+    "universite": "Peking University",
+    "ulke": "China",
+    "bolum": "Department of Software Science and Engineering",
+    "unvan": "Chair Professor and Head of Department",
+    "openalex_id": "A5048118068",
+    "profil_alanlari": [
+      "Software Engineering",
+      "Operating Systems",
+      "Trustworthy AI",
+      "RISC-V"
+    ],
+    "yayin_alanlari": [
+      "Software Testing",
+      "Program Analysis",
+      "Mining Software Repositories",
+      "Software Engineering",
+      "Software Reliability"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 7,
+        "2023": 10,
+        "2024": 10,
+        "2025": 12
+      },
+      "yillik_ortalama": 9.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cs.pku.edu.cn/info/1234/2160.htm",
+      "openalex_yazar": "https://openalex.org/A5048118068"
+    }
+  },
+  "Lu Zhang": {
+    "universite": "Peking University",
+    "ulke": "China",
+    "bolum": "School of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5100388576",
+    "profil_alanlari": [
+      "Program Analysis",
+      "Software Testing",
+      "Software Evolution",
+      "Program Synthesis",
+      "Program Comprehension"
+    ],
+    "yayin_alanlari": [
+      "Software Testing",
+      "Mutation Testing",
+      "Software Evolution",
+      "Automated Program Repair",
+      "Language Models for Code"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 2,
+        "2023": 1,
+        "2024": 5,
+        "2025": 9
+      },
+      "yillik_ortalama": 3.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cs.pku.edu.cn/info/1233/2056.htm",
+      "openalex_yazar": "https://openalex.org/A5100388576"
+    }
+  },
+  "Yizhou Wang": {
+    "universite": "Peking University",
+    "ulke": "China",
+    "bolum": "School of Computer Science",
+    "unvan": "Endowed Boya Professor",
+    "openalex_id": "A5100602395",
+    "profil_alanlari": [
+      "Computer Vision",
+      "Cognitive Computing",
+      "Medical Image Analysis",
+      "Computational Arts"
+    ],
+    "yayin_alanlari": [
+      "Human Pose Estimation",
+      "Human Action Recognition",
+      "Visual Tracking",
+      "Medical Image Analysis",
+      "Deep Learning"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 8,
+        "2022": 6,
+        "2023": 9,
+        "2024": 5,
+        "2025": 8
+      },
+      "yillik_ortalama": 7.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cfcs.pku.edu.cn/english/people/faculty/yizhouwang/index.htm",
+      "openalex_yazar": "https://openalex.org/A5100602395"
+    }
+  },
+  "Tiejun Huang": {
+    "universite": "Peking University",
+    "ulke": "China",
+    "bolum": "Department of Computing Intelligence",
+    "unvan": "Professor and Head of Department",
+    "openalex_id": "A5058066577",
+    "profil_alanlari": [
+      "Visual Information Processing",
+      "Video Coding",
+      "Image Recognition",
+      "Neuromorphic Computing"
+    ],
+    "yayin_alanlari": [
+      "Video Coding",
+      "Visual Tracking",
+      "Event-Based Vision",
+      "Neuromorphic Computing",
+      "Computer Vision"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 12,
+        "2022": 15,
+        "2023": 14,
+        "2024": 15,
+        "2025": 17
+      },
+      "yillik_ortalama": 14.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cs.pku.edu.cn/info/1236/2132.htm",
+      "openalex_yazar": "https://openalex.org/A5058066577"
+    }
+  },
+  "Kun Zhou": {
+    "universite": "Zhejiang University",
+    "ulke": "China",
+    "bolum": "College of Computer Science and Technology",
+    "unvan": "Professor",
+    "openalex_id": "A5027671723",
+    "profil_alanlari": [
+      "Computer Graphics",
+      "Computer Vision",
+      "Human–Computer Interaction",
+      "Virtual Reality"
+    ],
+    "yayin_alanlari": [
+      "Geometry Processing",
+      "Computer Animation",
+      "Real-Time Rendering",
+      "Parallel Computing",
+      "3D Modeling"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 14,
+        "2022": 11,
+        "2023": 7,
+        "2024": 11,
+        "2025": 4
+      },
+      "yillik_ortalama": 9.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://person.zju.edu.cn/kunzhou",
+      "openalex_yazar": "https://openalex.org/A5027671723"
+    }
+  },
+  "Hujun Bao": {
+    "universite": "Zhejiang University",
+    "ulke": "China",
+    "bolum": "College of Computer Science and Technology",
+    "unvan": "Professor",
+    "openalex_id": "A5059021869",
+    "profil_alanlari": [
+      "Computer Graphics",
+      "Virtual Reality",
+      "Computer Vision"
+    ],
+    "yayin_alanlari": [
+      "Geometry Processing",
+      "3D Modeling",
+      "Rendering",
+      "Mixed Reality",
+      "Computational Geometry"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 15,
+        "2022": 19,
+        "2023": 15,
+        "2024": 24,
+        "2025": 10
+      },
+      "yillik_ortalama": 16.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://person.zju.edu.cn/en/0093140",
+      "openalex_yazar": "https://openalex.org/A5059021869"
+    }
+  },
+  "Yueting Zhuang": {
+    "universite": "Zhejiang University",
+    "ulke": "China",
+    "bolum": "College of Artificial Intelligence",
+    "unvan": "Professor",
+    "openalex_id": "A5008666077",
+    "profil_alanlari": [
+      "Artificial Intelligence",
+      "Multimedia Analysis",
+      "Multimedia Retrieval",
+      "Knowledge Graphs",
+      "Digital Libraries"
+    ],
+    "yayin_alanlari": [
+      "Multimodal Learning",
+      "Multimedia Retrieval",
+      "Image Retrieval",
+      "Image and Video Analysis",
+      "Large Language Models"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 9,
+        "2022": 6,
+        "2023": 6,
+        "2024": 6,
+        "2025": 3
+      },
+      "yillik_ortalama": 6.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://person.zju.edu.cn/en/yzhuang",
+      "openalex_yazar": "https://openalex.org/A5008666077"
+    }
+  },
+  "Deng Cai": {
+    "universite": "Zhejiang University",
+    "ulke": "China",
+    "bolum": "College of Computer Science and Technology",
+    "unvan": "Professor",
+    "openalex_id": "A5037942269",
+    "profil_alanlari": [
+      "Machine Learning",
+      "Data Mining",
+      "Computer Vision"
+    ],
+    "yayin_alanlari": [
+      "Representation Learning",
+      "Dimensionality Reduction",
+      "Image Retrieval",
+      "Face Recognition",
+      "Computer Vision"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 8,
+        "2022": 3,
+        "2023": 4,
+        "2024": 1,
+        "2025": 5
+      },
+      "yillik_ortalama": 4.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://person.zju.edu.cn/en/dengcai",
+      "openalex_yazar": "https://openalex.org/A5037942269"
+    }
+  },
+  "Minyi Guo": {
+    "universite": "Shanghai Jiao Tong University",
+    "ulke": "China",
+    "bolum": "School of Computer Science",
+    "unvan": "Chair Professor",
+    "openalex_id": "A5039318240",
+    "profil_alanlari": [
+      "Parallel and Distributed Computing",
+      "Big Data Analytics",
+      "Program Optimization"
+    ],
+    "yayin_alanlari": [
+      "Parallel Computing",
+      "Cloud Computing",
+      "Distributed Systems",
+      "Energy-Efficient Computing",
+      "Hardware Acceleration"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 9,
+        "2022": 11,
+        "2023": 6,
+        "2024": 28,
+        "2025": 23
+      },
+      "yillik_ortalama": 15.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cs.sjtu.edu.cn/en/jiaoshiml/guominyi.html",
+      "openalex_yazar": "https://openalex.org/A5039318240"
+    }
+  },
+  "Weinan Zhang": {
+    "universite": "Shanghai Jiao Tong University",
+    "ulke": "China",
+    "bolum": "School of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5090720315",
+    "profil_alanlari": [
+      "Reinforcement Learning",
+      "Large Language Models",
+      "Autonomous Agents",
+      "Embodied AI"
+    ],
+    "yayin_alanlari": [
+      "Recommender Systems",
+      "Information Retrieval",
+      "Reinforcement Learning",
+      "Topic Modeling",
+      "Bandit Algorithms"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 11,
+        "2022": 3,
+        "2023": 7,
+        "2024": 9,
+        "2025": 4
+      },
+      "yillik_ortalama": 6.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cs.sjtu.edu.cn/en/jiaoshiml/zhangweinan.html",
+      "openalex_yazar": "https://openalex.org/A5090720315"
+    }
+  },
+  "Yong Yu": {
+    "universite": "Shanghai Jiao Tong University",
+    "ulke": "China",
+    "bolum": "Department of Computer Science and Engineering",
+    "unvan": "Distinguished Professor",
+    "openalex_id": "A5001571390",
+    "profil_alanlari": [
+      "Web Search",
+      "Semantic Web",
+      "Peer-to-Peer Search",
+      "Machine Learning"
+    ],
+    "yayin_alanlari": [
+      "Information Retrieval",
+      "Recommender Systems",
+      "Semantic Web and Ontologies",
+      "Topic Modeling",
+      "Web Data Mining"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 4,
+        "2023": 2,
+        "2024": 5,
+        "2025": 5
+      },
+      "yillik_ortalama": 4.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://en.zhiyuan.sjtu.edu.cn/en/faculty/153/detail",
+      "openalex_yazar": "https://openalex.org/A5001571390"
+    }
+  },
+  "Junchi Yan": {
+    "universite": "Shanghai Jiao Tong University",
+    "ulke": "China",
+    "bolum": "School of Artificial Intelligence",
+    "unvan": "Tenured Professor",
+    "openalex_id": "A5087158377",
+    "profil_alanlari": [
+      "Machine Learning",
+      "Computer Vision",
+      "Graph Matching",
+      "Combinatorial Optimization"
+    ],
+    "yayin_alanlari": [
+      "Graph Neural Networks",
+      "Graph Matching",
+      "Representation Learning",
+      "Image Retrieval",
+      "Combinatorial Optimization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 10,
+        "2022": 17,
+        "2023": 7,
+        "2024": 16,
+        "2025": 15
+      },
+      "yillik_ortalama": 13.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://thinklab.sjtu.edu.cn/",
+      "openalex_yazar": "https://openalex.org/A5087158377"
+    }
+  },
+  "Enhong Chen": {
+    "universite": "University of Science and Technology of China",
+    "ulke": "China",
+    "bolum": "School of Computer Science and Technology",
+    "unvan": "Professor",
+    "openalex_id": "A5048237545",
+    "profil_alanlari": [
+      "Semantic Web",
+      "Machine Learning",
+      "Data Mining",
+      "Constraint Satisfaction"
+    ],
+    "yayin_alanlari": [
+      "Recommender Systems",
+      "Topic Modeling",
+      "Information Retrieval",
+      "Graph Neural Networks",
+      "Intelligent Tutoring Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 27,
+        "2022": 27,
+        "2023": 33,
+        "2024": 35,
+        "2025": 45
+      },
+      "yillik_ortalama": 33.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://en.cs.ustc.edu.cn/_t149/2011/0701/c7511a93722/page.htm",
+      "openalex_yazar": "https://openalex.org/A5048237545"
+    }
+  },
+  "Defu Lian": {
+    "universite": "University of Science and Technology of China",
+    "ulke": "China",
+    "bolum": "School of Computer Science and Technology",
+    "unvan": "Professor and Vice Dean",
+    "openalex_id": "A5085254654",
+    "profil_alanlari": [
+      "Data Mining",
+      "Deep Learning",
+      "Recommender Systems",
+      "Approximate Nearest Neighbor Search"
+    ],
+    "yayin_alanlari": [
+      "Recommender Systems",
+      "Information Retrieval",
+      "Topic Modeling",
+      "Bandit Algorithms",
+      "Human Mobility Modeling"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 5,
+        "2023": 10,
+        "2024": 10,
+        "2025": 12
+      },
+      "yillik_ortalama": 8.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://faculty.ustc.edu.cn/liandefu/en/index.htm",
+      "openalex_yazar": "https://openalex.org/A5085254654"
+    }
+  },
+  "Xuejin Chen": {
+    "universite": "University of Science and Technology of China",
+    "ulke": "China",
+    "bolum": "Department of Electronic Engineering and Information Science",
+    "unvan": "Professor",
+    "openalex_id": "A5088031350",
+    "profil_alanlari": [
+      "3D Modeling",
+      "Sketch-Based Modeling",
+      "Medical Image Analysis"
+    ],
+    "yayin_alanlari": [
+      "3D Shape Modeling",
+      "Computer Graphics",
+      "Medical Image Segmentation",
+      "Cell Image Analysis",
+      "Representation Learning"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 4,
+        "2023": 6,
+        "2024": 4,
+        "2025": 2
+      },
+      "yillik_ortalama": 3.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://faculty.ustc.edu.cn/ChenXuejin/en/index.htm",
+      "openalex_yazar": "https://openalex.org/A5088031350"
+    }
+  },
+  "Houqiang Li": {
+    "universite": "University of Science and Technology of China",
+    "ulke": "China",
+    "bolum": "Department of Electronic Engineering and Information Science",
+    "unvan": "Professor",
+    "openalex_id": "A5078141810",
+    "profil_alanlari": [
+      "Image Processing",
+      "Computer Vision",
+      "Reinforcement Learning",
+      "Game-Playing AI",
+      "Multimedia Retrieval",
+      "Video Coding"
+    ],
+    "yayin_alanlari": [
+      "Video Coding",
+      "Image and Video Quality Assessment",
+      "Image Retrieval",
+      "Visual Tracking",
+      "Human Action Recognition"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 22,
+        "2022": 20,
+        "2023": 20,
+        "2024": 30,
+        "2025": 28
+      },
+      "yillik_ortalama": 24.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://faculty.ustc.edu.cn/lihouqiang/en/index.htm",
+      "openalex_yazar": "https://openalex.org/A5078141810"
+    }
+  },
+  "Byoung-Tak Zhang": {
+    "universite": "Seoul National University",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering",
+    "unvan": "POSCO Chair Professor",
+    "openalex_id": "A5050928023",
+    "profil_alanlari": [
+      "Artificial Intelligence",
+      "Cognitive Computing",
+      "Embodied AI",
+      "Human–Robot Interaction"
+    ],
+    "yayin_alanlari": [
+      "Multimodal Learning",
+      "Evolutionary Algorithms",
+      "Neural Networks",
+      "Reinforcement Learning in Robotics",
+      "DNA Computing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 3,
+        "2023": 6,
+        "2024": 5,
+        "2025": 7
+      },
+      "yillik_ortalama": 5.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://grandquest.snu.ac.kr/bbs/board.php?bo_table=sub6_1_a_2&wr_id=5",
+      "openalex_yazar": "https://openalex.org/A5050928023"
+    }
+  },
+  "U Kang": {
+    "universite": "Seoul National University",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering",
+    "unvan": "Professor",
+    "openalex_id": "A5074561505",
+    "profil_alanlari": [
+      "Deep Learning",
+      "Graph Mining",
+      "Tensor Decomposition",
+      "Recommender Systems",
+      "Financial AI"
+    ],
+    "yayin_alanlari": [
+      "Graph Algorithms",
+      "Graph Neural Networks",
+      "Tensor Decomposition",
+      "Recommender Systems",
+      "Social Network Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 6,
+        "2023": 6,
+        "2024": 4,
+        "2025": 4
+      },
+      "yillik_ortalama": 5.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cse.snu.ac.kr/en/people/faculty/1",
+      "openalex_yazar": "https://openalex.org/A5074561505"
+    }
+  },
+  "Jaejin Lee": {
+    "universite": "Seoul National University",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering",
+    "unvan": "Professor and Dean of the Graduate School of Data Science",
+    "openalex_id": "A5100767182",
+    "profil_alanlari": [
+      "Heterogeneous Computing",
+      "Optimizing Compilers",
+      "Deep Learning",
+      "Quantum Computing"
+    ],
+    "yayin_alanlari": [
+      "Parallel and Distributed Computing",
+      "Compiler Optimization",
+      "Embedded Systems",
+      "Hardware Acceleration",
+      "Parallel Programming"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 2,
+        "2023": 0,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cse.snu.ac.kr/en/people/faculty/45",
+      "openalex_yazar": "https://openalex.org/A5100767182"
+    }
+  },
+  "Kwangkeun Yi": {
+    "universite": "Seoul National University",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering",
+    "unvan": "Professor",
+    "openalex_id": "A5101789148",
+    "profil_alanlari": [
+      "Static Analysis",
+      "Software Verification",
+      "Type Systems",
+      "Higher-Order Programming"
+    ],
+    "yayin_alanlari": [
+      "Static Analysis",
+      "Program Synthesis",
+      "Programming Language Semantics",
+      "Formal Verification",
+      "Software Testing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 1,
+        "2023": 3,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cse.snu.ac.kr/en/people/faculty/41",
+      "openalex_yazar": "https://openalex.org/A5101789148"
+    }
+  },
+  "Sue Bok Moon": {
+    "universite": "Korea Advanced Institute of Science and Technology (KAIST)",
+    "ulke": "South Korea",
+    "bolum": "School of Computing",
+    "unvan": "Professor",
+    "openalex_id": "A5101849355",
+    "profil_alanlari": [
+      "Computer Networks",
+      "Social Network Analysis",
+      "Networked Systems"
+    ],
+    "yayin_alanlari": [
+      "Network Traffic Management",
+      "Software-Defined Networking",
+      "Network Measurement",
+      "Congestion Control",
+      "Social Network Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 0,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 0.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://an.kaist.ac.kr/~sbmoon/",
+      "openalex_yazar": "https://openalex.org/A5101849355"
+    }
+  },
+  "Sukyoung Ryu": {
+    "universite": "Korea Advanced Institute of Science and Technology (KAIST)",
+    "ulke": "South Korea",
+    "bolum": "School of Computing",
+    "unvan": "Professor",
+    "openalex_id": "A5087492388",
+    "profil_alanlari": [
+      "Programming Languages",
+      "Static Analysis",
+      "Software Testing",
+      "Formal Specification"
+    ],
+    "yayin_alanlari": [
+      "Programming Language Semantics",
+      "Static Analysis",
+      "Software Testing",
+      "Formal Verification",
+      "Type Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 0,
+        "2023": 4,
+        "2024": 10,
+        "2025": 2
+      },
+      "yillik_ortalama": 3.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://pure.kaist.ac.kr/en/persons/sukyoung-ryu/",
+      "openalex_yazar": "https://openalex.org/A5087492388"
+    }
+  },
+  "Min H. Kim": {
+    "universite": "Korea Advanced Institute of Science and Technology (KAIST)",
+    "ulke": "South Korea",
+    "bolum": "School of Computing",
+    "unvan": "ICT-Endowed Chair Professor",
+    "openalex_id": "A5052213409",
+    "profil_alanlari": [
+      "Computational Imaging",
+      "Computational Photography",
+      "Hyperspectral Imaging",
+      "3D Reconstruction",
+      "Reflectance Acquisition"
+    ],
+    "yayin_alanlari": [
+      "Computer Graphics",
+      "Computational Imaging",
+      "3D Shape Modeling",
+      "Color Science",
+      "Hyperspectral Imaging",
+      "Polarimetric Imaging"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 4,
+        "2023": 4,
+        "2024": 4,
+        "2025": 4
+      },
+      "yillik_ortalama": 4.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.vclab.kaist.ac.kr/minhkim/",
+      "openalex_yazar": "https://openalex.org/A5052213409"
+    }
+  },
+  "Alice Haeyun Oh": {
+    "universite": "Korea Advanced Institute of Science and Technology (KAIST)",
+    "ulke": "South Korea",
+    "bolum": "School of Computing",
+    "unvan": "Professor",
+    "openalex_id": "A5054771988",
+    "profil_alanlari": [
+      "Natural Language Processing",
+      "Large Language Models",
+      "AI Ethics",
+      "AI Safety",
+      "Computational Social Science"
+    ],
+    "yayin_alanlari": [
+      "Topic Modeling",
+      "Natural Language Processing",
+      "Sentiment Analysis",
+      "Multimodal Learning",
+      "Algorithmic Bias"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 0,
+        "2023": 0,
+        "2024": 2,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://pure.kaist.ac.kr/en/persons/alicehaeyun-oh/",
+      "openalex_yazar": "https://openalex.org/A5054771988"
+    }
+  },
+  "Minsu Cho": {
+    "universite": "Pohang University of Science and Technology (POSTECH)",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering and Graduate School of Artificial Intelligence",
+    "unvan": "Mu-Eun-Jae Endowed Chair Professor",
+    "openalex_id": "A5101998656",
+    "profil_alanlari": [
+      "Computer Vision",
+      "Machine Learning",
+      "Visual Correspondence",
+      "Human Action Recognition",
+      "Embodied AI"
+    ],
+    "yayin_alanlari": [
+      "Visual Correspondence",
+      "Image Retrieval",
+      "3D Shape Modeling",
+      "Few-Shot Learning",
+      "Human Action Recognition"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 2,
+        "2023": 2,
+        "2024": 1,
+        "2025": 3
+      },
+      "yillik_ortalama": 1.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cvlab.postech.ac.kr/~mcho/",
+      "openalex_yazar": "https://openalex.org/A5101998656"
+    }
+  },
+  "Hwanjo Yu": {
+    "universite": "Pohang University of Science and Technology (POSTECH)",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering",
+    "unvan": "Professor",
+    "openalex_id": "A5045521125",
+    "profil_alanlari": [
+      "Data Mining",
+      "Recommender Systems",
+      "Time Series Analysis",
+      "Embodied AI"
+    ],
+    "yayin_alanlari": [
+      "Information Retrieval",
+      "Recommender Systems",
+      "Topic Modeling",
+      "Representation Learning",
+      "Anomaly Detection"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 1,
+        "2023": 0,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://di.postech.ac.kr/di/mem/member.do",
+      "openalex_yazar": "https://openalex.org/A5045521125"
+    }
+  },
+  "Wook-Shin Han": {
+    "universite": "Pohang University of Science and Technology (POSTECH)",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering and Graduate School of Artificial Intelligence",
+    "unvan": "POSTECH Distinguished Professor",
+    "openalex_id": "A5035744252",
+    "profil_alanlari": [
+      "Database Systems",
+      "Graph Databases",
+      "Query Optimization",
+      "Natural Language Interfaces"
+    ],
+    "yayin_alanlari": [
+      "Query Processing",
+      "Graph Algorithms",
+      "Database Systems",
+      "Subgraph Matching",
+      "Cardinality Estimation"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 1,
+        "2023": 1,
+        "2024": 8,
+        "2025": 0
+      },
+      "yillik_ortalama": 2.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://dslab.postech.ac.kr/team/",
+      "openalex_yazar": "https://openalex.org/A5035744252"
+    }
+  },
+  "Sungjin Lee": {
+    "universite": "Pohang University of Science and Technology (POSTECH)",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering",
+    "unvan": "Associate Professor",
+    "openalex_id": "A5100720092",
+    "profil_alanlari": [
+      "System Software",
+      "Storage Systems",
+      "Operating Systems",
+      "Embedded Software"
+    ],
+    "yayin_alanlari": [
+      "Storage Systems",
+      "Solid-State Drives",
+      "Memory Management",
+      "Database Systems",
+      "Near-Storage Computing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 4,
+        "2023": 1,
+        "2024": 2,
+        "2025": null
+      },
+      "yillik_ortalama": 2.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.caos.postech.ac.kr/ourteam",
+      "openalex_yazar": "https://openalex.org/A5100720092"
+    }
+  },
+  "Naoki Kobayashi": {
+    "universite": "The University of Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5100772473",
+    "profil_alanlari": [
+      "Programming Languages",
+      "Program Verification",
+      "Type Theory",
+      "Automated Theorem Proving"
+    ],
+    "yayin_alanlari": [
+      "Formal Verification",
+      "Programming Language Semantics",
+      "Type Systems",
+      "Model Checking",
+      "Automata Theory"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 0,
+        "2023": 3,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.kb.is.s.u-tokyo.ac.jp/~koba/title-e.html",
+      "openalex_yazar": "https://openalex.org/A5100772473"
+    }
+  },
+  "Takeo Igarashi": {
+    "universite": "The University of Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science and Department of Creative Informatics",
+    "unvan": "Professor",
+    "openalex_id": "A5102743150",
+    "profil_alanlari": [
+      "Human–Computer Interaction",
+      "User Interface Design",
+      "Computer Graphics",
+      "Interactive 3D Modeling",
+      "Digital Fabrication"
+    ],
+    "yayin_alanlari": [
+      "Computer Graphics",
+      "3D Shape Modeling",
+      "User Interface Design",
+      "Interactive Displays",
+      "Data Visualization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 9,
+        "2023": 8,
+        "2024": 3,
+        "2025": 8
+      },
+      "yillik_ortalama": 5.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www-ui.is.s.u-tokyo.ac.jp/~takeo/",
+      "openalex_yazar": "https://openalex.org/A5102743150"
+    }
+  },
+  "Masashi Sugiyama": {
+    "universite": "The University of Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Complexity Science and Engineering",
+    "unvan": "Professor",
+    "openalex_id": "A5072744508",
+    "profil_alanlari": [
+      "Statistical Machine Learning",
+      "Data Mining",
+      "Density Ratio Estimation",
+      "Reinforcement Learning"
+    ],
+    "yayin_alanlari": [
+      "Domain Adaptation",
+      "Weakly Supervised Learning",
+      "Statistical Learning",
+      "Reinforcement Learning",
+      "Stochastic Optimization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 9,
+        "2023": 6,
+        "2024": 6,
+        "2025": 6
+      },
+      "yillik_ortalama": 6.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.k.u-tokyo.ac.jp/en/gsfs/faculty/masashi_sugiyama/",
+      "openalex_yazar": "https://openalex.org/A5072744508"
+    }
+  },
+  "Yusuke Miyao": {
+    "universite": "The University of Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5004444958",
+    "profil_alanlari": [
+      "Natural Language Processing",
+      "Computational Linguistics",
+      "Syntactic Parsing",
+      "Semantic Analysis"
+    ],
+    "yayin_alanlari": [
+      "Natural Language Processing",
+      "Computational Linguistics",
+      "Topic Modeling",
+      "Dialogue Systems",
+      "Biomedical Text Mining"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 1,
+        "2023": 2,
+        "2024": 3,
+        "2025": 3
+      },
+      "yillik_ortalama": 2.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.ai.u-tokyo.ac.jp/en/organization/organization-s4-tab3",
+      "openalex_yazar": "https://openalex.org/A5004444958"
+    }
+  },
+  "Issei Sato": {
+    "universite": "The University of Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5060421432",
+    "profil_alanlari": [
+      "Statistical Machine Learning",
+      "Bayesian Learning",
+      "Latent Variable Models",
+      "Representation Learning"
+    ],
+    "yayin_alanlari": [
+      "Bayesian Inference",
+      "Topic Modeling",
+      "Gaussian Processes",
+      "Few-Shot Learning",
+      "Stochastic Optimization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 1,
+        "2023": 3,
+        "2024": 3,
+        "2025": 2
+      },
+      "yillik_ortalama": 3.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.ml.is.s.u-tokyo.ac.jp/issei-sato-en",
+      "openalex_yazar": "https://openalex.org/A5060421432"
+    }
+  },
+  "Takahiro Shinagawa": {
+    "universite": "The University of Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5085462280",
+    "profil_alanlari": [
+      "Operating Systems",
+      "System Software",
+      "Virtualization",
+      "Computer Security"
+    ],
+    "yayin_alanlari": [
+      "Virtualization",
+      "Cloud Computing",
+      "Systems Security",
+      "Fault-Tolerant Distributed Systems",
+      "Network Security"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 1,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.os.is.s.u-tokyo.ac.jp/en/shina/",
+      "openalex_yazar": "https://openalex.org/A5085462280"
+    }
+  },
+  "Naomi Yamashita": {
+    "universite": "Kyoto University",
+    "ulke": "Japan",
+    "bolum": "Department of Informatics, Social Informatics Course",
+    "unvan": "Professor",
+    "openalex_id": "A5002262440",
+    "profil_alanlari": [
+      "Human–Computer Interaction",
+      "Computer-Supported Cooperative Work",
+      "Multilingual Communication",
+      "Digital Mental Health"
+    ],
+    "yayin_alanlari": [
+      "Computer-Supported Cooperative Work",
+      "Human–Computer Interaction",
+      "Interactive Displays",
+      "Multilingual Communication",
+      "Conversational Agents"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 7,
+        "2023": 3,
+        "2024": 5,
+        "2025": 3
+      },
+      "yillik_ortalama": 4.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://kdb.iimc.kyoto-u.ac.jp/profile/en.edf283b1c108fb00.html",
+      "openalex_yazar": "https://openalex.org/A5002262440"
+    }
+  },
+  "Takayuki Kanda": {
+    "universite": "Kyoto University",
+    "ulke": "Japan",
+    "bolum": "Department of Informatics, Social Informatics Course",
+    "unvan": "Professor",
+    "openalex_id": "A5028939608",
+    "profil_alanlari": [
+      "Human–Robot Interaction",
+      "Social Robotics",
+      "Humanoid Robots",
+      "Field Studies"
+    ],
+    "yayin_alanlari": [
+      "Human–Robot Interaction",
+      "Social Robots",
+      "Dialogue Systems",
+      "Service Robotics",
+      "Pedestrian Dynamics"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 4,
+        "2023": 7,
+        "2024": 8,
+        "2025": 13
+      },
+      "yillik_ortalama": 7.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://kdb.iimc.kyoto-u.ac.jp/profile/en.cf4c671df0ba46eb.html",
+      "openalex_yazar": "https://openalex.org/A5028939608"
+    }
+  },
+  "Keishi Tajima": {
+    "universite": "Kyoto University",
+    "ulke": "Japan",
+    "bolum": "Institute for Liberal Arts and Sciences and Social Informatics Course",
+    "unvan": "Professor",
+    "openalex_id": "A5103793743",
+    "profil_alanlari": [
+      "Social Network Analysis",
+      "Information Retrieval",
+      "Crowdsourcing",
+      "Data Modeling"
+    ],
+    "yayin_alanlari": [
+      "Information Retrieval",
+      "Database Systems",
+      "Web Data Mining",
+      "Recommender Systems",
+      "Social Network Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 0.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.dl.soc.i.kyoto-u.ac.jp/~tajima/",
+      "openalex_yazar": "https://openalex.org/A5103793743"
+    }
+  },
+  "Takayuki Ito": {
+    "universite": "Kyoto University",
+    "ulke": "Japan",
+    "bolum": "Department of Informatics, Social Informatics Course",
+    "unvan": "Professor",
+    "openalex_id": "A5015129790",
+    "profil_alanlari": [
+      "Multi-Agent Systems",
+      "Automated Negotiation",
+      "Consensus Building",
+      "Mechanism Design"
+    ],
+    "yayin_alanlari": [
+      "Multi-Agent Systems",
+      "Automated Negotiation",
+      "Computational Game Theory",
+      "Mechanism Design",
+      "Constraint Satisfaction"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 11,
+        "2022": 3,
+        "2023": 12,
+        "2024": 5,
+        "2025": 8
+      },
+      "yillik_ortalama": 7.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.agent.soc.i.kyoto-u.ac.jp/en/",
+      "openalex_yazar": "https://openalex.org/A5015129790"
+    }
+  },
+  "Kazuyuki Shudo": {
+    "universite": "Kyoto University",
+    "ulke": "Japan",
+    "bolum": "Academic Center for Computing and Media Studies",
+    "unvan": "Professor",
+    "openalex_id": "A5051884700",
+    "profil_alanlari": [
+      "Distributed Systems",
+      "Peer-to-Peer Networks",
+      "Blockchain",
+      "Cloud Computing"
+    ],
+    "yayin_alanlari": [
+      "Peer-to-Peer Networks",
+      "Blockchain",
+      "Network Traffic Management",
+      "Distributed Systems",
+      "Graph Algorithms"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 10,
+        "2022": 3,
+        "2023": 4,
+        "2024": 2,
+        "2025": 2
+      },
+      "yillik_ortalama": 4.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://kdb.iimc.kyoto-u.ac.jp/profile/en.282ea623a212c034.html",
+      "openalex_yazar": "https://openalex.org/A5051884700"
+    }
+  },
+  "Takuya Funatomi": {
+    "universite": "Kyoto University",
+    "ulke": "Japan",
+    "bolum": "Academic Center for Computing and Media Studies and Social Informatics Course",
+    "unvan": "Professor",
+    "openalex_id": "A5089280934",
+    "profil_alanlari": [
+      "Computer Vision",
+      "Computational Imaging",
+      "3D Reconstruction",
+      "Image Processing",
+      "Pattern Recognition"
+    ],
+    "yayin_alanlari": [
+      "Computational Imaging",
+      "3D Shape Modeling",
+      "Color Science",
+      "Hyperspectral Imaging",
+      "Image Enhancement"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 7,
+        "2023": 2,
+        "2024": 2,
+        "2025": 5
+      },
+      "yillik_ortalama": 4.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.image.media.kyoto-u.ac.jp/en/author/takuya-funatomi/",
+      "openalex_yazar": "https://openalex.org/A5089280934"
+    }
+  },
+  "Taisuke Izumi": {
+    "universite": "The University of Osaka",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5101050681",
+    "profil_alanlari": [
+      "Distributed Algorithms",
+      "Graph Algorithms",
+      "Computational Complexity"
+    ],
+    "yayin_alanlari": [
+      "Distributed Computing",
+      "Graph Algorithms",
+      "Self-Stabilization",
+      "Combinatorial Optimization"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 3,
+        "2023": 1,
+        "2024": 3,
+        "2025": 3
+      },
+      "yillik_ortalama": 2.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.ist.osaka-u.ac.jp/english/researcher/detail.php?id=43",
+      "openalex_yazar": "https://openalex.org/A5101050681"
+    }
+  },
+  "Shinji Kusumoto": {
+    "universite": "The University of Osaka",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5109843671",
+    "profil_alanlari": [
+      "Software Engineering",
+      "Software Metrics",
+      "Software Effort Estimation",
+      "Software Engineering Education"
+    ],
+    "yayin_alanlari": [
+      "Empirical Software Engineering",
+      "Code Clone Detection",
+      "Software Testing",
+      "Technical Debt"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": null,
+        "2022": 1,
+        "2023": 0,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": null
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.ist.osaka-u.ac.jp/english/researcher/detail.php?id=46",
+      "openalex_yazar": "https://openalex.org/A5109843671"
+    }
+  },
+  "Yoshiki Higo": {
+    "universite": "The University of Osaka",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5024065727",
+    "profil_alanlari": [
+      "Software Engineering",
+      "Program Analysis",
+      "Code Clone Detection",
+      "Automated Program Repair"
+    ],
+    "yayin_alanlari": [
+      "Code Clone Detection",
+      "Software Testing",
+      "Program Analysis",
+      "Software Maintenance"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": null,
+        "2022": 0,
+        "2023": 0,
+        "2024": 2,
+        "2025": 2
+      },
+      "yillik_ortalama": null
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.ist.osaka-u.ac.jp/english/researcher/detail.php?id=48",
+      "openalex_yazar": "https://openalex.org/A5024065727"
+    }
+  },
+  "Fumihiko Ino": {
+    "universite": "The University of Osaka",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5090008684",
+    "profil_alanlari": [
+      "High Performance Computing",
+      "GPU Computing",
+      "Parallel Computing"
+    ],
+    "yayin_alanlari": [
+      "GPU Computing",
+      "Parallel Computing",
+      "Volume Rendering",
+      "Image Processing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 0,
+        "2023": 2,
+        "2024": 1,
+        "2025": 4
+      },
+      "yillik_ortalama": 1.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.ist.osaka-u.ac.jp/english/researcher/detail.php?id=51",
+      "openalex_yazar": "https://openalex.org/A5090008684"
+    }
+  },
+  "Yuta Nakashima": {
+    "universite": "The University of Osaka",
+    "ulke": "Japan",
+    "bolum": "The Institute of Scientific and Industrial Research (SANKEN)",
+    "unvan": "Professor",
+    "openalex_id": "A5065649079",
+    "profil_alanlari": [
+      "Computer Vision",
+      "Natural Language Processing",
+      "Multimodal Learning"
+    ],
+    "yayin_alanlari": [
+      "Vision and Language",
+      "Video Understanding",
+      "Human Action Recognition",
+      "Generative Models",
+      "AI Fairness"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 5,
+        "2023": 6,
+        "2024": 8,
+        "2025": 9
+      },
+      "yillik_ortalama": 6.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www7.sanken.osaka-u.ac.jp/en/organization/fir/fir04.html",
+      "openalex_yazar": "https://openalex.org/A5065649079"
+    }
+  },
+  "Hajime Nagahara": {
+    "universite": "The University of Osaka",
+    "ulke": "Japan",
+    "bolum": "D3 Center",
+    "unvan": "Professor",
+    "openalex_id": "A5065709581",
+    "profil_alanlari": [
+      "Computational Photography",
+      "Computer Vision",
+      "Sensing"
+    ],
+    "yayin_alanlari": [
+      "Computational Imaging",
+      "Image Sensors",
+      "Image Processing",
+      "Medical Image Analysis"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 13,
+        "2023": 14,
+        "2024": 5,
+        "2025": 9
+      },
+      "yillik_ortalama": 9.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.is.ids.osaka-u.ac.jp/en/authors/hajime-nagahara/",
+      "openalex_yazar": "https://openalex.org/A5065709581"
+    }
+  },
+  "Kenji Kise": {
+    "universite": "Institute of Science Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5010523030",
+    "profil_alanlari": [
+      "Computer Architecture",
+      "Reconfigurable Computing",
+      "RISC-V",
+      "Parallel Computing"
+    ],
+    "yayin_alanlari": [
+      "FPGA Computing",
+      "Embedded Systems",
+      "Multicore Architectures",
+      "Hardware Acceleration"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 3,
+        "2023": 1,
+        "2024": 0,
+        "2025": 1
+      },
+      "yillik_ortalama": 1.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.arch.cs.titech.ac.jp/~kise/",
+      "openalex_yazar": "https://openalex.org/A5010523030"
+    }
+  },
+  "Takuo Watanabe": {
+    "universite": "Institute of Science Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5074965608",
+    "profil_alanlari": [
+      "Programming Languages",
+      "Reactive Programming",
+      "Embedded Systems"
+    ],
+    "yayin_alanlari": [
+      "Functional Reactive Programming",
+      "Embedded Systems",
+      "Programming Language Semantics",
+      "Formal Methods"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": null,
+        "2022": 0,
+        "2023": 0,
+        "2024": null,
+        "2025": null
+      },
+      "yillik_ortalama": null
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.psg.comp.isct.ac.jp/u/takuo/profile.html",
+      "openalex_yazar": "https://openalex.org/A5074965608"
+    }
+  },
+  "Takashi Kobayashi": {
+    "universite": "Institute of Science Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5015926039",
+    "profil_alanlari": [
+      "Software Engineering",
+      "Software Maintenance",
+      "Program Comprehension"
+    ],
+    "yayin_alanlari": [
+      "Software Evolution",
+      "Program Analysis",
+      "Mining Software Repositories",
+      "Model-Driven Software Engineering"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": null,
+        "2023": 0,
+        "2024": 2,
+        "2025": 0
+      },
+      "yillik_ortalama": null
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.sa.comp.isct.ac.jp/en/people",
+      "openalex_yazar": "https://openalex.org/A5015926039"
+    }
+  },
+  "Koichi Shinoda": {
+    "universite": "Institute of Science Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5081629487",
+    "profil_alanlari": [
+      "Speech Recognition",
+      "Pattern Recognition",
+      "Multimedia Processing"
+    ],
+    "yayin_alanlari": [
+      "Speech Recognition",
+      "Speech Processing",
+      "Video Understanding",
+      "Human Action Recognition"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 1,
+        "2023": 0,
+        "2024": 2,
+        "2025": 2
+      },
+      "yillik_ortalama": 2.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.ks.c.titech.ac.jp/home",
+      "openalex_yazar": "https://openalex.org/A5081629487"
+    }
+  },
+  "Jun Sakuma": {
+    "universite": "Institute of Science Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5022139141",
+    "profil_alanlari": [
+      "Machine Learning",
+      "AI Security",
+      "Data Privacy"
+    ],
+    "yayin_alanlari": [
+      "Privacy-Preserving Machine Learning",
+      "Differential Privacy",
+      "Adversarial Machine Learning",
+      "Evolutionary Computation"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 6,
+        "2023": 4,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 2.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://strdb.s.isct.ac.jp/html/100003315_en.html",
+      "openalex_yazar": "https://openalex.org/A5022139141"
+    }
+  },
+  "Shin-ya Nishizaki": {
+    "universite": "Institute of Science Tokyo",
+    "ulke": "Japan",
+    "bolum": "Department of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5024158669",
+    "profil_alanlari": [
+      "Programming Languages",
+      "Logic",
+      "Type Systems"
+    ],
+    "yayin_alanlari": [
+      "Programming Language Semantics",
+      "Type Systems",
+      "Formal Verification",
+      "Computational Logic"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      },
+      "yillik_ortalama": 0.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.lambda.comp.isct.ac.jp/en/members/",
+      "openalex_yazar": "https://openalex.org/A5024158669"
+    }
+  }
+}
