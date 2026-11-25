@@ -6299,5 +6299,845 @@
       "resmi_profil": "https://www.lambda.comp.isct.ac.jp/en/members/",
       "openalex_yazar": "https://openalex.org/A5024158669"
     }
+  },
+  "Irfan Essa": {
+    "universite": "Georgia Institute of Technology",
+    "ulke": "United States",
+    "bolum": "School of Interactive Computing",
+    "unvan": "Distinguished Professor",
+    "openalex_id": "A5070348998",
+    "profil_alanlari": [
+      "Computer Vision",
+      "Machine Learning",
+      "Artificial Intelligence",
+      "Robotics",
+      "Computer Graphics",
+      "Computational Journalism"
+    ],
+    "yayin_alanlari": [
+      "Generative Image and Video Models",
+      "Human Activity Recognition",
+      "Vision-Language Models",
+      "Embodied Navigation"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 2,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 1.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.cc.gatech.edu/people/irfan-essa",
+      "openalex_yazar": "https://openalex.org/A5070348998"
+    }
+  },
+  "Vivek Sarkar": {
+    "universite": "Georgia Institute of Technology",
+    "ulke": "United States",
+    "bolum": "School of Computer Science",
+    "unvan": "Professor and John P. Imlay, Jr. Dean of the College of Computing",
+    "openalex_id": "A5043513001",
+    "profil_alanlari": [
+      "Parallel Computing",
+      "Programming Languages",
+      "Compilers",
+      "Runtime Systems",
+      "High-Performance Computing"
+    ],
+    "yayin_alanlari": [
+      "Parallel Programming Models",
+      "Asynchronous Runtime Systems",
+      "Compiler Optimization",
+      "Performance Portability"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 0,
+        "2023": 4,
+        "2024": 1,
+        "2025": 0
+      },
+      "yillik_ortalama": 2.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://vsarkar.cc.gatech.edu/vivek-sarkar/bio-cv/",
+      "openalex_yazar": "https://openalex.org/A5043513001"
+    }
+  },
+  "Ada Gavrilovska": {
+    "universite": "Georgia Institute of Technology",
+    "ulke": "United States",
+    "bolum": "School of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5085918364",
+    "profil_alanlari": [
+      "Systems Software",
+      "Memory Systems",
+      "Edge Computing",
+      "Cloud Computing",
+      "Virtualization"
+    ],
+    "yayin_alanlari": [
+      "Hybrid and Disaggregated Memory",
+      "Edge and Satellite Computing",
+      "Distributed Machine Learning",
+      "High-Performance Systems"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 0,
+        "2023": 3,
+        "2024": 1,
+        "2025": 3
+      },
+      "yillik_ortalama": 1.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://sites.cc.gatech.edu/~ada/",
+      "openalex_yazar": "https://openalex.org/A5085918364"
+    }
+  },
+  "Joy Arulraj": {
+    "universite": "Georgia Institute of Technology",
+    "ulke": "United States",
+    "bolum": "School of Computer Science",
+    "unvan": "Associate Professor",
+    "openalex_id": "A5060680349",
+    "profil_alanlari": [
+      "Database Systems",
+      "Machine Learning",
+      "Multimodal Data Systems"
+    ],
+    "yayin_alanlari": [
+      "Video Analytics",
+      "Query Processing and Optimization",
+      "Machine Learning in Databases",
+      "Database Performance"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 2,
+        "2023": 3,
+        "2024": 2,
+        "2025": 1
+      },
+      "yillik_ortalama": 2.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://faculty.cc.gatech.edu/~jarulraj/",
+      "openalex_yazar": "https://openalex.org/A5060680349"
+    }
+  },
+  "Sarita V. Adve": {
+    "universite": "University of Illinois Urbana-Champaign",
+    "ulke": "United States",
+    "bolum": "Siebel School of Computing and Data Science",
+    "unvan": "Richard T. Cheng Professor",
+    "openalex_id": "A5086111967",
+    "profil_alanlari": [
+      "Computer Architecture",
+      "Compilers",
+      "Parallel Computing",
+      "Domain-Specific Systems",
+      "Extended Reality Systems"
+    ],
+    "yayin_alanlari": [
+      "Extended Reality Systems",
+      "Heterogeneous Computing",
+      "Hardware Acceleration",
+      "Energy-Efficient Computing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 0,
+        "2022": 3,
+        "2023": 2,
+        "2024": 0,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://siebelschool.illinois.edu/about/people/faculty/sadve",
+      "openalex_yazar": "https://openalex.org/A5086111967"
+    }
+  },
+  "Josep Torrellas": {
+    "universite": "University of Illinois Urbana-Champaign",
+    "ulke": "United States",
+    "bolum": "Siebel School of Computing and Data Science",
+    "unvan": "Thomas M. Siebel Chair in Computer Science",
+    "openalex_id": "A5055909708",
+    "profil_alanlari": [
+      "Computer Architecture",
+      "Shared-Memory Multiprocessors",
+      "Parallel Processing",
+      "Energy-Efficient Design",
+      "Hardware and Software Reliability"
+    ],
+    "yayin_alanlari": [
+      "Memory and Cache Systems",
+      "Microarchitectural Security",
+      "Cloud Computing",
+      "Hardware Acceleration"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 2,
+        "2023": 1,
+        "2024": 1,
+        "2025": 2
+      },
+      "yillik_ortalama": 1.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://iacomaweb.web.engr.illinois.edu/josep/torrellas.html",
+      "openalex_yazar": "https://openalex.org/A5055909708"
+    }
+  },
+  "Klara Nahrstedt": {
+    "universite": "University of Illinois Urbana-Champaign",
+    "ulke": "United States",
+    "bolum": "Siebel School of Computing and Data Science",
+    "unvan": "Swanlund Endowed Chair and Professor",
+    "openalex_id": "A5074224097",
+    "profil_alanlari": [
+      "Distributed Multimedia Systems",
+      "Quality of Service",
+      "Edge-Cloud Computing",
+      "Cyber-Physical Systems Security",
+      "Machine Learning Systems"
+    ],
+    "yayin_alanlari": [
+      "Video Streaming and Analytics",
+      "Edge Computing",
+      "Federated Learning",
+      "Industrial IoT"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 2,
+        "2022": 0,
+        "2023": 1,
+        "2024": 4,
+        "2025": 4
+      },
+      "yillik_ortalama": 2.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://siebelschool.illinois.edu/about/people/faculty/klara",
+      "openalex_yazar": "https://openalex.org/A5074224097"
+    }
+  },
+  "Tarek Abdelzaher": {
+    "universite": "University of Illinois Urbana-Champaign",
+    "ulke": "United States",
+    "bolum": "Siebel School of Computing and Data Science",
+    "unvan": "Sohaib and Sara Abbasi Professor and Willett Faculty Scholar",
+    "openalex_id": "A5087114395",
+    "profil_alanlari": [
+      "Real-Time Systems",
+      "Cyber-Physical Systems",
+      "Internet of Things",
+      "Social Sensing",
+      "Machine Learning for IoT"
+    ],
+    "yayin_alanlari": [
+      "Real-Time Scheduling",
+      "Edge AI",
+      "Sensor Data Analytics",
+      "Social Network Modeling"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 7,
+        "2022": 4,
+        "2023": 5,
+        "2024": 2,
+        "2025": 4
+      },
+      "yillik_ortalama": 4.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://siebelschool.illinois.edu/about/people/department-faculty/zaher",
+      "openalex_yazar": "https://openalex.org/A5087114395"
+    }
+  },
+  "Yang Chen": {
+    "universite": "Fudan University",
+    "ulke": "China",
+    "bolum": "College of Computer Science and Artificial Intelligence",
+    "unvan": "Professor",
+    "openalex_id": "A5100350503",
+    "profil_alanlari": [
+      "Social Computing",
+      "Network Science",
+      "Network Architecture",
+      "Urban Computing",
+      "AI for Social Science"
+    ],
+    "yayin_alanlari": [
+      "Social Network Analysis",
+      "Graph Learning",
+      "Online Fraud Detection",
+      "Internet Measurement"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 8,
+        "2022": 6,
+        "2023": 4,
+        "2024": 7,
+        "2025": 7
+      },
+      "yillik_ortalama": 6.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://faculty.fudan.edu.cn/chenyang/en/index.htm",
+      "openalex_yazar": "https://openalex.org/A5100350503"
+    }
+  },
+  "Xin Peng": {
+    "universite": "Fudan University",
+    "ulke": "China",
+    "bolum": "College of Computer Science and Artificial Intelligence",
+    "unvan": "Professor and Vice Dean",
+    "openalex_id": "A5101854992",
+    "profil_alanlari": [
+      "AI-Assisted Software Engineering",
+      "Software Testing and Maintenance",
+      "Cloud-Native Systems",
+      "Intelligent Operations",
+      "Autonomous Systems Software"
+    ],
+    "yayin_alanlari": [
+      "Code Language Models",
+      "Software Testing",
+      "API Recommendation",
+      "Software Evolution",
+      "Microservice Observability"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 8,
+        "2022": 2,
+        "2023": 7,
+        "2024": 3,
+        "2025": 9
+      },
+      "yillik_ortalama": 5.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://faculty.fudan.edu.cn/pengxin/",
+      "openalex_yazar": "https://openalex.org/A5101854992"
+    }
+  },
+  "Xuanjing Huang": {
+    "universite": "Fudan University",
+    "ulke": "China",
+    "bolum": "College of Computer Science and Artificial Intelligence",
+    "unvan": "Professor",
+    "openalex_id": "A5088834359",
+    "profil_alanlari": [
+      "Natural Language Processing"
+    ],
+    "yayin_alanlari": [
+      "Large Language Models",
+      "Multimodal NLP",
+      "Sentiment Analysis",
+      "Dialogue Systems",
+      "Medical NLP"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 6,
+        "2023": 6,
+        "2024": 4,
+        "2025": 4
+      },
+      "yillik_ortalama": 4.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://faculty.fudan.edu.cn/xjhuang/zh_CN/index.htm",
+      "openalex_yazar": "https://openalex.org/A5088834359"
+    }
+  },
+  "Zenglin Xu": {
+    "universite": "Fudan University",
+    "ulke": "China",
+    "bolum": "Artificial Intelligence Innovation and Incubation Institute",
+    "unvan": "Professor",
+    "openalex_id": "A5051227924",
+    "profil_alanlari": [
+      "AI for Science",
+      "Trustworthy AI",
+      "Multimodal Learning",
+      "Time-Series Analysis",
+      "Graph Neural Networks",
+      "Federated Learning"
+    ],
+    "yayin_alanlari": [
+      "Semi-Supervised Learning",
+      "Federated Learning",
+      "Multi-View Learning",
+      "Graph Learning",
+      "Time-Series Modeling"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 20,
+        "2022": 17,
+        "2023": 7,
+        "2024": 14,
+        "2025": 8
+      },
+      "yillik_ortalama": 13.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://faculty.fudan.edu.cn/zenglinxu/zh_CN/index.htm",
+      "openalex_yazar": "https://openalex.org/A5051227924"
+    }
+  },
+  "Zhi-Hua Zhou": {
+    "universite": "Nanjing University",
+    "ulke": "China",
+    "bolum": "School of Artificial Intelligence",
+    "unvan": "Professor and Vice President of Nanjing University",
+    "openalex_id": "A5100621138",
+    "profil_alanlari": [
+      "Machine Learning",
+      "Data Mining",
+      "Ensemble Learning",
+      "Weakly Supervised Learning",
+      "Open-Environment Learning"
+    ],
+    "yayin_alanlari": [
+      "Weakly Supervised Learning",
+      "Model Reuse",
+      "Ensemble Learning",
+      "Causal Learning",
+      "Learning Theory"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 9,
+        "2022": 7,
+        "2023": 3,
+        "2024": 7,
+        "2025": 4
+      },
+      "yillik_ortalama": 6.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.nju.edu.cn/en/info/2352/11111.htm",
+      "openalex_yazar": "https://openalex.org/A5100621138"
+    }
+  },
+  "Yang Yu": {
+    "universite": "Nanjing University",
+    "ulke": "China",
+    "bolum": "School of Artificial Intelligence",
+    "unvan": "Professor",
+    "openalex_id": "A5101458462",
+    "profil_alanlari": [
+      "Reinforcement Learning",
+      "Derivative-Free Optimization",
+      "Representation Learning",
+      "Transfer Learning"
+    ],
+    "yayin_alanlari": [
+      "Model-Based Reinforcement Learning",
+      "Offline Reinforcement Learning",
+      "Multi-Agent Reinforcement Learning",
+      "Policy Transfer",
+      "Imitation Learning"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 9,
+        "2022": 3,
+        "2023": 8,
+        "2024": 12,
+        "2025": 11
+      },
+      "yillik_ortalama": 8.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.lamda.nju.edu.cn/yuy/MainPage.ashx",
+      "openalex_yazar": "https://openalex.org/A5101458462"
+    }
+  },
+  "Xiaoxing Ma": {
+    "universite": "Nanjing University",
+    "ulke": "China",
+    "bolum": "School of Computer Science",
+    "unvan": "Professor and Dean",
+    "openalex_id": "A5041674680",
+    "profil_alanlari": [
+      "Software Engineering",
+      "Neuro-Symbolic Reasoning",
+      "Self-Adaptive Software",
+      "Software Testing"
+    ],
+    "yayin_alanlari": [
+      "Static Program Analysis",
+      "Automated Software Testing",
+      "Formal Verification",
+      "Dynamic Software Evolution"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 2,
+        "2023": 5,
+        "2024": 3,
+        "2025": 6
+      },
+      "yillik_ortalama": 4.0
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://ics.nju.edu.cn/people/xiaoxingma/",
+      "openalex_yazar": "https://openalex.org/A5041674680"
+    }
+  },
+  "Chang Xu": {
+    "universite": "Nanjing University",
+    "ulke": "China",
+    "bolum": "School of Computer Science",
+    "unvan": "Professor",
+    "openalex_id": "A5052203980",
+    "profil_alanlari": [
+      "Big Data Software Engineering",
+      "Intelligent Software Testing",
+      "Program Analysis",
+      "Self-Adaptive Systems"
+    ],
+    "yayin_alanlari": [
+      "Static Program Analysis",
+      "Automated Testing",
+      "Context Consistency",
+      "Software Dependencies",
+      "Adaptive Software"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 5,
+        "2023": 7,
+        "2024": 2,
+        "2025": 7
+      },
+      "yillik_ortalama": 5.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://cs.nju.edu.cn/cs_en/95/3d/c55069a628029/page.htm",
+      "openalex_yazar": "https://openalex.org/A5052203980"
+    }
+  },
+  "Hyoungshick Kim": {
+    "universite": "Sungkyunkwan University",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering",
+    "unvan": "Professor",
+    "openalex_id": "A5016563574",
+    "profil_alanlari": [
+      "Usable Security",
+      "Blockchain",
+      "Vulnerability Analysis",
+      "Data-Driven Security"
+    ],
+    "yayin_alanlari": [
+      "Machine Learning Security",
+      "Privacy-Preserving Systems",
+      "Smartphone Authentication",
+      "Blockchain Security"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 5,
+        "2023": 6,
+        "2024": 3,
+        "2025": 7
+      },
+      "yillik_ortalama": 5.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://pure.skku.edu/en/persons/hyoungshick-kim/",
+      "openalex_yazar": "https://openalex.org/A5016563574"
+    }
+  },
+  "Youngjoong Ko": {
+    "universite": "Sungkyunkwan University",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering",
+    "unvan": "Professor",
+    "openalex_id": "A5008710152",
+    "profil_alanlari": [
+      "Natural Language Processing",
+      "Information Retrieval",
+      "Dialogue Systems",
+      "Generative AI",
+      "Text Mining"
+    ],
+    "yayin_alanlari": [
+      "Knowledge-Grounded Dialogue",
+      "Knowledge Graph Completion",
+      "Text Summarization",
+      "Information Retrieval",
+      "Misinformation Detection"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 8,
+        "2022": 7,
+        "2023": 9,
+        "2024": 7,
+        "2025": 5
+      },
+      "yillik_ortalama": 7.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://ics.skku.edu/eng_cse/faculty.do",
+      "openalex_yazar": "https://openalex.org/A5008710152"
+    }
+  },
+  "Eui Seong Seo": {
+    "universite": "Sungkyunkwan University",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering",
+    "unvan": "Professor",
+    "openalex_id": "A5062665275",
+    "profil_alanlari": [
+      "Systems Software",
+      "Operating Systems",
+      "Storage Systems",
+      "Virtualization",
+      "Cloud Computing",
+      "Embedded Systems"
+    ],
+    "yayin_alanlari": [
+      "Memory and Storage Performance",
+      "Cloud Resource Scheduling",
+      "Distributed Machine Learning Systems",
+      "Anomaly Detection"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 2,
+        "2023": 3,
+        "2024": 1,
+        "2025": 3
+      },
+      "yillik_ortalama": 2.8
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://pure.skku.edu/en/persons/eui-seong-seo/",
+      "openalex_yazar": "https://openalex.org/A5062665275"
+    }
+  },
+  "Jae Hoon Jeong": {
+    "universite": "Sungkyunkwan University",
+    "ulke": "South Korea",
+    "bolum": "Department of Computer Science and Engineering",
+    "unvan": "Professor",
+    "openalex_id": "A5050526299",
+    "profil_alanlari": [
+      "Internet of Things",
+      "Intent-Based Networking",
+      "Vehicular Networks",
+      "Network Security",
+      "Drone Navigation"
+    ],
+    "yayin_alanlari": [
+      "Vehicular Networking",
+      "Software-Defined Networking",
+      "Cloud Network Security",
+      "IoT Edge Computing"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 4,
+        "2022": 1,
+        "2023": 1,
+        "2024": 5,
+        "2025": 2
+      },
+      "yillik_ortalama": 2.6
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://pure.skku.edu/en/persons/jae-hoon-jeong/",
+      "openalex_yazar": "https://openalex.org/A5050526299"
+    }
+  },
+  "Marco Brambilla": {
+    "universite": "Politecnico di Milano",
+    "ulke": "Italy",
+    "bolum": "Department of Electronics, Information and Bioengineering",
+    "unvan": "Full Professor",
+    "openalex_id": "A5091879812",
+    "profil_alanlari": [
+      "Data Science",
+      "Social Media Analytics",
+      "Crowdsourcing",
+      "Model-Driven Engineering",
+      "Explainable AI"
+    ],
+    "yayin_alanlari": [
+      "Social Media Analysis",
+      "Explainable AI",
+      "Model-Driven Interfaces",
+      "Crowdsourcing",
+      "Web Mining"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 6,
+        "2022": 4,
+        "2023": 3,
+        "2024": 1,
+        "2025": 2
+      },
+      "yillik_ortalama": 3.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.deib.polimi.it/eng/people/dettagli/108614",
+      "openalex_yazar": "https://openalex.org/A5091879812"
+    }
+  },
+  "Barbara Pernici": {
+    "universite": "Politecnico di Milano",
+    "ulke": "Italy",
+    "bolum": "Department of Electronics, Information and Bioengineering",
+    "unvan": "Retired Full Professor",
+    "openalex_id": "A5046308244",
+    "profil_alanlari": [
+      "Adaptive Information Systems",
+      "Workflow Management",
+      "Service Engineering",
+      "Data Quality",
+      "Energy-Efficient Information Systems"
+    ],
+    "yayin_alanlari": [
+      "Data Ecosystems",
+      "Data Quality",
+      "Social Media Mining",
+      "Process Analysis",
+      "Knowledge Graphs"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 5,
+        "2022": 1,
+        "2023": 5,
+        "2024": 1,
+        "2025": 4
+      },
+      "yillik_ortalama": 3.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.deib.polimi.it/eng/people/details/60850",
+      "openalex_yazar": "https://openalex.org/A5046308244"
+    }
+  },
+  "Piero Fraternali": {
+    "universite": "Politecnico di Milano",
+    "ulke": "Italy",
+    "bolum": "Department of Electronics, Information and Bioengineering",
+    "unvan": "Full Professor",
+    "openalex_id": "A5024296934",
+    "profil_alanlari": [
+      "Database Integrity",
+      "Active Databases",
+      "Software Engineering",
+      "Web Application Development"
+    ],
+    "yayin_alanlari": [
+      "Computer Vision",
+      "Remote Sensing",
+      "Time-Series Analysis",
+      "Energy Analytics"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 5,
+        "2023": 2,
+        "2024": 1,
+        "2025": 5
+      },
+      "yillik_ortalama": 3.2
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.deib.polimi.it/eng/people/details/199438",
+      "openalex_yazar": "https://openalex.org/A5024296934"
+    }
+  },
+  "Maristella Matera": {
+    "universite": "Politecnico di Milano",
+    "ulke": "Italy",
+    "bolum": "Department of Electronics, Information and Bioengineering",
+    "unvan": "Full Professor",
+    "openalex_id": "A5039770857",
+    "profil_alanlari": [
+      "Human-Computer Interaction",
+      "Model-Driven Web Engineering",
+      "End-User Development",
+      "Inclusive Design"
+    ],
+    "yayin_alanlari": [
+      "Child-Computer Interaction",
+      "Accessible Interaction Design",
+      "End-User IoT Development",
+      "Human–AI Interaction"
+    ],
+    "uretkenlik": {
+      "donem": "2021–2025",
+      "yillik_makale_sayilari": {
+        "2021": 3,
+        "2022": 0,
+        "2023": 3,
+        "2024": 4,
+        "2025": 2
+      },
+      "yillik_ortalama": 2.4
+    },
+    "kaynaklar": {
+      "resmi_profil": "https://www.deib.polimi.it/eng/people/details/266902",
+      "openalex_yazar": "https://openalex.org/A5039770857"
+    }
   }
 }
