@@ -93,10 +93,10 @@
         "2021": 6,
         "2022": 2,
         "2023": 6,
-        "2024": 12,
+        "2024": 14,
         "2025": 16
       },
-      "yillik_ortalama": 8.4
+      "yillik_ortalama": 8.8
     },
     "kaynaklar": {
       "resmi_profil": "https://sayfam.btu.edu.tr/turgay.bilgin",
@@ -190,13 +190,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": null,
-        "2022": null,
-        "2023": null,
-        "2024": null,
-        "2025": null
+        "2021": 2,
+        "2022": 0,
+        "2023": 0,
+        "2024": 1,
+        "2025": 3
       },
-      "yillik_ortalama": null
+      "yillik_ortalama": 1.2
     },
     "kaynaklar": {
       "resmi_profil": "https://sayfam.btu.edu.tr/erdem.yavuz",
@@ -1711,13 +1711,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 2,
+        "2021": 1,
         "2022": 1,
         "2023": 1,
         "2024": 0,
         "2025": 1
       },
-      "yillik_ortalama": 1.0
+      "yillik_ortalama": 0.8
     },
     "kaynaklar": {
       "resmi_profil": "https://www.eecs.mit.edu/people/piotr-indyk/",
@@ -1931,13 +1931,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 6,
+        "2021": 5,
         "2022": 2,
         "2023": 1,
         "2024": 2,
         "2025": 2
       },
-      "yillik_ortalama": 2.6
+      "yillik_ortalama": 2.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www.csd.cs.cmu.edu/people/faculty/tuomas-sandholm",
@@ -2002,13 +2002,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 14,
+        "2021": 12,
         "2022": 5,
         "2023": 9,
         "2024": 4,
         "2025": 8
       },
-      "yillik_ortalama": 8.0
+      "yillik_ortalama": 7.6
     },
     "kaynaklar": {
       "resmi_profil": "https://www.cs.cmu.edu/~dwoodruf/",
@@ -2111,13 +2111,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 0,
-        "2022": 0,
-        "2023": 0,
-        "2024": 0,
-        "2025": 0
+        "2021": 2,
+        "2022": 1,
+        "2023": 4,
+        "2024": 2,
+        "2025": 3
       },
-      "yillik_ortalama": 0.0
+      "yillik_ortalama": 2.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www2.eecs.berkeley.edu/Faculty/Homepages/rao.html",
@@ -2187,9 +2187,9 @@
         "2022": 2,
         "2023": 1,
         "2024": 3,
-        "2025": 5
+        "2025": 6
       },
-      "yillik_ortalama": 2.8
+      "yillik_ortalama": 3.0
     },
     "kaynaklar": {
       "resmi_profil": "https://www2.eecs.berkeley.edu/Faculty/Homepages/russell.html",
@@ -2328,13 +2328,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 10,
+        "2021": 11,
         "2022": 8,
         "2023": 4,
         "2024": 1,
         "2025": 7
       },
-      "yillik_ortalama": 6.0
+      "yillik_ortalama": 6.2
     },
     "kaynaklar": {
       "resmi_profil": "https://www.cs.cornell.edu/people/carla-gomes",
@@ -3272,12 +3272,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 2,
-        "2022": 1,
-        "2023": 1,
+        "2022": 3,
+        "2023": 2,
         "2024": 2,
         "2025": 1
       },
-      "yillik_ortalama": 1.4
+      "yillik_ortalama": 2.0
     },
     "kaynaklar": {
       "resmi_profil": "https://www.lip6.fr/actualite/personnes-fiche.php?ident=P1365",
@@ -3311,9 +3311,9 @@
         "2022": 0,
         "2023": 2,
         "2024": 1,
-        "2025": 7
+        "2025": 9
       },
-      "yillik_ortalama": 2.0
+      "yillik_ortalama": 2.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www.di.uniroma1.it/en/docenti/Mei%20Alessandro",
@@ -3598,13 +3598,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 5,
+        "2021": 4,
         "2022": 3,
         "2023": 4,
         "2024": 1,
         "2025": 1
       },
-      "yillik_ortalama": 2.8
+      "yillik_ortalama": 2.6
     },
     "kaynaklar": {
       "resmi_profil": "https://www.cs.ox.ac.uk/ian.horrocks/",
@@ -3635,12 +3635,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 2,
-        "2022": 2,
-        "2023": 3,
-        "2024": 2,
+        "2022": 3,
+        "2023": 4,
+        "2024": 4,
         "2025": 5
       },
-      "yillik_ortalama": 2.8
+      "yillik_ortalama": 3.6
     },
     "kaynaklar": {
       "resmi_profil": "https://www.cst.cam.ac.uk/people/ndl21",
@@ -4092,9 +4092,9 @@
         "2022": 1,
         "2023": 1,
         "2024": 2,
-        "2025": 1
+        "2025": 2
       },
-      "yillik_ortalama": 1.4
+      "yillik_ortalama": 1.6
     },
     "kaynaklar": {
       "resmi_profil": "https://homepages.inf.ed.ac.uk/jeh/",
@@ -4161,10 +4161,10 @@
         "2021": 1,
         "2022": 1,
         "2023": 1,
-        "2024": 3,
+        "2024": 2,
         "2025": 2
       },
-      "yillik_ortalama": 1.6
+      "yillik_ortalama": 1.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www.research.ed.ac.uk/en/persons/frank-keller/",
@@ -4265,13 +4265,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 1,
+        "2021": 0,
         "2022": 0,
         "2023": 0,
         "2024": 0,
         "2025": 0
       },
-      "yillik_ortalama": 0.2
+      "yillik_ortalama": 0.0
     },
     "kaynaklar": {
       "resmi_profil": "https://research.manchester.ac.uk/en/persons/uli.sattler/",
@@ -4340,9 +4340,9 @@
         "2022": 1,
         "2023": 2,
         "2024": 1,
-        "2025": 2
+        "2025": 3
       },
-      "yillik_ortalama": 1.8
+      "yillik_ortalama": 2.0
     },
     "kaynaklar": {
       "resmi_profil": "https://research.manchester.ac.uk/en/persons/andrew.j.stewart/",
@@ -4552,13 +4552,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 2,
-        "2022": 2,
+        "2021": 1,
+        "2022": 1,
         "2023": 1,
-        "2024": 5,
-        "2025": 9
+        "2024": 3,
+        "2025": 7
       },
-      "yillik_ortalama": 3.8
+      "yillik_ortalama": 2.6
     },
     "kaynaklar": {
       "resmi_profil": "https://cs.pku.edu.cn/info/1233/2056.htm",
@@ -4727,13 +4727,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 9,
+        "2021": 8,
         "2022": 6,
         "2023": 6,
         "2024": 6,
         "2025": 3
       },
-      "yillik_ortalama": 6.0
+      "yillik_ortalama": 5.8
     },
     "kaynaklar": {
       "resmi_profil": "https://person.zju.edu.cn/en/yzhuang",
@@ -4796,12 +4796,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 9,
-        "2022": 11,
+        "2022": 12,
         "2023": 6,
-        "2024": 28,
-        "2025": 23
+        "2024": 23,
+        "2025": 22
       },
-      "yillik_ortalama": 15.4
+      "yillik_ortalama": 14.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www.cs.sjtu.edu.cn/en/jiaoshiml/guominyi.html",
@@ -4865,13 +4865,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 7,
-        "2022": 4,
+        "2021": 5,
+        "2022": 3,
         "2023": 2,
-        "2024": 5,
+        "2024": 7,
         "2025": 5
       },
-      "yillik_ortalama": 4.6
+      "yillik_ortalama": 4.4
     },
     "kaynaklar": {
       "resmi_profil": "https://en.zhiyuan.sjtu.edu.cn/en/faculty/153/detail",
@@ -4900,13 +4900,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 10,
-        "2022": 17,
-        "2023": 7,
-        "2024": 16,
-        "2025": 15
+        "2021": 9,
+        "2022": 16,
+        "2023": 8,
+        "2024": 15,
+        "2025": 13
       },
-      "yillik_ortalama": 13.0
+      "yillik_ortalama": 12.2
     },
     "kaynaklar": {
       "resmi_profil": "https://thinklab.sjtu.edu.cn/",
@@ -4936,12 +4936,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 27,
-        "2022": 27,
+        "2022": 26,
         "2023": 33,
         "2024": 35,
         "2025": 45
       },
-      "yillik_ortalama": 33.4
+      "yillik_ortalama": 33.2
     },
     "kaynaklar": {
       "resmi_profil": "https://en.cs.ustc.edu.cn/_t149/2011/0701/c7511a93722/page.htm",
@@ -4970,13 +4970,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 7,
+        "2021": 6,
         "2022": 5,
         "2023": 10,
         "2024": 10,
         "2025": 12
       },
-      "yillik_ortalama": 8.8
+      "yillik_ortalama": 8.6
     },
     "kaynaklar": {
       "resmi_profil": "https://faculty.ustc.edu.cn/liandefu/en/index.htm",
@@ -5005,12 +5005,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 2,
-        "2022": 4,
+        "2022": 5,
         "2023": 6,
-        "2024": 4,
-        "2025": 2
+        "2024": 5,
+        "2025": 4
       },
-      "yillik_ortalama": 3.6
+      "yillik_ortalama": 4.4
     },
     "kaynaklar": {
       "resmi_profil": "https://faculty.ustc.edu.cn/ChenXuejin/en/index.htm",
@@ -5042,12 +5042,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 22,
-        "2022": 20,
-        "2023": 20,
+        "2022": 21,
+        "2023": 25,
         "2024": 30,
-        "2025": 28
+        "2025": 29
       },
-      "yillik_ortalama": 24.0
+      "yillik_ortalama": 25.4
     },
     "kaynaklar": {
       "resmi_profil": "https://faculty.ustc.edu.cn/lihouqiang/en/index.htm",
@@ -5076,13 +5076,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 7,
+        "2021": 3,
         "2022": 3,
-        "2023": 6,
-        "2024": 5,
-        "2025": 7
+        "2023": 5,
+        "2024": 3,
+        "2025": 3
       },
-      "yillik_ortalama": 5.6
+      "yillik_ortalama": 3.4
     },
     "kaynaklar": {
       "resmi_profil": "https://grandquest.snu.ac.kr/bbs/board.php?bo_table=sub6_1_a_2&wr_id=5",
@@ -5147,10 +5147,10 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 4,
+        "2021": 3,
         "2022": 2,
         "2023": 0,
-        "2024": 0,
+        "2024": 1,
         "2025": 2
       },
       "yillik_ortalama": 1.6
@@ -5216,13 +5216,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 1,
+        "2021": 0,
         "2022": 1,
         "2023": 0,
         "2024": 0,
         "2025": 1
       },
-      "yillik_ortalama": 0.6
+      "yillik_ortalama": 0.4
     },
     "kaynaklar": {
       "resmi_profil": "https://an.kaist.ac.kr/~sbmoon/",
@@ -5254,10 +5254,10 @@
         "2021": 1,
         "2022": 0,
         "2023": 4,
-        "2024": 10,
+        "2024": 9,
         "2025": 2
       },
-      "yillik_ortalama": 3.4
+      "yillik_ortalama": 3.2
     },
     "kaynaklar": {
       "resmi_profil": "https://pure.kaist.ac.kr/en/persons/sukyoung-ryu/",
@@ -5288,13 +5288,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 4,
+        "2021": 6,
         "2022": 4,
-        "2023": 4,
+        "2023": 5,
         "2024": 4,
-        "2025": 4
+        "2025": 5
       },
-      "yillik_ortalama": 4.0
+      "yillik_ortalama": 4.8
     },
     "kaynaklar": {
       "resmi_profil": "https://www.vclab.kaist.ac.kr/minhkim/",
@@ -5396,12 +5396,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 3,
-        "2022": 1,
+        "2022": 0,
         "2023": 0,
         "2024": 0,
         "2025": 2
       },
-      "yillik_ortalama": 1.2
+      "yillik_ortalama": 1.0
     },
     "kaynaklar": {
       "resmi_profil": "https://di.postech.ac.kr/di/mem/member.do",
@@ -5433,10 +5433,10 @@
         "2021": 2,
         "2022": 1,
         "2023": 1,
-        "2024": 8,
+        "2024": 7,
         "2025": 0
       },
-      "yillik_ortalama": 2.4
+      "yillik_ortalama": 2.2
     },
     "kaynaklar": {
       "resmi_profil": "https://dslab.postech.ac.kr/team/",
@@ -5469,9 +5469,9 @@
         "2022": 4,
         "2023": 1,
         "2024": 2,
-        "2025": null
+        "2025": 4
       },
-      "yillik_ortalama": 2.6
+      "yillik_ortalama": 3.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www.caos.postech.ac.kr/ourteam",
@@ -5500,13 +5500,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 3,
-        "2022": 0,
-        "2023": 3,
-        "2024": 0,
-        "2025": 2
+        "2021": 4,
+        "2022": 2,
+        "2023": 5,
+        "2024": 3,
+        "2025": 4
       },
-      "yillik_ortalama": 1.6
+      "yillik_ortalama": 3.6
     },
     "kaynaklar": {
       "resmi_profil": "https://www.kb.is.s.u-tokyo.ac.jp/~koba/title-e.html",
@@ -5537,12 +5537,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 0,
-        "2022": 9,
+        "2022": 8,
         "2023": 8,
         "2024": 3,
         "2025": 8
       },
-      "yillik_ortalama": 5.6
+      "yillik_ortalama": 5.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www-ui.is.s.u-tokyo.ac.jp/~takeo/",
@@ -5573,9 +5573,9 @@
       "yillik_makale_sayilari": {
         "2021": 7,
         "2022": 9,
-        "2023": 6,
+        "2023": 5,
         "2024": 6,
-        "2025": 6
+        "2025": 7
       },
       "yillik_ortalama": 6.8
     },
@@ -5609,10 +5609,10 @@
         "2021": 2,
         "2022": 1,
         "2023": 2,
-        "2024": 3,
+        "2024": 2,
         "2025": 3
       },
-      "yillik_ortalama": 2.2
+      "yillik_ortalama": 2.0
     },
     "kaynaklar": {
       "resmi_profil": "https://www.ai.u-tokyo.ac.jp/en/organization/organization-s4-tab3",
@@ -5641,13 +5641,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 6,
+        "2021": 5,
         "2022": 1,
-        "2023": 3,
-        "2024": 3,
+        "2023": 2,
+        "2024": 2,
         "2025": 2
       },
-      "yillik_ortalama": 3.0
+      "yillik_ortalama": 2.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www.ml.is.s.u-tokyo.ac.jp/issei-sato-en",
@@ -5750,9 +5750,9 @@
         "2022": 4,
         "2023": 7,
         "2024": 8,
-        "2025": 13
+        "2025": 12
       },
-      "yillik_ortalama": 7.4
+      "yillik_ortalama": 7.2
     },
     "kaynaklar": {
       "resmi_profil": "https://kdb.iimc.kyoto-u.ac.jp/profile/en.cf4c671df0ba46eb.html",
@@ -5851,13 +5851,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 10,
+        "2021": 9,
         "2022": 3,
         "2023": 4,
         "2024": 2,
-        "2025": 2
+        "2025": 1
       },
-      "yillik_ortalama": 4.2
+      "yillik_ortalama": 3.8
     },
     "kaynaklar": {
       "resmi_profil": "https://kdb.iimc.kyoto-u.ac.jp/profile/en.282ea623a212c034.html",
@@ -5888,12 +5888,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 4,
-        "2022": 7,
+        "2022": 6,
         "2023": 2,
         "2024": 2,
         "2025": 5
       },
-      "yillik_ortalama": 4.0
+      "yillik_ortalama": 3.8
     },
     "kaynaklar": {
       "resmi_profil": "https://www.image.media.kyoto-u.ac.jp/en/author/takuya-funatomi/",
@@ -5920,13 +5920,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 3,
+        "2021": 2,
         "2022": 3,
-        "2023": 1,
-        "2024": 3,
-        "2025": 3
+        "2023": 0,
+        "2024": 1,
+        "2025": 2
       },
-      "yillik_ortalama": 2.6
+      "yillik_ortalama": 1.6
     },
     "kaynaklar": {
       "resmi_profil": "https://www.ist.osaka-u.ac.jp/english/researcher/detail.php?id=43",
@@ -5954,13 +5954,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": null,
+        "2021": 0,
         "2022": 1,
         "2023": 0,
         "2024": 1,
         "2025": 0
       },
-      "yillik_ortalama": null
+      "yillik_ortalama": 0.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www.ist.osaka-u.ac.jp/english/researcher/detail.php?id=46",
@@ -5988,13 +5988,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": null,
+        "2021": 0,
         "2022": 0,
         "2023": 0,
         "2024": 2,
-        "2025": 2
+        "2025": 1
       },
-      "yillik_ortalama": null
+      "yillik_ortalama": 0.6
     },
     "kaynaklar": {
       "resmi_profil": "https://www.ist.osaka-u.ac.jp/english/researcher/detail.php?id=48",
@@ -6025,9 +6025,9 @@
         "2022": 0,
         "2023": 2,
         "2024": 1,
-        "2025": 4
+        "2025": 3
       },
-      "yillik_ortalama": 1.8
+      "yillik_ortalama": 1.6
     },
     "kaynaklar": {
       "resmi_profil": "https://www.ist.osaka-u.ac.jp/english/researcher/detail.php?id=51",
@@ -6088,13 +6088,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 5,
+        "2021": 4,
         "2022": 13,
         "2023": 14,
         "2024": 5,
         "2025": 9
       },
-      "yillik_ortalama": 9.2
+      "yillik_ortalama": 9.0
     },
     "kaynaklar": {
       "resmi_profil": "https://www.is.ids.osaka-u.ac.jp/en/authors/hajime-nagahara/",
@@ -6155,13 +6155,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": null,
+        "2021": 2,
         "2022": 0,
         "2023": 0,
-        "2024": null,
-        "2025": null
+        "2024": 0,
+        "2025": 0
       },
-      "yillik_ortalama": null
+      "yillik_ortalama": 0.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www.psg.comp.isct.ac.jp/u/takuo/profile.html",
@@ -6189,12 +6189,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 3,
-        "2022": null,
-        "2023": 0,
-        "2024": 2,
-        "2025": 0
+        "2022": 4,
+        "2023": 2,
+        "2024": 1,
+        "2025": 1
       },
-      "yillik_ortalama": null
+      "yillik_ortalama": 2.2
     },
     "kaynaklar": {
       "resmi_profil": "https://www.sa.comp.isct.ac.jp/en/people",
@@ -6221,13 +6221,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 5,
-        "2022": 1,
+        "2021": 3,
+        "2022": 0,
         "2023": 0,
         "2024": 2,
         "2025": 2
       },
-      "yillik_ortalama": 2.0
+      "yillik_ortalama": 1.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www.ks.c.titech.ac.jp/home",
@@ -6358,13 +6358,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 5,
+        "2021": 4,
         "2022": 0,
         "2023": 4,
         "2024": 1,
         "2025": 0
       },
-      "yillik_ortalama": 2.0
+      "yillik_ortalama": 1.8
     },
     "kaynaklar": {
       "resmi_profil": "https://vsarkar.cc.gatech.edu/vivek-sarkar/bio-cv/",
@@ -6531,13 +6531,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 2,
+        "2021": 1,
         "2022": 0,
         "2023": 1,
-        "2024": 4,
-        "2025": 4
+        "2024": 3,
+        "2025": 3
       },
-      "yillik_ortalama": 2.2
+      "yillik_ortalama": 1.6
     },
     "kaynaklar": {
       "resmi_profil": "https://siebelschool.illinois.edu/about/people/faculty/klara",
@@ -6567,12 +6567,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 7,
-        "2022": 4,
+        "2022": 5,
         "2023": 5,
-        "2024": 2,
-        "2025": 4
+        "2024": 3,
+        "2025": 7
       },
-      "yillik_ortalama": 4.4
+      "yillik_ortalama": 5.4
     },
     "kaynaklar": {
       "resmi_profil": "https://siebelschool.illinois.edu/about/people/department-faculty/zaher",
@@ -6605,9 +6605,9 @@
         "2022": 6,
         "2023": 4,
         "2024": 7,
-        "2025": 7
+        "2025": 8
       },
-      "yillik_ortalama": 6.4
+      "yillik_ortalama": 6.6
     },
     "kaynaklar": {
       "resmi_profil": "https://faculty.fudan.edu.cn/chenyang/en/index.htm",
@@ -6637,13 +6637,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 8,
+        "2021": 9,
         "2022": 2,
-        "2023": 7,
-        "2024": 3,
-        "2025": 9
+        "2023": 13,
+        "2024": 6,
+        "2025": 12
       },
-      "yillik_ortalama": 5.8
+      "yillik_ortalama": 8.4
     },
     "kaynaklar": {
       "resmi_profil": "https://faculty.fudan.edu.cn/pengxin/",
@@ -6670,12 +6670,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 4,
-        "2022": 6,
-        "2023": 6,
+        "2022": 3,
+        "2023": 4,
         "2024": 4,
         "2025": 4
       },
-      "yillik_ortalama": 4.8
+      "yillik_ortalama": 3.8
     },
     "kaynaklar": {
       "resmi_profil": "https://faculty.fudan.edu.cn/xjhuang/zh_CN/index.htm",
@@ -6743,12 +6743,12 @@
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
         "2021": 9,
-        "2022": 7,
+        "2022": 6,
         "2023": 3,
-        "2024": 7,
-        "2025": 4
+        "2024": 6,
+        "2025": 2
       },
-      "yillik_ortalama": 6.0
+      "yillik_ortalama": 5.2
     },
     "kaynaklar": {
       "resmi_profil": "https://www.nju.edu.cn/en/info/2352/11111.htm",
@@ -6777,13 +6777,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 9,
-        "2022": 3,
-        "2023": 8,
-        "2024": 12,
-        "2025": 11
+        "2021": 0,
+        "2022": 0,
+        "2023": 3,
+        "2024": 3,
+        "2025": 3
       },
-      "yillik_ortalama": 8.6
+      "yillik_ortalama": 1.8
     },
     "kaynaklar": {
       "resmi_profil": "https://www.lamda.nju.edu.cn/yuy/MainPage.ashx",
@@ -7023,13 +7023,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 6,
-        "2022": 4,
-        "2023": 3,
-        "2024": 1,
-        "2025": 2
+        "2021": 12,
+        "2022": 7,
+        "2023": 8,
+        "2024": 7,
+        "2025": 3
       },
-      "yillik_ortalama": 3.2
+      "yillik_ortalama": 7.4
     },
     "kaynaklar": {
       "resmi_profil": "https://www.deib.polimi.it/eng/people/dettagli/108614",
@@ -7127,13 +7127,13 @@
     "uretkenlik": {
       "donem": "2021–2025",
       "yillik_makale_sayilari": {
-        "2021": 3,
+        "2021": 2,
         "2022": 0,
         "2023": 3,
         "2024": 4,
         "2025": 2
       },
-      "yillik_ortalama": 2.4
+      "yillik_ortalama": 2.2
     },
     "kaynaklar": {
       "resmi_profil": "https://www.deib.polimi.it/eng/people/details/266902",
