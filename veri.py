@@ -37,12 +37,16 @@ def _json_kayitlari(dosya):
 
 def _csv_degeri(satir, alan, konum):
     hucre = satir[alan]
-    if not hucre.strip():
-        return None
     try:
-        deger = json.loads(hucre)
+        return json.loads(hucre)
     except json.JSONDecodeError as hata:
         raise ValueError(f"{konum}, {alan}: geçersiz değer {hucre!r}.") from hata
+
+
+def _csv_sayisi(satir, alan, konum):
+    if not satir[alan].strip():
+        return None
+    deger = _csv_degeri(satir, alan, konum)
     if deger is None:
         raise ValueError(f"{konum}, {alan}: eksik değer için hücre boş olmalı.")
     return deger
@@ -57,6 +61,9 @@ def _csv_kayitlari(dosya):
 
         for satir in okuyucu:
             konum = f"CSV satırı {okuyucu.line_num}"
+            ad = satir["ad_soyad"]
+            if ad and ad.strip():
+                konum = f"{konum} ({ad!r})"
             if None in satir:
                 raise ValueError(f"{konum}: başlıkta karşılığı olmayan ek hücre var.")
             for alan in _CSV_BASLIKLARI:
@@ -68,12 +75,12 @@ def _csv_kayitlari(dosya):
             kayit["uretkenlik"] = {
                 "donem": satir["donem"],
                 "yillik_makale_sayilari": {
-                    yil: _csv_degeri(satir, f"makale_{yil}", konum) for yil in _YILLAR
+                    yil: _csv_sayisi(satir, f"makale_{yil}", konum) for yil in _YILLAR
                 },
-                "yillik_ortalama": _csv_degeri(satir, "yillik_ortalama", konum),
+                "yillik_ortalama": _csv_sayisi(satir, "yillik_ortalama", konum),
             }
             kayit["kaynaklar"] = {alan: satir[alan] for alan in _KAYNAK_ALANLARI}
-            yield satir["ad_soyad"], kayit, konum
+            yield ad, kayit, konum
     except csv.Error as hata:
         satir_no = max(okuyucu.line_num, okuyucu.reader.line_num)
         raise ValueError(f"Geçersiz CSV, satır {satir_no}: {hata}") from hata
@@ -96,8 +103,6 @@ def _metin(deger, konum, alan):
 
 
 def _alan_listesi(deger, konum, alan):
-    if deger is None:
-        return []
     if not isinstance(deger, list) or not all(isinstance(etiket, str) for etiket in deger):
         raise ValueError(f"{konum}, {alan}: metinlerden oluşan bir liste olmalı.")
     return deger
@@ -127,7 +132,7 @@ def _kaydi_duzenle(kayit, konum):
         alan: _metin(kayit.get(alan), konum, alan) for alan in _METIN_ALANLARI
     }
     for alan in _ALAN_LISTELERI:
-        duzenlenmis_kayit[alan] = _alan_listesi(kayit.get(alan), konum, alan)
+        duzenlenmis_kayit[alan] = _alan_listesi(kayit.get(alan, []), konum, alan)
 
     donem = _metin(uretkenlik.get("donem"), konum, "donem")
     makale_sayilari = {
@@ -157,9 +162,11 @@ def _alanlari_birlestir(kayitlar):
                 etiket = etiket.strip()
                 if not etiket:
                     continue
-                anahtar = etiket.casefold()
-                etiket = _ALAN_ES_ADLARI.get(anahtar, etiket)
-                anahtar = etiket.casefold()
+                # Türkçedeki büyük İ, casefold sonrasında i ve birleşen nokta olur.
+                anahtar = etiket.casefold().replace("i\u0307", "i")
+                if anahtar in _ALAN_ES_ADLARI:
+                    etiket = _ALAN_ES_ADLARI[anahtar]
+                    anahtar = etiket.casefold()
                 # Kayıt sırası değişse de aynı yazımı seç.
                 yazimlar[anahtar] = min(yazimlar.get(anahtar, etiket), etiket)
                 anahtarlar.add(anahtar)
