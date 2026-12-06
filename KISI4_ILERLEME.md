@@ -23,10 +23,20 @@
 
 ## Aşama 3 — Alt graf çizimi
 
-- **Durum** · Genel çizim altyapısı tamamlandı. Kullanıcı kabulü bekleniyor.
-- **Git** · Dal `kisi4-universite-alan`. Aşama 3, onaylanan Aşama 2 commit'i üzerine eklendi.
+- **Durum** · Genel çizim altyapısı kullanıcı tarafından kabul edildi. Ekip entegrasyonları ve gerçek pencere testi sonraya kaldı.
+- **Git** · Dal `kisi4-universite-alan`. Onaylanan commit `1f9a3563245f6c99dbd4ba10a1187423a08e32cb`.
 - **Teknik kararlar** · `alt_graf_ciz(graf, merkez_dugum, agirliklari_goster=None, eksen=None)` merkez ve doğrudan komşuların oluşturduğu alt grafı çizer, `Figure` döndürür. Var olan bir Matplotlib ekseni de kullanılabilir. Eksik merkez `ValueError` verir. Bağlantısız merkez tek başına çizilir. Tüm ağırlıklar 1 olsa da etiketleri göstermek için `agirliklari_goster=True` verilebilir.
 - **Testler** · Python 3.13.13 ve Matplotlib Agg ile 5 test geçti. Üniversite, alan ve akademisyen merkezleri, düz metin ve tuple anahtarlar, ağırlıklar, olmayan ve bağlantısız düğümler denendi. Bursa Teknik Üniversitesi (39 düğüm) ve Machine Learning (23 düğüm) PNG'leri üretildi ve görsel olarak incelendi. Gerçek pencere testi çalıştırılmadı.
 - **Yapay zekâ katkısı** · Codex çizim fonksiyonunu ve geçici testleri yazdı, PNG'leri üretti ve inceledi, ilerleme kaydını güncelledi.
 - **Ekip entegrasyonları** · Üniversite–Alan gerçek veriyle denendi. Yasir'in `akademisyen_alan.py` dosyası `kisi2-akademisyen-alan` dalında mevcut. Bu dosyayla, Arif'in Alan grafıyla ve Hüseyin'in Akademisyen Benzerlik grafıyla gerçek entegrasyon sonraki aşamaya kaldı.
-- **Sonraki adım** · Kullanıcı onayından sonra Aşama 4'te komut satırı menüsü.
+
+## Aşama 4 — Komut satırı menüsü
+
+- **Durum** · Menü altyapısı tamamlandı. On sorgunun tümü henüz entegre edilmedi. Kullanıcı kabulü bekleniyor.
+- **Git** · Dal `kisi4-universite-alan`. Aşama 4, onaylanan Aşama 3 commit'i üzerine eklendi.
+- **Kullanım** · `python menu.py [veri_dosyası]`. Dosya belirtilmezse menü, kendi klasöründeki `akademisyenler.json` dosyasını yükler. Graf oturum başına bir kez kurulur. Çıkış için `0` veya `12` kullanılır.
+- **Çalışan seçenekler** · Sorgu 6, bir üniversiteyi veya tümünü gösterir. Sorgu 7 ve 9 varsayılan olarak ilk 10 sonucu gösterir. `E` ile tüm sonuçlar açılır. Seçenek 11 bir üniversite veya alanın alt grafını PNG olarak kaydedebilir. Pencere seçeneği için çalışır bir grafik arka ucu gerekir.
+- **Testler** · Python 3.13.13 ile 9 otomatik test geçti. Menü açılışı ve çıkış, hatalı seçimler, gerçek veriyle sorgular, tek graf yüklemesi, bulunamayan düğümler, eksik ve bozuk veri dosyaları ile Agg altında PNG kaydı denendi. Gerçek pencere testi `NOT RUN`.
+- **Yapay zekâ katkısı** · Codex menüyü ve geçici testleri yazdı, testleri çalıştırdı ve ilerleme kaydını güncelledi.
+- **Eksik ekip entegrasyonları** · Yasir'in Sorgu 1–3 fonksiyonları, Hüseyin'in Sorgu 4, 5 ve 8 fonksiyonları ve Arif'in Sorgu 10 fonksiyonu bağlanmayı bekliyor. Menü bu seçeneklerde entegrasyon durumunu bildirir.
+- **Sonraki adım** · Kullanıcı onayıyla Aşama 5. Ekip sorguları hazır olduğunda tam menü entegrasyonu doğrulanacak.
