@@ -1,46 +1,220 @@
-# Kişi 3 – Akademisyen benzerlik grafı
+# Noesis | Kişi 3 denetim ve geliştirme raporu
 
-## Yöntem
-Akademisyen–Alan grafındaki her alanın akademisyen komşuları ikili kombinasyonlarla gezilir. Her çiftin ortak alan sayısı biriktirilir. Jaccard skoru ortak / (A alan sayısı + B alan sayısı - ortak) formülüyle hesaplanır. Ortak alanı olmayan çiftler bağlanmaz; izole akademisyenler düğüm olarak korunur. İki boş kümenin benzerliği 0 kabul edilir.
+6 Aralık 2026 · Akademik Uzmanlık Ağı · Akademisyen benzerlik grafı
 
-## Sorgular
-- sorgu_4(graf): (bileşen sayısı, en büyük bileşen boyutu). BFS ile çalışır.
-- sorgu_5(graf, akademisyen_adi): en fazla beş pozitif skorlu (ad, skor) çifti; eşit skorda ada göre sıralama. Bilinmeyen ad ValueError üretir; menü bunu yakalamalıdır.
-- sorgu_8(graf, veri): farklı ve bilinen üniversitelerde çalışan (ad, ad, skor) üçlüleri. Skor azalan, adlar artan sırada.
-- jaccard(a, b): Kişi 1 tarafından danışman önerisinde tekrar kullanılabilir.
+## 1. Amaç
 
-## Entegrasyon
+Akademisyen–Alan grafından akademisyenler arasındaki çalışma alanı benzerliğini çıkarıp bağlantılı bileşenleri, en yakın akademisyenleri ve kurumlar arası işbirliği adaylarını hesaplamak. Aynı ağırlıkları üreten iki hesaplama yönteminin çalışma sürelerini karşılaştırmak da görevin kapsamındadır.
+
+## 2. Veri ve dal denetimi
+
+Şartname ve ekip görev dağılımı incelendi. Kaynak `veri_oku()`, boş alan etiketlerini eler, bazı yazım farklarını ve `ML` eş adını birleştirir, profil ve yayın alanlarından tekil çalışma alanları üretir. JSON ve CSV tam normalize edilmiş kayıt düzeyinde eşit çıktı. Her ikisinden kurulan grafların kenarları ve ağırlıkları da eşit. Veri dosyalarının Git blob SHA'ları sırasıyla `c147e5b0176c7c4039c09fc510cc06e336867a2d` ve `97b6f8fd9d89b31b0755821456aae4578e2beafd`.
+
+| Düzenli veriden hesaplanan ölçü | Sonuç |
+|---|---:|
+| Akademisyen | 202 |
+| Üniversite (ham ve Sorgu 8 anahtarına göre) | 43 |
+| Ülke | 11 |
+| Farklı çalışma alanı | 837 |
+| Akademisyen–Alan kenarı | 1.639 |
+| Olası akademisyen çifti | 20.301 |
+| Ortak alanlı benzersiz çift | 2.674 |
+| Farklı üniversitelerdeki pozitif çift | 2.592 |
+| Bileşen, en büyük bileşen, izole düğüm | 2, 201, 1 |
+
+Yedi kontrol değeri önceki bağımsız hesapla eşleşti. Üniversite bilgisi boş kayıt yok. Her kayıtta resmi profil ve OpenAlex bağlantısı alanı dolu. Şartname 30 üniversite alt sınırını ve iki dosya biçimini karşılayan veri ister. Kaynak bağlantıları veri kökenini izlemeye yardımcı olur. Ülke, OpenAlex kimliği ve özellikle 2021–2025 yayın sayıları ile yıllık ortalama, §8'de sayılan dar alan listesinin dışındadır ve Kişi 3 skoruna girmez. Bağlantıların geçerliliği ve veri toplama izinleri kayıt başına doğrulanmadı. Ek alanların teslimdeki yeri Kişi 1 ile öğretim elemanının değerlendirmesine bağlıdır.
+
+| İncelenen dal | Başlangıç SHA | İlgili içerik |
+|---|---|---|
+| `main` | `4660504a79c37f74ac97c7f0bb211a5ce16809d1` | `graph.py`, `models.py`, `veri.py`, JSON ve CSV |
+| `kisi2-graph` | `b8cdc6596c145ab69d96f228e19e6780efdf136b` | Ortak `Graph` ve OOP modelleri. PR #1 birleştirilmiş. |
+| `kisi2-akademisyen-alan` | `3fef6d677b3e8946c55b715707618d53e89e8f58` | `akademisyen_alan.py`. PR #2 açık ve `main` hedefli. |
+| `kisi3-akademisyen-benzerlik` | `71fb53d48b48687b4ba199f302cb66e38c4465af` | Benzerlik, performans, bonus, test ve rapor. PR #3 başlangıçta Kişi 2'nin beş commit ilerisinde, açık, taslak ve çakışmasız. |
+| `kisi4-universite-alan` | `1f622609ec0835a3ac3eb102d44a8a55e88dcfa0` | `universite_alan.py`, `menu.py`, `arayuz.py`, `alt_graf.py`, ilerleme raporu |
+
+Ortak dosyaların blob kimlikleri ilgili dallarda eşleşiyor. Kişi 4'ün `main` üzerindeki beş ek dosyası Kişi 3 dosyalarıyla çakışmıyor. Kişi 4'ün menüsü, arayüzü ve alt graf çizimi ayrı entegrasyon noktalarıdır.
+
+## 3. Benzerlik grafı
+
+Ortak `Graph` komşuluk sözlüğü ve düğüm türü tutar. Önce tüm akademisyenleri yeni grafa ekliyoruz. Ardından kaynak grafta her alanın akademisyen komşularından sırasız ikili kombinasyonlar üretiyoruz. Bir çiftin birden fazla alanda görülmesi ortak alan sayacını artırıyor. Son geçişte çift başına tek ve simetrik ağırlıklı kenar ekleniyor. Pozitif kenarı bulunmayan akademisyen de düğüm olarak kalıyor.
+
+Kişi 2'nin varsayılan düz anahtarları aynı adla gelen alan ve akademisyen düğümlerini birleştirebilir. Güncel veri bu çakışmayı içermiyor. Kişi 3'ün dalındaki değişiklik `akademisyen_alan.grafi_kur` fonksiyonuna yalnızca anahtar üretimini seçen adlandırılmış bir parametre ekler. `grafi_kur(dosya_adi)` çağrısı ve `grafi_kur(dosya_adi, tur_anahtarlari=False)` aynı düz anahtarları üretir. Örneğin `komsular("Machine Learning")` ve `derece("Turgay Tugay Bilgin")` eski çağrıda çalışır. `tur_anahtarlari=True` kaynak grafta iki türü ayırır ve Kişi 4'ün `(tür, ad)` yaklaşımını kullanır. Veri okuma ve kenar oluşturma akışı iki modda aynıdır. Gerçek veride iki mod da aynı benzerlik kenarlarını üretti. Kişi 3'ün benzerlik grafı dışarıya düz akademisyen adları verir. Çakışmış bir eski graf, tür anahtarlarıyla kaynaktan yeniden kurulmalıdır.
+
+## 4. Jaccard
+
+J(A,B) = |A ∩ B| / |A ∪ B| = ortak / (|A| + |B| − ortak).
+
+Örneğin {ML, CV, NLP} ve {ML, NLP, Robotics} kümelerinde 2 ortak ve 4 farklı alan vardır, skor 0,50'dir. Aynı dolu kümeler 1, ayrı kümeler 0 verir. İki boş küme için proje 0,0 kabul eder. Liste girdisindeki tekrarlar teke indirilir. Fonksiyon simetriktir ve girdileri değiştirmez.
+
+## 5. Bağlantılı bileşenler
+
+`baglantili_bilesenler()` BFS kuyruğu olarak `deque` kullanır. Her düğüm kuyruğa eklenirken görülmüş olarak işaretlenir. Kuyruk boşalınca bir bileşen bitmiştir. Dış döngü, görülmemiş her düğümden devam eder. Sonuçta üyeler ada, bileşenler azalan büyüklüğe ve eşitlikte ada göre sıralanır. BFS gezintisi O(V + E), sonuç sıralaması en çok O(V log V), çalışma belleği O(V)'dir.
+
+## 6. Sorgu 4 sonuçları
+
+`sorgu_4(graf)` sonucu `(2, 201)`. Bileşen boyutları 201 ve 1. İzole akademisyen Maristella Matera. Üyelik kontrolünde 202 akademisyenin her biri tam bir kez yer aldı. Boş grafta sonuç `(0, 0)`, tek düğümlü grafta `(1, 1)`.
+
+## 7. Sorgu 5 sonuçları
+
+Şartname beş benzer akademisyen ister ve grafı ortak alanla tanımlar. Sıfır puanla doldurma hakkında hüküm yok. Bu uygulama en fazla beş pozitif komşu döndürür ve izole düğümde liste boştur. Eşit skorlar Python'un Unicode ad sırasına göre çözülür. Bilinmeyen veya boş ad için `ValueError` üretilir ve menü bunu kullanıcı mesajına çevirir.
+
+| Turgay Tugay Bilgin için örnek | Jaccard |
+|---|---:|
+| İsmail Hakkı Toroslu | 0,4000 |
+| Jure Leskovec | 0,2500 |
+| Pınar Karagöz | 0,2500 |
+| Enhong Chen | 0,2308 |
+| Jie Tang | 0,2308 |
+
+## 8. Sorgu 8 sonuçları
+
+Sorgu, 2.674 pozitif çiftin 2.592'sini farklı üniversiteler arasında buldu. Bilinen ve farklı kurumlara sahip her çift bir kez döner. Kurum anahtarı Unicode NFC, boşluk birleştirme ve büyük/küçük harf düzenlemesi uygular. Sonuçlar önce azalan skorla, ardından iki ada göre sıralanır. Kurum adları gösterim için özgün veri kaydından alınabilir. Bu sonuçlar araştırma alanlarına dayalı önerilerdir. Aktif işbirliği durumunu doğrulamak ayrı inceleme gerektirir.
+
+| Akademisyen ve üniversite | Akademisyen ve üniversite | Jaccard |
+|---|---|---:|
+| Cem Ersoy · Boğaziçi Üniversitesi | Ertan Onur · Orta Doğu Teknik Üniversitesi | 0,5833 |
+| Jie Tang · Tsinghua University | Jure Leskovec · Stanford University | 0,5455 |
+| Deniz Yuret · Koç Üniversitesi | Tunga Güngör · Boğaziçi Üniversitesi | 0,5000 |
+
+## 9. Brute Force
+
+Akademisyenlerin alan kümelerini hazırlayıp n(n−1)/2 çiftin her biri için `jaccard()` çağırır. Yalnızca pozitif değerleri `{(ad_a, ad_b): skor}` sözlüğünde saklar. Hazır `set` ve `frozenset` girdilerini kopyalamadan kullanır. Diğer alan listeleri akademisyen başına bir kez tekilleştirilir. Birleşimin büyüklüğü küme oluşturmadan hesaplanır.
+
+## 10. Inverted Index
+
+Her akademisyenin hazır alan kümesini kullanır veya alan listesini bir kez tekilleştirir ve alan → o alandaki akademisyenler sözlüğünü kurar. Her alan için komşu çiftleri ziyaret eder. Bir çift birden çok alanda ziyaret edilebilir. Ortak alan sayımı tamamlanınca benzersiz çift başına tek skor hesaplanır. Çıktı sözlüğü Brute Force ile birebir eşit olmalıdır.
+
+## 11. Zaman ve bellek karmaşıklığı
+
+n akademisyen sayısı, H benzersiz akademisyen–alan üyeliği, P pozitif benzersiz çift ve W alan başına üretilen çift ziyaretlerinin toplamıdır. Bir alanın frekansı f ise W toplamına f(f−1)/2 katkıda bulunur.
+
+| Yöntem | Beklenen zaman | Bellek, çıktı dahil |
+|---|---|---|
+| Brute Force | O(n log n + H + Σᵢ<ⱼ (1 + min(sᵢ,sⱼ))), sᵢ akademisyen i'nin alan sayısı | O(n + H + P). Geçici kesişim küçük küme kadar yer tutabilir. |
+| Inverted Index | O(n log n + H + W), P ≤ W | O(n + H + P). İndeks H üyelik, ortak çift sayacı P kayıt tutar. |
+
+Sözlük ve küme işlemleri için beklenen Python maliyetleri kullanıldı. Kaynak grafı doğrudan izdüşüren `grafi_kur()` ayrıca her alanın komşu adlarını sıralar. Seyrek veride P ve W, tüm olası çiftlerden küçük kalabilir. Herkes aynı çok sayıdaki alanda çalışıyorsa W büyür ve indeks avantajını kaybedebilir.
+
+## 12. Performans ölçümü
+
+Windows 11, Intel Core i7-13620H, 64 bit Python 3.12.14. Bir ısınma ve dönüşümlü sırada yedi ölçüm yapıldı. `time.perf_counter()` çağrıları yalnızca hesaplama kısmını çevreler. İndeks oluşturma ve çıktı sözlüğü ölçüme dahil. Dosya okuma, hazır ortak girdinin alınması, eşitlik kontrolü, önceki sonucun bellekten bırakılması ve yazdırma ölçüm dışında. Ölçümde `PYTHONHASHSEED=37` kullanıldı. Küçük ve orta veri, sıralı akademisyen adlarına göre gerçek verinin ilk 25 ve 100 kaydıdır. Yoğun sentetik veride 100 akademisyenin her biri aynı 20 alana sahiptir.
+
+| Veri | n | Olası çift | İndeks adayı | İndeks ziyareti | Brute Force medyan (ms) | İndeks medyan (ms) | Brute / indeks | Süre azalması |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Küçük | 25 | 300 | 24 | 33 | 0,114 | 0,125 | 0,91× | −%9,50 |
+| Orta | 100 | 4.950 | 637 | 836 | 2,178 | 0,595 | 3,66× | %72,69 |
+| Gerçek | 202 | 20.301 | 2.674 | 3.686 | 9,514 | 1,954 | 4,87× | %79,47 |
+| Yoğun | 100 | 4.950 | 4.950 | 99.000 | 5,403 | 7,420 | 0,73× | −%37,34 |
+
+Süre azalması 100 × (1 − indeks süresi / Brute Force süresi). Negatif değer indeksin daha uzun sürdüğünü gösterir. Küçük satırdaki çok kısa fark, makine yüküne duyarlıdır. Katsayı ve yüzdeler yuvarlanmamış medyanlardan hesaplandı. Dört senaryoda iki yöntem aynı pozitif sözlüğü üretti.
+
+## 13. Bonus topluluk tespiti
+
+NetworkX 3.6.1 `greedy_modularity_communities(weight="weight")` çağrısı, Jaccard ağırlıklarıyla modülerliği artıran topluluk birleşmelerini seçer. İzole düğümler ayrı tek üyeli topluluklardır. Her aktif düğüm ve kenar sıralı eklenir. Bir bağlantılı bileşen, yol üzerinden erişilen bütün düğümleri kapsar. Topluluk tespiti, aynı bileşenin içindeki daha yoğun bağlantılı grupları da ortaya çıkarabilir.
+
+Bonus ve ilgili testi çalıştırmak için proje ortamında `python -m pip install networkx==3.6.1` komutunu kullanın. Kişi 3'ün zorunlu sorguları ve performans ölçümü standart kütüphane ile çalışır. NetworkX kurulmadığında `unittest` bonus testini atlar. [NetworkX 3.6.1 paketi](https://pypi.org/project/networkx/3.6.1/)
+
+| Topluluk | Üye | Bilinen farklı üniversite |
+|---:|---:|---:|
+| 1 | 64 | 35 |
+| 2 | 49 | 30 |
+| 3 | 33 | 22 |
+| 4 | 28 | 20 |
+| 5 | 22 | 15 |
+| 6 | 5 | 5 |
+| 7 | 1 | 1 |
+
+Yedi topluluğun 6'sı (yaklaşık %85,7) üniversiteler arası. Her akademisyen bir kez atandı. JSON ve CSV ile topluluk listeleri eşleşti. Eksik kurum bilgisi akademisyenin üyeliğini etkilemez, bilinen kurum sayısına katkı vermez. Bu bölümdeki tespitler aynı NetworkX sürümü ve aynı veriyle doğrulandı. [NetworkX algoritma belgesi](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.community.modularity_max.greedy_modularity_communities.html)
+
+## 14. Test sonuçları
+
+| Çalıştırılan komut | Sonuç |
+|---|---|
+| `python -m unittest -v test_benzerlik` | 11 geçti, 0 hata, 0 atlama |
+| `python -m unittest discover -v` | Aynı 11 test keşfedildi ve geçti |
+| `python performans.py` | Dört senaryo, her biri yedi tekrar. Çıktılar eşit. |
+| `python -m compileall -q .` | Başarılı |
+
+Genişleyen kapsam aynı ad çakışmasını, farklı boyutlu ve boş kümeleri, BFS bölümlemesini, sorgu eşitliklerini, boş ve hatalı adları, tekrarlı alanları, sabit tohumlu örnekleri, JSON/CSV eşitliğini ve bonusu içerir. Son denetimde düz ve tür anahtarlı kaynakların pozitif kenarları, her akademisyen için JSON/CSV Sorgu 5 sıralaması ve sıfır skorlu komşunun dışlanması da kontrol edildi. Başlangıç dalındaki yedi test temiz veri kopyasıyla geçmişti. Son sürümde `PYTHONHASHSEED=17` ve `37` ile bileşen üyeleri, Sorgu 5 ve 8 sıralamaları ve topluluk üyeliği aynı SHA-256 özetiyle doğrulandı.
+
+## 15. Sınırlılıklar ve ekip entegrasyonu
+
+Kurum adları için kısaltma ve çeviri sözlüğü yok. Türkçedeki noktasız i yazımı ve diller arası adlar farklı anahtarlara dönüşebilir. Veri kaydı akademisyen adı üzerinden anahtarlanır. Aynı adla iki gerçek kişiyi ayırmak, Kişi 1 ve Kişi 2'nin veri kimliği üzerinde ortak kararı gerektirir. Windows çalıştırması doğrulandı. Linux üzerinde ayrı çalışma ve Tkinter üzerinden Sorgu 4, 5 ve 8'in uçtan uca testi henüz yapılmadı.
+
+Kişi 4 oturum başına aşağıdaki grafı kurabilir. `menu.py` içindeki `menuyu_calistir` 4, 5 ve 8 seçeneklerini, `arayuz.py` içindeki `sorgu_sonucu` aynı çağrıları ilgili görüntüleme yordamlarına bağlayabilir. Üniversite sorguları kendi Üniversite–Alan grafını kullanır. `alt_graf_ciz` için benzerlik grafı ve merkez olarak akademisyenin düz adı verilir.
+
 ```python
-from veri import veri_oku
-from akademisyen_alan import grafi_kur as alan_grafi_kur
+from akademisyen_alan import grafi_kur as kaynak_kur
 from akademisyen_benzerlik import grafi_kur, sorgu_4, sorgu_5, sorgu_8
+from veri import veri_oku
 
-yol = "akademisyenler.json"
-veri = veri_oku(yol)
-graf = grafi_kur(alan_grafi_kur(yol))
-print(sorgu_4(graf))
-print(sorgu_5(graf, next(iter(veri))))
-print(sorgu_8(graf, veri)[:10])
+veri = veri_oku(dosya_yolu)
+benzerlik_grafi = grafi_kur(kaynak_kur(dosya_yolu, tur_anahtarlari=True))
+bilesen_sayisi, en_buyuk = sorgu_4(benzerlik_grafi)
+
+try:
+    benzerler = sorgu_5(benzerlik_grafi, girilen_ad)
+except ValueError as hata:
+    hata_mesaji = str(hata)  # Menüde yazdır veya Tkinter sonuç alanına ilet.
+else:
+    # Boş liste için “Ortak alanı olan akademisyen bulunamadı” gösterilebilir.
+    for ad, skor in benzerler:
+        print(ad, skor)
+
+for a, b, skor in sorgu_8(benzerlik_grafi, veri)[:10]:
+    print(a, veri[a]["universite"], b, veri[b]["universite"], skor)
 ```
 
-## Performans
-Brute force n(n-1)/2 çifti tarar. Inverted index oluşturma toplam alan üyeliği kadar işlem gerektirir; ortak alan sayımı için her alanın k akademisyeninden k(k-1)/2 çift üretilir. Aynı çift birden fazla alanda işlenebilir. Her iki yöntem aynı pozitif skor sözlüğünü üretmelidir. Süre ölçümü indeks oluşturmayı da içerir; yedi tekrarın medyanı alınır.
+Kişi 1, Sorgu 10'da `from akademisyen_benzerlik import jaccard` ile aynı fonksiyonu kullanabilir. Kullanıcının ilgi alanlarını veri etiketleriyle aynı adlara normalize ettikten sonra ilgili üniversite filtresini uygular ve `jaccard(ilgi_alanlari, kayit["alanlar"])` skorlarını azalan sırada, eşitlikte adla sıralar.
 
-| Yöntem | Süre (ms) |
-| --- | --- |
-| Brute force | Ölçüm bekleniyor |
-| Inverted index | Ölçüm bekleniyor |
+## 16. Sonuç ve şartname uyumu
 
-Python çalıştırma ve doğrulama:
-```sh
-python -m unittest -v test_benzerlik
-python performans.py
-```
+| Madde | Durum |
+|---|---|
+| Akademisyen–Alan grafından benzerlik grafı | Tamamlandı |
+| Jaccard ve tekrar paylaşımı | Tamamlandı |
+| Sorgu 4 · Bağlantılı bileşenler | Tamamlandı |
+| Sorgu 5 · En benzer beş akademisyen | Tamamlandı |
+| Sorgu 8 · İşbirliği önerisi | Tamamlandı |
+| Brute Force | Tamamlandı |
+| Inverted Index | Tamamlandı |
+| `time.perf_counter()` ölçümü | Tamamlandı |
+| Rapor tablosu | Tamamlandı |
+| Kişi 3 rapor ve sunum içeriği | Tamamlandı |
+| Bonus · Ağırlıklı topluluk tespiti | Tamamlandı |
+| Bonus · Üniversite sınırlarının incelenmesi | Tamamlandı |
+| Grup düzeyi · 10 sorgulu menü ve birleşik sunum | Kısmen tamamlandı. Ekip dallarına bağlı. |
+| Grup düzeyi · Veri kapsamı ve ekip büyüklüğü kararı | Kısmen tamamlandı. Öğretim elemanı doğrulaması bekliyor. |
 
-Bağımsız ön veri kontrolünde 202 akademisyen, 43 üniversite, 20.301 olası çift, 2.674 ortak alanlı çift ve 201+1 büyüklüğünde iki bileşen elde edildi. Python testleri çalıştırılmadan bu değerler nihai kabul edilmemelidir. Normalizasyon değişirse tekrar ölçülmelidir.
+| Öncelik | Bulgu | Sonuç |
+|---|---|---|
+| Kritik | Güncel veri üzerinde yanlış graf veya sorgu sonucu saptanmadı. | Önceki yedi sayım bağımsız biçimde doğrulandı. |
+| Yüksek | Aynı adlı akademisyen ve alan düz anahtarda birleşebiliyor. | İsteğe bağlı tür anahtarı ve regresyon testi eklendi. Kişi 2'nin varsayılanı için risk sürüyor. |
+| Yüksek | Tekrarlı alan listesi indekste çiftleri fazla sayabiliyor. | Alanlar akademisyen başına tekilleştirildi, Brute Force ile eşitlik test edildi. |
+| Yüksek | Kişi 4'ün menü ve arayüzünde Sorgu 4, 5, 8 bağlanmamış. | Fonksiyon sözleşmeleri ve entegrasyon örneği hazır. |
+| Orta | Performans taslağında gerçek ölçüm, ölçek karşılaştırması ve aday ziyareti yoktu. | Dört koşullu ölçüm tablosu ve eşitlik kontrolü eklendi. |
+| Orta | Kurum yazımı yanlış kurumlar arası aday üretebiliyor. | Ortak anahtar işlevi boşluk ve harf biçimini normalleştiriyor. Kurum eş adları kapsam dışı. |
+| Orta | Topluluk girdisinin eklenme sırası ve bonus test kapsamı. | Sıralı girdi, izole düğüm ve tam üyelik kontrolleri eklendi. |
+| Orta | Şartname §8 üç kişilik grup ister. Görev dağılımı dört rol içerir. | Ekip, öğretim elemanıyla uygunluğu doğrulamalı. |
+| Düşük | BFS her komşuluk listesini gezmeden önce sıralıyordu. | Sıralama çıktı aşamasına alındı. |
 
-## Bonus
-NetworkX greedy_modularity_communities, Jaccard ağırlıklarını kullanarak toplulukları bulur. İzole düğümler ayrı gruplardır. Her toplulukta farklı üniversitelerin sayısı incelenir. NetworkX kurulu olmalıdır (python -m pip install networkx). 
+| Değişen dosya | Gerekçe |
+|---|---|
+| `akademisyen_alan.py` | Çakışmasız kaynak anahtarlarını mevcut çağrı biçimini koruyarak sunar. |
+| `akademisyen_benzerlik.py` | Tür anahtarlı girdiyi destekler, Jaccard ve BFS maliyetini azaltır, sorgu girişini ve kurum karşılaştırmasını düzenler. |
+| `performans.py` | Tekrarlı alanları tekilleştirir, senaryoları ve ölçümleri karşılaştırılabilir hale getirir. |
+| `topluluk.py` | Sıralı graf girdisi ve ortak kurum anahtarını kullanır. |
+| `test_benzerlik.py` | Yapay örnekleri, gerçek veriyi ve NetworkX bonusunu doğrular. |
+| `KISI3_RAPOR.md`, `KISI3_SUNUM.md` | Ölçülen sonuçları, ekip bağımlılıklarını, slaytları ve teknik yanıtları içerir. |
 
-## Kaynak ve yapay zekâ beyanı
-Proje şartnamesi ve ekipteki graph.py, veri.py, akademisyen_alan.py dosyaları esas alındı. ChatGPT, Kişi 3 algoritmalarının taslağını, Python kodunu, testleri ve bu rapor taslağını oluşturmak için kullanıldı. Öğrenci kodları incelemeli, kendi ortamında çalıştırmalı, sonuçları doğrulamalı ve nihai raporda kullanım biçimini açıkça belirtmelidir.
+Bonus puanı grup genelindeki zorunlu işlerin çalışmasına bağlıdır. Grup tesliminde her üyenin kodu açıklayabilmesi ve veri toplama yönteminin birleştirilmiş raporda yer alması gerekir.
+
+## 17. Kaynaklar ve yapay zekâ kullanım beyanı
+
+- BTÜ, *Python Programlama Dönem Projesi – Akademik Uzmanlık Ağı*, 2026–2027, §§2–5 ve 8.
+- Ekip içi *Python Dönem Projesi – Görev Dağılımı*, Kişi 1–4 sorumlulukları ve bağımlılık tablosu.
+- [Noesis PR #3](https://github.com/Arif-kemal/Noesis/pull/3) ve [Kişi 2 PR #2](https://github.com/Arif-kemal/Noesis/pull/2).
+- [Python 3.12 time.perf_counter belgesi](https://docs.python.org/3.12/library/time.html#time.perf_counter).
+- [NetworkX ağırlıklı modülerlik algoritması](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.community.modularity_max.greedy_modularity_communities.html).
+
+İlk dal taslağında ChatGPT yardımı beyan edilmişti. Bu güncellemede OpenAI Codex kod denetimi, değişikliklerin yazımı, test senaryoları, testlerin ve ölçümlerin çalıştırılması, sonuçların doğrulanması ve Türkçe rapor/sunum hazırlanmasında kullanıldı. Sayılar Python çalıştırmalarından alınmıştır. Ekip üyelerinin kodu, ölçüm yöntemini ve sonuçları kendi sözleriyle açıklaması gerekir.
