@@ -32,11 +32,21 @@
 
 ## Aşama 4 — Komut satırı menüsü
 
-- **Durum** · Menü altyapısı tamamlandı. On sorgunun tümü henüz entegre edilmedi. Kullanıcı kabulü bekleniyor.
-- **Git** · Dal `kisi4-universite-alan`. Aşama 4, onaylanan Aşama 3 commit'i üzerine eklendi.
+- **Durum** · Menü altyapısı kullanıcı tarafından kabul edildi. Yedi sorgunun entegrasyonu bekliyor.
+- **Git** · Dal `kisi4-universite-alan`. Onaylanan commit `3ef336acfeb17e8d4c7352f50f9af2239b6285fe`.
 - **Kullanım** · `python menu.py [veri_dosyası]`. Dosya belirtilmezse menü, kendi klasöründeki `akademisyenler.json` dosyasını yükler. Graf oturum başına bir kez kurulur. Çıkış için `0` veya `12` kullanılır.
 - **Çalışan seçenekler** · Sorgu 6, bir üniversiteyi veya tümünü gösterir. Sorgu 7 ve 9 varsayılan olarak ilk 10 sonucu gösterir. `E` ile tüm sonuçlar açılır. Seçenek 11 bir üniversite veya alanın alt grafını PNG olarak kaydedebilir. Pencere seçeneği için çalışır bir grafik arka ucu gerekir.
 - **Testler** · Python 3.13.13 ile 9 otomatik test geçti. Menü açılışı ve çıkış, hatalı seçimler, gerçek veriyle sorgular, tek graf yüklemesi, bulunamayan düğümler, eksik ve bozuk veri dosyaları ile Agg altında PNG kaydı denendi. Gerçek pencere testi `NOT RUN`.
 - **Yapay zekâ katkısı** · Codex menüyü ve geçici testleri yazdı, testleri çalıştırdı ve ilerleme kaydını güncelledi.
 - **Eksik ekip entegrasyonları** · Yasir'in Sorgu 1–3 fonksiyonları, Hüseyin'in Sorgu 4, 5 ve 8 fonksiyonları ve Arif'in Sorgu 10 fonksiyonu bağlanmayı bekliyor. Menü bu seçeneklerde entegrasyon durumunu bildirir.
-- **Sonraki adım** · Kullanıcı onayıyla Aşama 5. Ekip sorguları hazır olduğunda tam menü entegrasyonu doğrulanacak.
+
+## Aşama 5 — Bonus Tkinter arayüzü
+
+- **Durum** · Bağımsız Tkinter arayüzü tamamlandı. Kullanıcı kabulü bekleniyor.
+- **Git** · Dal `kisi4-universite-alan`. Aşama 5, onaylanan Aşama 4 commit'i üzerine eklendi.
+- **Kullanım** · `python arayuz.py [veri_dosyası]`. Varsayılan kaynak `akademisyenler.json`. Zorunlu komut satırı menüsüne `python menu.py` ile erişilir.
+- **Teknik kararlar** · Üniversite–Alan grafı pencere başına bir kez yüklenir. Sorgu 6, 7 ve 9 mevcut fonksiyonları kullanır ve sonuçları kaydırılabilir alanda gösterir. Seçilen üniversite veya alanın çizimi `alt_graf_ciz()` ile hazırlanır ve ayrı bir Tkinter penceresine yerleştirilir. Veri okunamazsa sonuç alanında hata gösterilir, sorgu ve çizim düğmeleri devre dışı kalır.
+- **Testler** · Python 3.13.13 ve Tk 8.6 ile 7 test geçti. Gerçek pencere açılışı ve kapanışı, tek veri yüklemesi, sorgular, hatalı girişler, eksik sorgular, veri hataları ve iki alt graf penceresi doğrulandı. Sorgu 6 gösterilirken `noesis-tkinter.png` ekran görüntüsü alındı ve incelendi.
+- **Yapay zekâ katkısı** · Codex arayüzü ve geçici testleri yazdı, gerçek pencere testlerini çalıştırdı, ekran görüntüsünü aldı ve ilerleme kaydını güncelledi.
+- **Eksik ekip entegrasyonları** · Yasir'in Sorgu 1–3, Hüseyin'in Sorgu 4, 5 ve 8 ve Arif'in Sorgu 10 fonksiyonları bekleniyor. Bu seçenekler arayüzde entegrasyon durumunu bildirir.
+- **Sonraki adım** · Kullanıcı onayından sonra Aşama 6'da ekip kodlarının entegrasyonu.
