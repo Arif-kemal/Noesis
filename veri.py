@@ -15,7 +15,14 @@ _CSV_BASLIKLARI = (
     "ad_soyad", *_METIN_ALANLARI, *_ALAN_LISTELERI, "donem",
     *(f"makale_{yil}" for yil in _YILLAR), "yillik_ortalama", *_KAYNAK_ALANLARI,
 )
-_ALAN_ES_ADLARI = {"ml": "Machine Learning", "machine learning": "Machine Learning"}
+_ALAN_ES_ADLARI = {
+    "ml": "Machine Learning",
+    "machine learning": "Machine Learning",
+    "high performance computing": "High Performance Computing",
+    "high-performance computing": "High Performance Computing",
+    "time series analysis": "Time Series Analysis",
+    "time-series analysis": "Time Series Analysis",
+}
 
 
 def _json_nesnesi(ciftler):
