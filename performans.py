@@ -1,4 +1,4 @@
-"""Brute force ve inverted index yöntemlerinin adil karşılaştırması."""
+"""Brute force ve inverted index yöntemlerinin adil karşılaştırması.""" 
 from collections import Counter, defaultdict
 from itertools import combinations
 from statistics import median
