@@ -21,8 +21,11 @@ from veri import veri_oku
 
 def grafi_kur(dosya_adi, *, tur_anahtarlari=False):
     """Varsayılan olarak ad, tur_anahtarlari=True ile (tür, ad) kullan."""
-    # 1) Veriyi oku: {hoca adı: bilgileri} şeklinde bir sözlük gelir
-    veri = veri_oku(dosya_adi)
+    return veriden_graf_kur(veri_oku(dosya_adi), tur_anahtarlari=tur_anahtarlari)
+
+
+def veriden_graf_kur(veri, *, tur_anahtarlari=False):
+    """Okunmuş akademisyen verisinden graf kurar."""
 
     # 2) Boş bir graf oluştur (boş pano)
     graf = Graph("Akademisyen–Alan")
@@ -51,7 +54,11 @@ def grafi_kur(dosya_adi, *, tur_anahtarlari=False):
 def akademisyenleri_yukle(dosya_adi):
     """Veriyi okuyup her hocayı bir Akademisyen nesnesine çevirir.
     Akademisyen sınıfı models.py dosyasında tanımlı."""
-    veri = veri_oku(dosya_adi)
+    return veriden_akademisyenleri_yukle(veri_oku(dosya_adi))
+
+
+def veriden_akademisyenleri_yukle(veri):
+    """Okunmuş kayıtlardan Akademisyen nesneleri üretir."""
 
     akademisyenler = []
     for hoca_adi in veri:
