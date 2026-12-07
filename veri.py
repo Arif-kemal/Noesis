@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-__all__ = ["veri_oku"]
+__all__ = ["alan_etiketini_duzenle", "veri_oku"]
 
 _METIN_ALANLARI = ("universite", "ulke", "bolum", "unvan", "openalex_id")
 _ALAN_LISTELERI = ("profil_alanlari", "yayin_alanlari")
@@ -153,20 +153,26 @@ def _kaydi_duzenle(kayit, konum):
     return duzenlenmis_kayit
 
 
+def alan_etiketini_duzenle(etiket):
+    """Bir alan etiketinin karşılaştırma anahtarını ve yazımını döndürür."""
+    etiket = etiket.strip()
+    # Türkçedeki büyük İ, casefold sonrasında i ve birleşen nokta olur.
+    anahtar = etiket.casefold().replace("i\u0307", "i")
+    if anahtar in _ALAN_ES_ADLARI:
+        etiket = _ALAN_ES_ADLARI[anahtar]
+        anahtar = etiket.casefold()
+    return anahtar, etiket
+
+
 def _alanlari_birlestir(kayitlar):
     yazimlar = {}
     for kayit in kayitlar.values():
         anahtarlar = set()
         for liste in _ALAN_LISTELERI:
             for etiket in kayit[liste]:
-                etiket = etiket.strip()
-                if not etiket:
+                anahtar, etiket = alan_etiketini_duzenle(etiket)
+                if not anahtar:
                     continue
-                # Türkçedeki büyük İ, casefold sonrasında i ve birleşen nokta olur.
-                anahtar = etiket.casefold().replace("i\u0307", "i")
-                if anahtar in _ALAN_ES_ADLARI:
-                    etiket = _ALAN_ES_ADLARI[anahtar]
-                    anahtar = etiket.casefold()
                 # Kayıt sırası değişse de aynı yazımı seç.
                 yazimlar[anahtar] = min(yazimlar.get(anahtar, etiket), etiket)
                 anahtarlar.add(anahtar)
