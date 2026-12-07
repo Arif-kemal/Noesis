@@ -19,10 +19,6 @@ from models import Akademisyen, universiteleri_olustur
 from veri import veri_oku
 
 
-# ============================================================
-# GRAFI KURMA
-# ============================================================
-
 def grafi_kur(dosya_adi, *, tur_anahtarlari=False):
     """Varsayılan olarak ad, tur_anahtarlari=True ile (tür, ad) kullan."""
     # 1) Veriyi oku: {hoca adı: bilgileri} şeklinde bir sözlük gelir
