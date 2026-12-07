@@ -1,4 +1,4 @@
-# Noesis | Kişi 3 sunum ve teknik soru hazırlığı
+# Noesis | Kişi 3 sunum ve teknik soru hazırlığı 
 
 ## Slayt 1 — Problem ve veri
 
