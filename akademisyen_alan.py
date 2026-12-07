@@ -1,4 +1,4 @@
-"""
+""" 
 Akademisyen–Alan grafını kuran dosya (Kişi 2).
 
 Pano benzetmesi:
