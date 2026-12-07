@@ -1,5 +1,5 @@
 """python -m unittest -v test_benzerlik ile çalıştırılır."""
-import json
+import json 
 import unittest
 from importlib.util import find_spec
 from pathlib import Path
