@@ -1,6 +1,6 @@
 """Akademisyen benzerlik grafı ve 4, 5, 8 numaralı sorgular."""
 from collections import Counter, deque
-from itertools import combinations
+from itertools import combinations 
 from unicodedata import normalize
 
 from graph import Graph
