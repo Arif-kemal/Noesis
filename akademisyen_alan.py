@@ -16,7 +16,8 @@ from graph import Graph
 from veri import veri_oku
 
 
-def grafi_kur(dosya_adi):
+def grafi_kur(dosya_adi, *, tur_anahtarlari=False):
+    """Varsayılan olarak ad, tur_anahtarlari=True ile (tür, ad) kullan."""
     # 1) Veriyi oku: {hoca adı: bilgileri} şeklinde bir sözlük gelir
     veri = veri_oku(dosya_adi)
 
@@ -28,12 +29,14 @@ def grafi_kur(dosya_adi):
         bilgiler = veri[hoca_adi]
 
         # Hocayı panoya as
-        graf.dugum_ekle(hoca_adi, "akademisyen")
+        hoca_dugumu = ("akademisyen", hoca_adi) if tur_anahtarlari else hoca_adi
+        graf.dugum_ekle(hoca_dugumu, "akademisyen")
 
         # Her alanı panoya as ve hocaya iple bağla
         for alan in bilgiler["alanlar"]:
-            graf.dugum_ekle(alan, "alan")
-            graf.kenar_ekle(hoca_adi, alan)
+            alan_dugumu = ("alan", alan) if tur_anahtarlari else alan
+            graf.dugum_ekle(alan_dugumu, "alan")
+            graf.kenar_ekle(hoca_dugumu, alan_dugumu)
 
     return graf
 
