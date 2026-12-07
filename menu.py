@@ -4,8 +4,9 @@ import sys
 from io import BytesIO
 from pathlib import Path
 
-from alt_graf import alt_graf_ciz
-from universite_alan import grafi_kur, sorgu_6, sorgu_7, sorgu_9
+from danisman import danisman_oner
+from universite_alan import sorgu_6, sorgu_7, sorgu_9, veriden_graf_kur
+from veri import veri_oku
 
 
 VARSAYILAN_VERI = Path(__file__).with_name("akademisyenler.json")
@@ -72,11 +73,26 @@ def nadir_alanlari_yaz(graf):
         print(f"{alan} · {sayi} üniversite · {', '.join(universiteler)}")
 
 
-def alt_grafi_pencerede_goster(graf, dugum):
-    from matplotlib import pyplot
+def danisman_onerilerini_yaz(akademisyenler):
+    alanlar = input("İlgi alanları (virgülle ayırın): ").split(",")
+    universite = input("Üniversite adı (tümü için Enter): ")
+    sonuclar = danisman_oner(akademisyenler, alanlar, universite)
+    if not sonuclar:
+        print("Eşleşen danışman bulunamadı.")
+        return
 
+    for ad, kurum, skor, ortak_alanlar in sonuclar:
+        kurum = kurum or "Üniversite bilgisi yok"
+        print(f"{ad} · {kurum} · skor {skor:.4f} · ortak alanlar: {', '.join(ortak_alanlar)}")
+
+
+def alt_grafi_pencerede_goster(graf, dugum):
     figur = None
     try:
+        from matplotlib import pyplot
+
+        from alt_graf import alt_graf_ciz
+
         figur, eksen = pyplot.subplots(figsize=(13, 8), layout="constrained")
         if figur.canvas.required_interactive_framework is None:
             print("Bu ortamda pencere açılamıyor. PNG olarak kaydedebilirsiniz.")
@@ -98,6 +114,8 @@ def alt_grafi_png_kaydet(graf, dugum):
         print("Dosya adı .png ile bitmeli.")
         return
     try:
+        from alt_graf import alt_graf_ciz
+
         figur = alt_graf_ciz(graf, dugum, agirliklari_goster=True)
         with BytesIO() as resim:
             figur.savefig(resim, format="png", dpi=140)
@@ -107,7 +125,7 @@ def alt_grafi_png_kaydet(graf, dugum):
         print(f"PNG kaydedildi: {yol.resolve()}")
     except FileExistsError:
         print(f"PNG dosyası zaten var: {yol}")
-    except (OSError, ValueError, RuntimeError) as hata:
+    except (ImportError, OSError, ValueError, RuntimeError) as hata:
         print(f"Çizim kaydedilemedi: {hata}")
 
 
@@ -142,7 +160,8 @@ def alt_graf_menusu(graf):
 def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
     """Veriyi bir kez yükler ve menüyü çıkışa kadar çalıştırır."""
     try:
-        graf = grafi_kur(dosya_yolu)
+        akademisyenler = veri_oku(dosya_yolu)
+        graf = veriden_graf_kur(akademisyenler)
     except FileNotFoundError:
         print(f"Veri dosyası bulunamadı: {dosya_yolu}")
         return 1
@@ -162,9 +181,11 @@ def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
                 benzer_universiteleri_yaz(graf)
             elif secim == "9":
                 nadir_alanlari_yaz(graf)
+            elif secim == "10":
+                danisman_onerilerini_yaz(akademisyenler)
             elif secim == "11":
                 alt_graf_menusu(graf)
-            elif secim in ("1", "2", "3", "4", "5", "8", "10"):
+            elif secim in ("1", "2", "3", "4", "5", "8"):
                 print(f"Sorgu {secim} henüz entegre edilmedi.")
             else:
                 print("Geçersiz seçim. 1–12 arasında bir seçenek veya 0 girin.")

@@ -39,9 +39,8 @@ def akademisyenlerden_graf_kur(akademisyenler) -> Graph:
     return graf
 
 
-def grafi_kur(dosya_yolu) -> Graph:
-    """JSON veya CSV dosyasını okuyup Üniversite–Alan grafı döndürür."""
-    veri = veri_oku(dosya_yolu)
+def veriden_graf_kur(veri) -> Graph:
+    """Yüklenmiş kayıtlardan Üniversite–Alan grafı kurar."""
     akademisyenler = []
     for ad, bilgiler in veri.items():
         akademisyen = Akademisyen(
@@ -56,6 +55,11 @@ def grafi_kur(dosya_yolu) -> Graph:
         akademisyenler.append(akademisyen)
 
     return akademisyenlerden_graf_kur(akademisyenler)
+
+
+def grafi_kur(dosya_yolu) -> Graph:
+    """JSON veya CSV dosyasını okuyup Üniversite–Alan grafı döndürür."""
+    return veriden_graf_kur(veri_oku(dosya_yolu))
 
 
 def sorgu_6(graf: Graph) -> dict:
