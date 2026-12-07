@@ -74,17 +74,27 @@ def akademisyenleri_yukle(dosya_adi):
 
 
 # ============================================================
-# YARDIMCI: kullanıcının yazdığı ismi bulma
+# YARDIMCILAR
 # ============================================================
+
+def dugum_adi(dugum):
+    """Düğümün okunur adını döndürür.
+    grafi_kur(..., tur_anahtarlari=True) ile kurulan grafta düğümler
+    ("alan", "Machine Learning") gibi ikililerdir; adı ikinci elemandır.
+    Normal grafta düğüm zaten addır."""
+    if isinstance(dugum, tuple):
+        return dugum[1]
+    return dugum
+
 
 def ismi_bul(girilen, isimler):
     """Kullanıcının yazdığı ismi listede arar.
     Büyük/küçük harfe ve baştaki/sondaki boşluklara bakmaz.
-    Bulursa ismin verideki doğru yazılışını, bulamazsa None döndürür."""
+    Bulursa verideki karşılığını (düğümün kendisini), bulamazsa None döndürür."""
     aranan = girilen.strip().lower()
 
     for isim in isimler:
-        if isim.lower() == aranan:
+        if dugum_adi(isim).lower() == aranan:
             return isim
 
     return None
@@ -102,7 +112,9 @@ def alandaki_hocalar(graf, alan):
     if alan_adi is None:
         raise ValueError(f"'{alan}' adında bir alan bulunamadı.")
 
-    hocalar = list(graf.komsular(alan_adi))
+    hocalar = []
+    for komsu in graf.komsular(alan_adi):
+        hocalar.append(dugum_adi(komsu))
     hocalar.sort()
     return hocalar
 
@@ -113,7 +125,9 @@ def hocanin_alanlari(graf, hoca):
     if hoca_adi is None:
         raise ValueError(f"'{hoca}' adında bir akademisyen bulunamadı.")
 
-    alanlar = list(graf.komsular(hoca_adi))
+    alanlar = []
+    for komsu in graf.komsular(hoca_adi):
+        alanlar.append(dugum_adi(komsu))
     alanlar.sort()
     return alanlar
 
@@ -175,7 +189,7 @@ def en_kisa_yol(graf, baslangic, hedef):
     yol = []
     dugum = hedef_adi
     while dugum is not None:
-        yol.append(dugum)
+        yol.append(dugum_adi(dugum))      # yola düğümün okunur adını yaz
         dugum = onceki[dugum]
 
     yol.reverse()                         # hedef → başlangıç sırasını çevir
@@ -212,7 +226,7 @@ def en_yuksek_dereceliler(graf, tur, kac_tane):
 
     liste = []
     for dugum in graf.dugumler(tur):
-        liste.append((dugum, graf.derece(dugum)))
+        liste.append((dugum_adi(dugum), graf.derece(dugum)))
 
     liste.sort(key=siralama_anahtari)
     return liste[:kac_tane]
