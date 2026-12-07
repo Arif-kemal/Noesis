@@ -12,11 +12,19 @@ yazım farkları temizlenmiş halde.
 Çalıştırma (Noesis klasöründe):  py akademisyen_alan.py
 """
 
+from collections import deque
+
 from graph import Graph
+from models import Akademisyen, universiteleri_olustur
 from veri import veri_oku
 
 
-def grafi_kur(dosya_adi):
+# ============================================================
+# GRAFI KURMA
+# ============================================================
+
+def grafi_kur(dosya_adi, *, tur_anahtarlari=False):
+    """Varsayılan olarak ad, tur_anahtarlari=True ile (tür, ad) kullan."""
     # 1) Veriyi oku: {hoca adı: bilgileri} şeklinde bir sözlük gelir
     veri = veri_oku(dosya_adi)
 
@@ -28,30 +36,241 @@ def grafi_kur(dosya_adi):
         bilgiler = veri[hoca_adi]
 
         # Hocayı panoya as
-        graf.dugum_ekle(hoca_adi, "akademisyen")
+        hoca_dugumu = ("akademisyen", hoca_adi) if tur_anahtarlari else hoca_adi
+        graf.dugum_ekle(hoca_dugumu, "akademisyen")
 
         # Her alanı panoya as ve hocaya iple bağla
         for alan in bilgiler["alanlar"]:
-            graf.dugum_ekle(alan, "alan")
-            graf.kenar_ekle(hoca_adi, alan)
+            alan_dugumu = ("alan", alan) if tur_anahtarlari else alan
+            graf.dugum_ekle(alan_dugumu, "alan")
+            graf.kenar_ekle(hoca_dugumu, alan_dugumu)
 
     return graf
 
 
-# Bu kısım sadece dosyayı doğrudan çalıştırınca çalışır (deneme için)
+# ============================================================
+# AKADEMİSYEN NESNELERİ (OOP)
+# ============================================================
+
+def akademisyenleri_yukle(dosya_adi):
+    """Veriyi okuyup her hocayı bir Akademisyen nesnesine çevirir.
+    Akademisyen sınıfı models.py dosyasında tanımlı."""
+    veri = veri_oku(dosya_adi)
+
+    akademisyenler = []
+    for hoca_adi in veri:
+        bilgiler = veri[hoca_adi]
+
+        # Veride boş olan bilgiler None olarak gelir.
+        # "or" sayesinde None yerine boş metin ("") koyuyoruz.
+        hoca = Akademisyen(
+            ad=hoca_adi,
+            unvan=bilgiler["unvan"] or "",
+            universite=bilgiler["universite"] or "",
+            bolum=bilgiler["bolum"] or "",
+            ulke=bilgiler["ulke"] or "",
+            alanlar=bilgiler["alanlar"],
+            openalex_id=bilgiler["openalex_id"] or "",
+        )
+        akademisyenler.append(hoca)
+
+    return akademisyenler
+
+
+# ============================================================
+# YARDIMCI: kullanıcının yazdığı ismi bulma
+# ============================================================
+
+def ismi_bul(girilen, isimler):
+    """Kullanıcının yazdığı ismi listede arar.
+    Büyük/küçük harfe ve baştaki/sondaki boşluklara bakmaz.
+    Bulursa ismin verideki doğru yazılışını, bulamazsa None döndürür."""
+    aranan = girilen.strip().lower()
+
+    for isim in isimler:
+        if isim.lower() == aranan:
+            return isim
+
+    return None
+
+
+# ============================================================
+# SORGU 1: TEMEL SORGULAR
+# Bulunamayan bir isim girilirse ValueError fırlatılır.
+# Menü bunu try/except ile yakalayıp mesajı ekrana yazabilir.
+# ============================================================
+
+def alandaki_hocalar(graf, alan):
+    """Bir alanda çalışan hocalar = o alan düğümünün komşuları."""
+    alan_adi = ismi_bul(alan, graf.dugumler("alan"))
+    if alan_adi is None:
+        raise ValueError(f"'{alan}' adında bir alan bulunamadı.")
+
+    hocalar = list(graf.komsular(alan_adi))
+    hocalar.sort()
+    return hocalar
+
+
+def hocanin_alanlari(graf, hoca):
+    """Bir hocanın alanları = o hoca düğümünün komşuları."""
+    hoca_adi = ismi_bul(hoca, graf.dugumler("akademisyen"))
+    if hoca_adi is None:
+        raise ValueError(f"'{hoca}' adında bir akademisyen bulunamadı.")
+
+    alanlar = list(graf.komsular(hoca_adi))
+    alanlar.sort()
+    return alanlar
+
+
+def universitedeki_hocalar(universiteler, universite):
+    """Bir üniversitedeki hocalar. Universite nesnesinin listesinden okunur.
+    universiteler: {üniversite adı: Universite nesnesi} sözlüğü."""
+    universite_adi = ismi_bul(universite, universiteler)
+    if universite_adi is None:
+        raise ValueError(f"'{universite}' adında bir üniversite bulunamadı.")
+
+    hocalar = []
+    for hoca in universiteler[universite_adi].akademisyenler:
+        hocalar.append(hoca.ad)
+    hocalar.sort()
+    return hocalar
+
+
+# ============================================================
+# SORGU 2: EN KISA BAĞLANTI YOLU (BFS)
+# ============================================================
+
+def en_kisa_yol(graf, baslangic, hedef):
+    """İki hoca arasındaki en kısa yolu BFS ile bulur.
+    Örnek sonuç: ["Ayşe", "ML", "John", "Robotics", "Can"]
+    Aralarında hiç bağlantı yoksa boş liste [] döndürür."""
+    baslangic_adi = ismi_bul(baslangic, graf.dugumler("akademisyen"))
+    if baslangic_adi is None:
+        raise ValueError(f"'{baslangic}' adında bir akademisyen bulunamadı.")
+
+    hedef_adi = ismi_bul(hedef, graf.dugumler("akademisyen"))
+    if hedef_adi is None:
+        raise ValueError(f"'{hedef}' adında bir akademisyen bulunamadı.")
+
+    # onceki: her düğüme hangi düğümden geldiğimizi tutar.
+    # Aynı zamanda "görüldü" listesi işini de görür:
+    # sözlükte olan bir düğüm daha önce görülmüş demektir.
+    onceki = {baslangic_adi: None}
+
+    kuyruk = deque()
+    kuyruk.append(baslangic_adi)
+
+    while len(kuyruk) > 0:
+        dugum = kuyruk.popleft()          # kuyruğun başından al
+
+        if dugum == hedef_adi:            # hedefe ulaştık, aramayı bitir
+            break
+
+        for komsu in graf.komsular(dugum):
+            if komsu not in onceki:       # daha önce görülmediyse
+                onceki[komsu] = dugum     # "buraya dugum'dan geldim" diye not et
+                kuyruk.append(komsu)      # kuyruğun sonuna ekle
+
+    # Hedef hiç görülmediyse aralarında bağlantı yok
+    if hedef_adi not in onceki:
+        return []
+
+    # Yolu geri kur: hedeften başla, "nereden geldim" notlarını takip et
+    yol = []
+    dugum = hedef_adi
+    while dugum is not None:
+        yol.append(dugum)
+        dugum = onceki[dugum]
+
+    yol.reverse()                         # hedef → başlangıç sırasını çevir
+    return yol
+
+
+def yol_metni(yol):
+    """Yolu ekrana yazdırmak için okunur bir metne çevirir."""
+    if len(yol) == 0:
+        return "Bu iki akademisyen arasında bağlantı yok."
+    return " → ".join(yol)
+
+
+# ============================================================
+# SORGU 3: MERKEZİ DÜĞÜMLER (DERECE)
+# Bir düğümün derecesi = ona bağlı kaç ip (kenar) olduğu.
+#   - Hocanın derecesi = kaç alanda çalıştığı
+#   - Alanın derecesi  = o alanda kaç hoca çalıştığı
+# ============================================================
+
+def siralama_anahtari(eleman):
+    """Sıralamada kullanılır. eleman = (isim, derece).
+    Önce dereceye göre büyükten küçüğe sıralar (eksi işareti bu yüzden),
+    derecesi eşit olanları isme göre A'dan Z'ye sıralar."""
+    isim, derece = eleman
+    return (-derece, isim)
+
+
+def en_yuksek_dereceliler(graf, tur, kac_tane):
+    """Verilen türdeki ("akademisyen" ya da "alan") düğümlerden
+    derecesi en yüksek olan kac_tane tanesini döndürür: [(isim, derece), ...]"""
+    if kac_tane < 1:
+        raise ValueError("Kaç tane gösterileceği en az 1 olmalı.")
+
+    liste = []
+    for dugum in graf.dugumler(tur):
+        liste.append((dugum, graf.derece(dugum)))
+
+    liste.sort(key=siralama_anahtari)
+    return liste[:kac_tane]
+
+
+def en_cok_alanli_hocalar(graf, kac_tane=10):
+    """Sorgu 3a: en çok alanda çalışan hocalar."""
+    return en_yuksek_dereceliler(graf, "akademisyen", kac_tane)
+
+
+def en_kalabalik_alanlar(graf, kac_tane=10):
+    """Sorgu 3b: en çok hocanın çalıştığı alanlar."""
+    return en_yuksek_dereceliler(graf, "alan", kac_tane)
+
+
+# ============================================================
+# DENEME: sadece dosya doğrudan çalıştırılınca çalışır
+# ============================================================
+
 if __name__ == "__main__":
     graf = grafi_kur("akademisyenler.json")
+    akademisyenler = akademisyenleri_yukle("akademisyenler.json")
+    universiteler = universiteleri_olustur(akademisyenler)
 
     print(graf)
-    print("Hoca sayısı:", len(graf.dugumler("akademisyen")))
-    print("Alan sayısı:", len(graf.dugumler("alan")))
+    print("Üniversite sayısı:", len(universiteler))
 
-    print()
-    print("Machine Learning alanında çalışanlar:")
-    for hoca in graf.komsular("Machine Learning"):
+    print("\n--- Sorgu 1a: Machine Learning alanındaki hocalar ---")
+    for hoca in alandaki_hocalar(graf, "machine learning"):
         print("  -", hoca)
 
-    print()
-    print("Turgay Tugay Bilgin'in alanları:")
-    for alan in graf.komsular("Turgay Tugay Bilgin"):
+    print("\n--- Sorgu 1b: Turgay Tugay Bilgin'in alanları ---")
+    for alan in hocanin_alanlari(graf, "Turgay Tugay Bilgin"):
         print("  -", alan)
+
+    print("\n--- Sorgu 1c: Bursa Teknik Üniversitesi'ndeki hocalar ---")
+    for hoca in universitedeki_hocalar(universiteler, "Bursa Teknik Üniversitesi"):
+        print("  -", hoca)
+
+    print("\n--- Sorgu 2: En kısa bağlantı yolu (BFS) ---")
+    yol = en_kisa_yol(graf, "Haydar Özkan", "Kubilay Demir")
+    print(" ", yol_metni(yol))
+    print("  Adım sayısı:", len(yol) - 1)
+
+    print("\n--- Sorgu 3a: En çok alanda çalışan 5 hoca ---")
+    for hoca, derece in en_cok_alanli_hocalar(graf, 5):
+        print(f"  {derece} alan  -  {hoca}")
+
+    print("\n--- Sorgu 3b: En kalabalık 5 alan ---")
+    for alan, derece in en_kalabalik_alanlar(graf, 5):
+        print(f"  {derece} hoca  -  {alan}")
+
+    print("\n--- Hatalı giriş denemesi (program çökmemeli) ---")
+    try:
+        alandaki_hocalar(graf, "Uzay Madenciliği")
+    except ValueError as hata:
+        print("  Hata:", hata)
