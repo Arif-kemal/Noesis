@@ -23,6 +23,25 @@ def oturumu_yukle(dosya_yolu):
     return {"veri": veri, "graflar": graflar, "universiteler": universiteleri_olustur(akademisyenler)}
 
 
+def eksik_veri_raporu(veri):
+    alanlar = {
+        "universite": "üniversite", "alanlar": "çalışma alanı",
+        "bolum": "bölüm", "unvan": "unvan", "ulke": "ülke",
+    }
+    satirlar = []
+    for anahtar, etiket in alanlar.items():
+        eksik = 0
+        for kayit in veri.values():
+            deger = kayit.get(anahtar)
+            if not deger or (isinstance(deger, str) and not deger.strip()):
+                eksik += 1
+        if eksik:
+            satirlar.append(f"{etiket}: {eksik}")
+    if satirlar:
+        return "Eksik veri (kayıt sayısı) · " + ", ".join(satirlar)
+    return ""
+
+
 def ad_anahtari(ad, tur):
     if tur == "alan":
         return alan_etiketini_duzenle(ad)[0]

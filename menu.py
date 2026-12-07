@@ -5,7 +5,10 @@ from io import BytesIO
 from pathlib import Path
 
 from danisman import danisman_oner
-from entegrasyon import GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul, ekip_sorgusu, oturumu_yukle
+from entegrasyon import (
+    GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul, ekip_sorgusu,
+    eksik_veri_raporu, oturumu_yukle,
+)
 from universite_alan import sorgu_6, sorgu_7, sorgu_9
 
 
@@ -194,6 +197,9 @@ def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
         print(f"Veri dosyası okunamadı: {dosya_yolu}. {hata}")
         return 1
 
+    uyari = eksik_veri_raporu(oturum["veri"])
+    if uyari:
+        print(uyari)
     try:
         while True:
             print(MENU)

@@ -11,7 +11,10 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from akademisyen_alan import dugum_adi
 from alt_graf import alt_graf_ciz
 from danisman import danisman_oner
-from entegrasyon import GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul, ekip_sorgusu, graf_aramasi, oturumu_yukle
+from entegrasyon import (
+    GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul, ekip_sorgusu,
+    eksik_veri_raporu, graf_aramasi, oturumu_yukle,
+)
 from universite_alan import sorgu_6, sorgu_7, sorgu_9
 
 
@@ -208,12 +211,28 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         try:
             dugum = dugumu_bul(graf, tur, ad)
             figur = alt_graf_ciz(graf, dugum, agirliklari_goster=graf_no != 0)
+            figur.set_figwidth(10)
             cizim_penceresi = tk.Toplevel(pencere)
             cizim_penceresi.title(f"Alt graf · {dugum_adi(dugum)}")
-            cizim_penceresi.geometry("1100x760")
-            tuval = FigureCanvasTkAgg(figur, master=cizim_penceresi)
+            cizim_penceresi.geometry("1020x720")
+            # Büyük grafı sıkıştırmadan, tuvali kaydırılabilir alana yerleştir.
+            gorunum = tk.Canvas(cizim_penceresi, name="graf_gorunumu", highlightthickness=0, bg="white")
+            dikey = ttk.Scrollbar(cizim_penceresi, orient="vertical", command=gorunum.yview)
+            yatay = ttk.Scrollbar(cizim_penceresi, orient="horizontal", command=gorunum.xview)
+            gorunum.configure(yscrollcommand=dikey.set, xscrollcommand=yatay.set)
+            dikey.pack(side="right", fill="y")
+            yatay.pack(side="bottom", fill="x")
+            gorunum.pack(fill="both", expand=True)
+            tuval = FigureCanvasTkAgg(figur, master=gorunum)
             tuval.draw()
-            tuval.get_tk_widget().pack(fill="both", expand=True)
+            cizim = tuval.get_tk_widget()
+            gorunum.create_window(0, 0, window=cizim, anchor="nw")
+            gorunum.configure(scrollregion=gorunum.bbox("all"))
+            cizim_penceresi.update_idletasks()
+            yukseklik = cizim.winfo_height()
+            fark = yukseklik - gorunum.winfo_height()
+            if fark > 0:
+                gorunum.yview_moveto(fark / (2 * yukseklik))
         except (tk.TclError, ValueError, RuntimeError) as hata:
             if cizim_penceresi is not None:
                 cizim_penceresi.destroy()
@@ -237,6 +256,9 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         alan_secimi.configure(values=["Tüm alanlar"] + alanlar)
         alan_secimi.current(0)
         arama_girisi.bind("<Return>", aramayi_goster)
+        uyari = eksik_veri_raporu(oturum["veri"])
+        if uyari:
+            sonucu_yaz(uyari)
         return
     except FileNotFoundError:
         sonucu_yaz(f"Veri dosyası bulunamadı: {dosya_yolu}")

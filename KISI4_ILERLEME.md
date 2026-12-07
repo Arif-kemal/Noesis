@@ -52,7 +52,7 @@
 
 ## Aşama 6 — Tam entegrasyon
 
-- **Durum** · Dört graf ile on sorgu CLI ve Tkinter üzerinden çalışıyor. Kullanıcı kabulü bekleniyor.
+- **Durum** · Dört grafın ve on sorgunun CLI ve Tkinter entegrasyonu kullanıcı tarafından kabul edildi.
 - **Git** · Dal `kisi4-tam-entegrasyon`, ortak dalın `6d8f33fc1e3af56b05481ff203d7f23d43c451f3` commit'inden açıldı. Yasir'in `142f90c38323766b08513e34f1d20a0a5521273b` düzeltmesi ile genel çizim ve Pyvis dosyaları `2c0e6500c7e5cd52388a4c1c4287ebe726013534` commit'inde alındı.
 - **Bağlantı commit'i** · `0cf2fe9b20d9691a4c0b93f3b820870acddb11ac`. Bu kaydı içeren arayüz commit'i için `git log -1 -- arayuz.py`.
 - **Teknik kararlar** · Veri oturum başına bir kez okunur. Mevcut kurucular Akademisyen–Alan, Akademisyen Benzerlik, Alan–Alan ve Üniversite–Alan graflarını kurar. Sorgular mevcut ekip fonksiyonlarını kullanır. Tkinter'da ad arama, çalışma alanı ve arama türü seçimi, dört graf ve sorguya göre açılan girişler var.
@@ -61,4 +61,14 @@
 - **Ekip bonusları** · Genel graf PNG ve Pyvis HTML üretimi denendi. Ağırlıklı topluluk tespiti testi geçti. Pyvis'in tarayıcıdaki etkileşimi `NOT RUN`.
 - **Yapay zekâ katkısı** · Codex bağlantı kodunu, kurulum bilgisini ve geçici entegrasyon testlerini hazırladı. Gerçek Tkinter testlerini çalıştırdı ve Sorgu 10 ekran görüntüsünü aldı.
 - **Eksik ekip bağımlılığı** · Yok.
-- **Sonraki adım** · Aşama 7 ile PR veya merge için kullanıcı onayı bekleniyor.
+
+## Aşama 7 — Son testler ve teslim denetimi
+
+- **Durum** · Zorunlu gereklilikler doğrulandı. Dal PR açmaya hazır. PR ve Aşama 8 için kullanıcı onayı bekleniyor.
+- **Git** · `kisi4-tam-entegrasyon` dalında onaylanan `15e558def514e93257337f5e01d5a2498c25c352` üzerine çalışıldı. Uzak ekip dallarında alınması gereken yeni işlev bulunmadı. Son teslim commit'i için `git log -1`.
+- **Düzeltmeler** · CLI ve Tkinter, kabul edilen eksik kayıt alanlarının sayısını açılışta bir kez bildirir. Tkinter alt grafı doğal yüksekliğinde çizilir ve yoğun graflarda kaydırılır. Ekip algoritmaları korundu.
+- **Kalıcı testler** · `python -m unittest discover -v` ile 20/20. Sekiz yeni test dört grafı ve tüm kenar ağırlıklarını, tek veri okumasını, JSON–CSV eşdeğerliğini, on sorguyu ve iki arayüzü kapsıyor. Temiz ortamda `pip check`, iki veri biçimiyle CLI açılışı ve gerçek Tkinter testleri geçti.
+- **Performans** · Gerçek 202 akademisyen verisinde iki yöntem 2.681 aynı skor üretti. Yedi tekrarın medyanı kaba kuvvette 6,791 ms, ters indekste 1,246 ms. Yoğun örnekte kaba kuvvet daha hızlı çıktı.
+- **Çizim ve bonuslar** · Genel graf PNG'si, dereceye göre boyutlandırma, dört alt graf ve topluluk tespiti doğrulandı. Gerçek Chrome motorunda Pyvis düğüm seçimi, sürükleme ve iki yönlü yakınlaştırma geçti. Tkinter ana ekranı, üniversite araması ve akademisyen alt grafı görüntülendi.
+- **Kalan ekip işi** · Arif'in alan hiyerarşisi bonusu depoda bulunmadı. Zorunlu teslim koşullarını etkilemiyor.
+- **Yapay zekâ katkısı** · Codex kalıcı entegrasyon testlerini yazdı, iki doğrulanmış sorunu düzeltti ve teslim kontrollerini gerçekleştirdi.
