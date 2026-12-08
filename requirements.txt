@@ -1,3 +1,6 @@
+# Kişi 4 sorumluluğu: Projenin Python bağımlılıkları.
+# NetworkX, Matplotlib ve SciPy graf çiziminde, Pyvis etkileşimli çizimde kullanılır.
+# Tkinter, Tk desteği olan Python kurulumuyla sağlanır.
 matplotlib>=3.9
 networkx>=3.5
 pyvis==0.3.2

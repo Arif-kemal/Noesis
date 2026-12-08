@@ -1,4 +1,8 @@
-"""Noesis sorguları için basit Tkinter arayüzü."""
+"""Kişi 4 sorumluluğu: Noesis'in Tkinter arayüzü.
+
+Akademisyen, alan veya üniversite aramayı ve on ekip sorgusunu çalıştırmayı sağlar.
+Alt grafı ayrı bir pencerede, sorgu sonuçlarını kaydırılabilir alanda gösterir.
+"""
 
 import sys
 import tkinter as tk

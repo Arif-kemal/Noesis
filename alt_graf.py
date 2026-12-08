@@ -1,4 +1,8 @@
-"""Ortak Graph yapısından seçilen düğümün yakın çevresini çizer."""
+"""Kişi 4 sorumluluğu: Alt graf görselleştirmesi.
+
+Ortak Graph yapısında seçilen düğümü ve doğrudan komşularını çizer.
+Düğüm türlerini renklerle, istenirse kenar ağırlıklarını sayılarla gösterir.
+"""
 
 from textwrap import fill
 

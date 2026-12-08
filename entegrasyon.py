@@ -1,4 +1,8 @@
-"""CLI ve Tkinter için ortak graf yükleme ve sorgu bağlantıları."""
+"""Kişi 4 sorumluluğu: Dört grafın ve on sorgunun entegrasyonu.
+
+Veriyi bir kez okuyup dört grafı mevcut ekip kurucularıyla hazırlar.
+Komut satırı ve Tkinter için graf aramasını ve ekip sorgularının bağlantılarını sağlar.
+"""
 
 import akademisyen_alan as akademisyen_alan
 import akademisyen_benzerlik as benzerlik

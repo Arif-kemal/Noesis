@@ -1,4 +1,8 @@
-"""Noesis sorgularını ve alt graf çizimini komut satırından çalıştırır."""
+"""Kişi 4 sorumluluğu: Komut satırı menüsü ve sorgu bağlantıları.
+
+Kullanıcı seçimlerini on ekip sorgusuna veya alt graf çizimine yönlendirir.
+Dosya ve giriş hatalarını menüde bildirir.
+"""
 
 import sys
 from io import BytesIO

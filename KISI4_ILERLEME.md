@@ -1,5 +1,7 @@
 # Kişi 4 ilerleme kaydı
 
+Bu dosya Kişi 4'ün sorumluluğundaki geliştirmeleri ve test sonuçlarını aşama sırasıyla kaydeder. İlgili commit'ler, ekip bağımlılıkları ve bekleyen onaylar da burada izlenir.
+
 ## Aşama 1 — Üniversite–Alan grafı
 
 - **Durum** · Bağımsız kaynak kod denetimi tamamlandı ve kullanıcı kabul etti.
