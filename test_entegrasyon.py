@@ -203,7 +203,10 @@ class EntegrasyonTesti(unittest.TestCase):
             arayuz.arayuzu_kur(pencere, CSV)
             pencere.update()
             self.assertTrue(pencere.winfo_ismapped())
+            bilesen(pencere, "nav_sorgular").invoke()
+            pencere.update()
             sorgu = bilesen(pencere, "sorgu")
+            self.assertTrue(sorgu.winfo_ismapped())
             sonuc = bilesen(pencere, "sonuc")
             self.assertEqual(len(sorgu["values"]), 10)
             girdiler = {1: (HOCA, ""), 2: (HOCA, HEDEF), 3: ("3", ""),
@@ -220,6 +223,9 @@ class EntegrasyonTesti(unittest.TestCase):
                     if no == 10:
                         self.assertTrue(all(BTU in satir for satir in metin.splitlines() if satir))
 
+            bilesen(pencere, "nav_graflar").invoke()
+            pencere.update()
+            self.assertTrue(bilesen(pencere, "ara").winfo_ismapped())
             for no, ad, beklenen in ((0, HOCA, "Alan:"), (1, self.az_komsulu, "benzerlik"),
                                      (2, ML, "akademisyen"), (3, BTU, "38 doğrudan bağlantı")):
                 sec(bilesen(pencere, "graf"), no)
@@ -272,8 +278,51 @@ class EntegrasyonTesti(unittest.TestCase):
                     arayuz.arayuzu_kur(pencere, yol)
                     self.assertIn(beklenen, bilesen(pencere, "sonuc").get("1.0", "end"))
                     self.assertEqual(bilesen(pencere, "calistir").instate(["disabled"]), icerik is None)
+                    durum = bilesen(pencere, "veri_durumu")
+                    self.assertEqual(durum["text"], "Veri yüklenemedi" if icerik is None else "Veri seti hazır")
                 finally:
                     pencere.destroy()
+
+    def test_tk_ana_sayfa_ve_gezinme(self):
+        try:
+            pencere = tk.Tk()
+        except tk.TclError as hata:
+            self.skipTest(f"Tk penceresi açılamadı: {hata}")
+        try:
+            with patch.object(arayuz, "oturumu_yukle", wraps=arayuz.oturumu_yukle) as yukle:
+                arayuz.arayuzu_kur(pencere, JSON)
+                pencere.update()
+                self.assertEqual([bilesen(pencere, f"istatistik_{i}")["text"] for i in range(4)],
+                                 ["202", "43", "835", "4"])
+                self.assertEqual(bilesen(pencere, "veri_durumu")["text"], "Veri seti hazır")
+                for sayfa, baslik in (("arama", "Akademik Arama"), ("graflar", "Graf Yapıları"),
+                                      ("sorgular", "Akademik Sorgular"), ("benzerlik", "Benzerlik Sonuçları"),
+                                      ("danisman", "Danışman Önerisi"), ("rehber", "Kullanım Rehberi"),
+                                      ("ana", "Akademik araştırmaları keşfet")):
+                    with self.subTest(sayfa=sayfa):
+                        dugme = bilesen(pencere, f"nav_{sayfa}")
+                        dugme.invoke()
+                        self.assertEqual(dugme["fg"], "#ffa116")
+                        self.assertEqual(bilesen(pencere, "sayfa_basligi")["text"], baslik)
+                        if sayfa == "benzerlik":
+                            self.assertEqual(bilesen(pencere, "sorgu").current(), 6)
+                        if sayfa == "danisman":
+                            self.assertEqual(bilesen(pencere, "sorgu").current(), 9)
+                pencere.geometry("740x500")
+                pencere.update()
+                cikis = bilesen(pencere, "cikis")
+                self.assertTrue(cikis.winfo_ismapped())
+                self.assertGreaterEqual(cikis.winfo_height(), cikis.winfo_reqheight())
+                alan = bilesen(pencere, "sayfa_tuvali")
+                alan.yview_moveto(1)
+                self.assertGreater(alan.yview()[0], 0)
+                self.assertAlmostEqual(alan.yview()[1], 1.0)
+                bilesen(pencere, "hizli_arama").invoke()
+                pencere.update()
+                self.assertTrue(bilesen(pencere, "ara").winfo_ismapped())
+                yukle.assert_called_once_with(JSON)
+        finally:
+            pencere.destroy()
 
 
 def ikinci_deger(cift):

@@ -74,3 +74,12 @@ Bu dosya Kişi 4'ün sorumluluğundaki geliştirmeleri ve test sonuçlarını a�
 - **Çizim ve bonuslar** · Genel graf PNG'si, dereceye göre boyutlandırma, dört alt graf ve topluluk tespiti doğrulandı. Gerçek Chrome motorunda Pyvis düğüm seçimi, sürükleme ve iki yönlü yakınlaştırma geçti. Tkinter ana ekranı, üniversite araması ve akademisyen alt grafı görüntülendi.
 - **Kalan ekip işi** · Arif'in alan hiyerarşisi bonusu depoda bulunmadı. Zorunlu teslim koşullarını etkilemiyor.
 - **Yapay zekâ katkısı** · Codex kalıcı entegrasyon testlerini yazdı, iki doğrulanmış sorunu düzeltti ve teslim kontrollerini gerçekleştirdi.
+
+## Aşama 7.2 — Koyu tema ve ana sayfa
+
+- **Durum** · Koyu tema, ana sayfa ve yedi bölümlü sol menü tamamlandı. Görsel kabul bekleniyor.
+- **Git** · `kisi4-arayuz-revizyonu` dalı `main` üzerindeki `90c1f9e1c4f6a4831d18ce12b3d9b49d2e3c3601` commit'inden açıldı. Aşama commit'i için `git log -1 -- arayuz_duzeni.py`.
+- **Teknik kararlar** · Ana sayfa istatistikleri bir kez yüklenen oturumdan hesaplanır. Yeni menü mevcut arama, sorgu, danışman ve alt graf işlevlerini açar. Kullanım Rehberi bu aşamada temel gezinmeyi anlatır. Küçük pencerede ana içerik kaydırılabilir.
+- **Testler** · Mevcut 20 testin doğrulamaları korundu ve bir gezinme testi eklendi. `python -m unittest discover -v` ile 21/21 geçti. Gerçek Tkinter ana sayfası 980×810 ve 740×500 boyutlarında yakalanıp incelendi.
+- **Yapay zekâ katkısı** · Codex pencere düzenini hazırladı, mevcut ekranları yeni menüye bağladı ve regresyon denetimlerini çalıştırdı.
+- **Sonraki adım** · Görsel onaydan sonra Aşama 7.3'te Akademik Arama ve otomatik isim önerileri.
