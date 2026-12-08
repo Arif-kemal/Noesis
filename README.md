@@ -1,5 +1,31 @@
 # Noesis
 
+## Kurulum ve çalıştırma
+
+Python 3.13 ve Tkinter desteği olan bir Python kurulumu kullanın. Tkinter Python ile sağlanır.
+Windows PowerShell'de depo klasöründen şu komutları çalıştırın.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe menu.py
+.\.venv\Scripts\python.exe arayuz.py
+```
+
+Linux ve macOS'ta sanal ortamın Python yolu `.venv/bin/python` olur. Sisteminizde Tkinter ayrı sağlanıyorsa Python dağıtımınızın Tk paketini kurun. Giriş noktaları isteğe bağlı olarak JSON veya CSV yolu alır. Varsayılan veri `akademisyenler.json`.
+
+Tkinter'da üstteki kutudan ad arayın. Grafı, arama türünü ve gerekirse çalışma alanını seçin. Alt graf çizimi seçilen grafın düğümünün tam adını kullanır. Sorgu seçiminde ilgili giriş alanları açılır.
+
+## Ekip çizimleri ve bonuslar
+
+```powershell
+.\.venv\Scripts\python.exe akademisyen_alan_cizim.py
+.\.venv\Scripts\python.exe bonus_etkilesimli_graf.py
+.\.venv\Scripts\python.exe -m unittest discover -v
+```
+
+İki çizim betiği sırasıyla `ciktilar/genel_gorunum.png` ve `ciktilar/akademisyen_alan_etkilesimli.html` üretir. HTML dosyası tarayıcıda açılır. Matplotlib ve Pyvis çizimlerinde NetworkX kullanılır. Büyük ağların yerleşimi SciPy gerektirir. Ağırlıklı topluluk tespiti `topluluk.py` içindeki `topluluklari_bul()` fonksiyonunda, performans ölçümleri `performans.py` içinde bulunur.
+
 ## Danışman önerisi örneği
 
 Depo klasöründe menüyü açın.

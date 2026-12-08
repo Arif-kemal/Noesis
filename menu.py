@@ -5,8 +5,11 @@ from io import BytesIO
 from pathlib import Path
 
 from danisman import danisman_oner
-from universite_alan import sorgu_6, sorgu_7, sorgu_9, veriden_graf_kur
-from veri import veri_oku
+from entegrasyon import (
+    GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul, ekip_sorgusu,
+    eksik_veri_raporu, oturumu_yukle,
+)
+from universite_alan import sorgu_6, sorgu_7, sorgu_9
 
 
 VARSAYILAN_VERI = Path(__file__).with_name("akademisyenler.json")
@@ -86,7 +89,41 @@ def danisman_onerilerini_yaz(akademisyenler):
         print(f"{ad} · {kurum} · skor {skor:.4f} · ortak alanlar: {', '.join(ortak_alanlar)}")
 
 
-def alt_grafi_pencerede_goster(graf, dugum):
+def listeden_sec(secenekler, istem):
+    for i, ad in enumerate(secenekler, start=1):
+        print(f"{i}. {ad}")
+    secim = input(istem).strip()
+    if not secim.isdecimal() or not 1 <= int(secim) <= len(secenekler):
+        raise ValueError("Geçersiz seçim.")
+    return int(secim) - 1
+
+
+def ekip_sorgusunu_yaz(oturum, numara):
+    tur, ad, ikinci = "", "", ""
+    if numara in (1, 3):
+        turler = ("alan", "akademisyen", "universite")
+        if numara == 3:
+            turler = ("akademisyen", "alan")
+        etiketler = [TUR_ADLARI[tur] for tur in turler]
+        tur = turler[listeden_sec(etiketler, "Tür: ")]
+        if numara == 1:
+            ad = input(f"{TUR_ADLARI[tur]} adı: ").strip()
+        else:
+            ad = input("Sonuç sayısı (Enter = 10): ").strip()
+    elif numara == 2:
+        ad = input("Başlangıç akademisyeni: ").strip()
+        ikinci = input("Hedef akademisyen: ").strip()
+    elif numara == 5:
+        ad = input("Akademisyen adı: ").strip()
+    satirlar = ekip_sorgusu(oturum, numara, ad, ikinci, tur)
+    if numara == 8 and len(satirlar) > 1:
+        print(satirlar[0])
+        satirlar = gosterilecek_sonuclar(satirlar[1:])
+    for satir in satirlar:
+        print(satir)
+
+
+def alt_grafi_pencerede_goster(graf, dugum, agirlikli):
     figur = None
     try:
         from matplotlib import pyplot
@@ -97,7 +134,7 @@ def alt_grafi_pencerede_goster(graf, dugum):
         if figur.canvas.required_interactive_framework is None:
             print("Bu ortamda pencere açılamıyor. PNG olarak kaydedebilirsiniz.")
             return
-        alt_graf_ciz(graf, dugum, agirliklari_goster=True, eksen=eksen)
+        alt_graf_ciz(graf, dugum, agirliklari_goster=agirlikli, eksen=eksen)
         pyplot.show()
     except Exception as hata:
         # Pencere altyapısı çalışmazsa kullanıcı menüye dönebilir.
@@ -107,7 +144,7 @@ def alt_grafi_pencerede_goster(graf, dugum):
             pyplot.close(figur)
 
 
-def alt_grafi_png_kaydet(graf, dugum):
+def alt_grafi_png_kaydet(graf, dugum, agirlikli):
     ad = input("PNG yolu (Enter = alt_graf.png): ").strip()
     yol = Path(ad or "alt_graf.png")
     if yol.suffix.lower() != ".png":
@@ -116,7 +153,7 @@ def alt_grafi_png_kaydet(graf, dugum):
     try:
         from alt_graf import alt_graf_ciz
 
-        figur = alt_graf_ciz(graf, dugum, agirliklari_goster=True)
+        figur = alt_graf_ciz(graf, dugum, agirliklari_goster=agirlikli)
         with BytesIO() as resim:
             figur.savefig(resim, format="png", dpi=140)
             # Var olan bir dosyanın üzerine yazma.
@@ -129,30 +166,21 @@ def alt_grafi_png_kaydet(graf, dugum):
         print(f"Çizim kaydedilemedi: {hata}")
 
 
-def alt_graf_menusu(graf):
-    secim = input("Merkez türü (1 = üniversite, 2 = alan): ").strip()
-    if secim == "1":
-        tur, etiket = "universite", "Üniversite"
-    elif secim == "2":
-        tur, etiket = "alan", "Alan"
-    else:
-        print("Geçersiz düğüm türü.")
-        return
-
-    ad = input(f"{etiket} adı: ").strip()
-    if not ad:
-        print("Düğüm adı boş olamaz.")
-        return
-    dugum = (tur, ad)
-    if dugum not in graf:
-        print(f"{etiket} bulunamadı: {ad}")
-        return
+def alt_graf_menusu(graflar):
+    graf_no = listeden_sec(GRAF_ADLARI, "Graf: ")
+    graf = graflar[graf_no]
+    turler = GRAF_TURLERI[graf_no]
+    etiketler = [TUR_ADLARI[tur] for tur in turler]
+    tur = turler[listeden_sec(etiketler, "Merkez türü: ")]
+    ad = input(f"{TUR_ADLARI[tur]} adı: ").strip()
+    dugum = dugumu_bul(graf, tur, ad)
+    agirlikli = graf_no != 0
 
     bicim = input("Çizim biçimi (Enter = PNG, 1 = pencere): ").strip()
     if bicim == "":
-        alt_grafi_png_kaydet(graf, dugum)
+        alt_grafi_png_kaydet(graf, dugum, agirlikli)
     elif bicim == "1":
-        alt_grafi_pencerede_goster(graf, dugum)
+        alt_grafi_pencerede_goster(graf, dugum, agirlikli)
     else:
         print("Geçersiz çizim biçimi.")
 
@@ -160,8 +188,8 @@ def alt_graf_menusu(graf):
 def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
     """Veriyi bir kez yükler ve menüyü çıkışa kadar çalıştırır."""
     try:
-        akademisyenler = veri_oku(dosya_yolu)
-        graf = veriden_graf_kur(akademisyenler)
+        oturum = oturumu_yukle(dosya_yolu)
+        graf = oturum["graflar"][3]
     except FileNotFoundError:
         print(f"Veri dosyası bulunamadı: {dosya_yolu}")
         return 1
@@ -169,6 +197,9 @@ def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
         print(f"Veri dosyası okunamadı: {dosya_yolu}. {hata}")
         return 1
 
+    uyari = eksik_veri_raporu(oturum["veri"])
+    if uyari:
+        print(uyari)
     try:
         while True:
             print(MENU)
@@ -182,11 +213,15 @@ def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
             elif secim == "9":
                 nadir_alanlari_yaz(graf)
             elif secim == "10":
-                danisman_onerilerini_yaz(akademisyenler)
-            elif secim == "11":
-                alt_graf_menusu(graf)
-            elif secim in ("1", "2", "3", "4", "5", "8"):
-                print(f"Sorgu {secim} henüz entegre edilmedi.")
+                danisman_onerilerini_yaz(oturum["veri"])
+            elif secim in ("1", "2", "3", "4", "5", "8", "11"):
+                try:
+                    if secim == "11":
+                        alt_graf_menusu(oturum["graflar"])
+                    else:
+                        ekip_sorgusunu_yaz(oturum, int(secim))
+                except ValueError as hata:
+                    print(hata)
             else:
                 print("Geçersiz seçim. 1–12 arasında bir seçenek veya 0 girin.")
     except (EOFError, KeyboardInterrupt):
