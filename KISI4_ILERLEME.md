@@ -77,9 +77,17 @@ Bu dosya Kişi 4'ün sorumluluğundaki geliştirmeleri ve test sonuçlarını a�
 
 ## Aşama 7.2 — Koyu tema ve ana sayfa
 
-- **Durum** · Koyu tema, ana sayfa ve yedi bölümlü sol menü tamamlandı. Görsel kabul bekleniyor.
+- **Durum** · Koyu tema, ana sayfa ve yedi bölümlü sol menü görsel ve teknik olarak kabul edildi.
 - **Git** · `kisi4-arayuz-revizyonu` dalı `main` üzerindeki `90c1f9e1c4f6a4831d18ce12b3d9b49d2e3c3601` commit'inden açıldı. Aşama commit'i için `git log -1 -- arayuz_duzeni.py`.
 - **Teknik kararlar** · Ana sayfa istatistikleri bir kez yüklenen oturumdan hesaplanır. Yeni menü mevcut arama, sorgu, danışman ve alt graf işlevlerini açar. Kullanım Rehberi bu aşamada temel gezinmeyi anlatır. Küçük pencerede ana içerik kaydırılabilir.
 - **Testler** · Mevcut 20 testin doğrulamaları korundu ve bir gezinme testi eklendi. `python -m unittest discover -v` ile 21/21 geçti. Gerçek Tkinter ana sayfası 980×810 ve 740×500 boyutlarında yakalanıp incelendi.
 - **Yapay zekâ katkısı** · Codex pencere düzenini hazırladı, mevcut ekranları yeni menüye bağladı ve regresyon denetimlerini çalıştırdı.
-- **Sonraki adım** · Görsel onaydan sonra Aşama 7.3'te Akademik Arama ve otomatik isim önerileri.
+
+## Aşama 7.3 — Akademik Arama
+
+- **Durum** · Akademik Arama ekranı tamamlandı. Görsel ve teknik kabul bekleniyor.
+- **Git** · `kisi4-arayuz-revizyonu` dalında onaylanan `f74df11aa70e94698fd1871d5fbb84970a123b6b` üzerine çalışıldı. Aşama commit'i için `git log -1 -- arayuz_arama.py`.
+- **Teknik kararlar** · Üç kayıt türü hazır oturumdan aranır. Kısmi isim ve çalışma alanı filtresi birlikte çalışır. Öneriler klavye ve fareyle seçilir. Sonuç kartları mevcut sorguları kullanır ve seçilen kaydın grafına geçiş sağlar. Benzerlikler sayısal skora göre sıralanır ve ondalık ile yüzde biçiminde gösterilir.
+- **Testler** · Önceki 21 testin kapsamı korundu. İki yeni Tkinter testinde öneri seçimi, Enter, filtre, temizleme, sonuç kartları, grafa geçiş ve küçük pencere kaydırması doğrulandı. `python -m unittest discover -v` ile 23/23 geçti. Altı gerçek pencere görüntüsü alındı.
+- **Yapay zekâ katkısı** · Codex arama ekranını, kalıcı testleri ve ekran görüntülerini hazırladı.
+- **Sonraki adım** · Görsel ve teknik onaydan sonra Aşama 7.4.

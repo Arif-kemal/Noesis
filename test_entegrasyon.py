@@ -319,7 +319,7 @@ class EntegrasyonTesti(unittest.TestCase):
                 self.assertAlmostEqual(alan.yview()[1], 1.0)
                 bilesen(pencere, "hizli_arama").invoke()
                 pencere.update()
-                self.assertTrue(bilesen(pencere, "ara").winfo_ismapped())
+                self.assertTrue(bilesen(pencere, "arama_calistir").winfo_ismapped())
                 yukle.assert_called_once_with(JSON)
         finally:
             pencere.destroy()

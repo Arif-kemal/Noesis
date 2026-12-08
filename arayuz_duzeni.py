@@ -129,7 +129,7 @@ def pencere_duzenini_kur(pencere, sayfayi_ac):
         tuval.configure(scrollregion=tuval.bbox("all"))
 
     def tekerlekle_kaydir(olay):
-        if not isinstance(olay.widget, (tk.Text, ttk.Combobox)):
+        if not isinstance(olay.widget, (tk.Text, tk.Listbox, ttk.Combobox)):
             tuval.yview_scroll(-olay.delta // 120, "units")
 
     tuval.bind("<Configure>", genisligi_ayarla)

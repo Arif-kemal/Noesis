@@ -13,6 +13,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 from akademisyen_alan import dugum_adi
 from alt_graf import alt_graf_ciz
+from arayuz_arama import akademik_aramayi_kur
 from arayuz_duzeni import (
     ARKA_PLAN, HATA, HAZIR, IKINCIL, KART, KENARLIK, METIN, SECILI, VURGU, YAN_MENU,
     ana_sayfayi_kur, etiket, pencere_duzenini_kur,
@@ -109,6 +110,7 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
     ana, sayilar = ana_sayfayi_kur(icerik, sayfa_sec)
     ana_uyari = etiket(ana, "", renk=VURGU, name="ana_uyari", justify="left", wraplength=440)
     calisma = ttk.Frame(icerik)
+    akademik_arama = tk.Frame(icerik, bg=ARKA_PLAN)
     rehber = tk.Frame(icerik, bg=ARKA_PLAN)
     for bilgi in (
         "Akademik Arama’da grafı ve arama türünü seçip ad girin.",
@@ -193,15 +195,17 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         for ad, dugme in gezinme.items():
             dugme.configure(bg=SECILI if ad == kod else YAN_MENU, fg=VURGU if ad == kod else METIN,
                             font=("Segoe UI", 10, "bold" if ad == kod else "normal"))
-        for panel in (ana, calisma, rehber, arama_grubu, form, sonuc_cercevesi):
+        for panel in (ana, akademik_arama, calisma, rehber, arama_grubu, form, sonuc_cercevesi):
             panel.pack_forget()
         if kod == "ana":
             ana.pack(fill="x")
+        elif kod == "arama":
+            akademik_arama.pack(fill="x")
         elif kod == "rehber":
             rehber.pack(fill="x")
         else:
             calisma.pack(fill="x")
-            if kod in ("arama", "graflar"):
+            if kod == "graflar":
                 arama_grubu.pack(fill="x", pady=(0, 10))
             else:
                 form.pack(fill="x", pady=(0, 10))
@@ -276,6 +280,16 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         except ValueError as hata:
             sonucu_yaz(str(hata))
 
+    def aramadan_grafa_git(graf_no, tur, ad):
+        sayfayi_ac("graflar")
+        graf_secimi.current(graf_no)
+        arama_turlerini_goster()
+        tur_secimi.set(TUR_ADLARI[tur])
+        alan_secimi.current(0)
+        arama_girisi.delete(0, "end")
+        arama_girisi.insert(0, ad)
+        aramayi_goster()
+
     def alt_grafi_goster():
         graf_no = graf_secimi.current()
         tur = etiket_turleri[tur_secimi.get()]
@@ -334,6 +348,7 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         alan_secimi.configure(values=["Tüm alanlar"] + alanlar)
         alan_secimi.current(0)
         arama_girisi.bind("<Return>", aramayi_goster)
+        akademik_aramayi_kur(akademik_arama, oturum, aramadan_grafa_git)
         ilk_uyari = eksik_veri_raporu(oturum["veri"])
         degerler = (len(oturum["veri"]), len(oturum["universiteler"]), len(alanlar), len(oturum["graflar"]))
         for etiket_bileseni, deger in zip(sayilar, degerler):
@@ -349,6 +364,7 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         durum_noktasi.itemconfigure("nokta", fill=HATA)
         for dugme in (calistir, ara, alt_graf):
             dugme.state(["disabled"])
+        etiket(akademik_arama, "Aramak için veri setini yükleyin.", renk=HATA).pack(anchor="w")
     if ilk_uyari:
         sonucu_yaz(ilk_uyari)
         ana_uyari.configure(text=ilk_uyari)
