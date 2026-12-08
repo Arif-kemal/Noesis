@@ -1,4 +1,8 @@
-"""Üniversite–Alan grafını kurar ve graf üzerinde sorgular çalıştırır."""
+"""Kişi 4 sorumluluğu: Üniversite–Alan grafı ve Sorgu 6, 7, 9.
+
+Kenar ağırlığı, üniversitede o alanda çalışan akademisyen sayısıdır.
+Sorgular öne çıkan alanları, benzer üniversiteleri ve nadir alanları bulur.
+"""
 
 from operator import itemgetter
 
