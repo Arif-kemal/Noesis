@@ -1,4 +1,8 @@
-"""Dört grafı, sorguları ve iki arayüzü gerçek veriyle doğrular."""
+"""Kişi 4 sorumluluğu: Entegrasyon ve doğruluk testleri.
+
+Dört grafın kenar ağırlıklarını ve JSON ile CSV sonuçlarının eşitliğini denetler.
+On sorguyu, alt graf çizimini ve iki arayüzün hata mesajlarını sınar.
+"""
 
 import io
 import json
