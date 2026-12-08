@@ -1,0 +1,74 @@
+# Kişi 4 ilerleme kaydı
+
+## Aşama 1 — Üniversite–Alan grafı
+
+- **Durum** · Bağımsız kaynak kod denetimi tamamlandı ve kullanıcı kabul etti.
+- **Git** · Dal `kisi4-universite-alan`. Onaylanan commit `a1382024012762955c3fa9094deb2ed8b278fc61`.
+- **Teknik kararlar** · Düğüm anahtarı `(tür, ad)` biçiminde. Bir akademisyen aynı üniversite–alan kenarına bir kez katkı verir. Geçerli bir üniversite, alan bilgisi eksikse bağlantısız düğüm olarak kalır. Boş adlar atlanır. Dosyadan okurken `veri_oku()` tarafından normalleştirilmiş alanlar kullanılır.
+- **Testler** · Python 3.13.13 ile 5 test geçti. Küçük örnekler ağırlık 3, iki yön, tekrarlar, farklı üniversiteler, tür çakışması ve eksik bilgiyi kapsadı. Ham dosyalardan bağımsız hesapla karşılaştırılan JSON ve CSV grafları eşit çıktı. İkisinde de 43 üniversite, 837 alan, 880 düğüm, 1.520 kenar ve 1.639 toplam ağırlık var.
+- **Yapay zekâ katkısı** · Codex graf kurucusunu ve geçici testleri yazdı, testleri çalıştırdı ve bu kaydı hazırladı.
+- **Eksik ekip bağımlılığı** · Aşama 1 için yok.
+
+
+## Aşama 2 — Sorgu 6, 7 ve 9
+
+- **Durum** · Bağımsız kaynak kod denetimi tamamlandı ve kullanıcı kabul etti.
+- **Git** · Dal `kisi4-universite-alan`. Onaylanan commit `fc63b804e9a5afe5d6b3f91801c132e2bb3ff1dc`.
+- **Sorgu 6** · Her üniversite için en çok beş `(alan, akademisyen sayısı)` çifti döner. Sayılar azalan, eşitlikler alan adına göre sıralanır.
+- **Sorgu 7** · Her farklı üniversite çifti için `(üniversite, üniversite, skor)` döner. Küme tabanlı Jaccard çalışma alanlarının ortaklığını ölçer. Akademisyen yoğunluğu skora katılmaz. Boş birleşimin skoru `0.0`. Eşit skorlar üniversite adlarına göre sıralanır.
+- **Sorgu 9** · Yalnızca bir veya iki farklı üniversitede bulunan alanlar için `(alan, üniversite sayısı, üniversite adları)` döner. Alanlar ve üniversite adları ad sırasındadır.
+- **Testler** · Python 3.13.13 ile 7 test geçti. Küçük örnekler sıralama, eşitlik, beş alan sınırı, Jaccard, boş kümeler, benzersiz çiftler ve nadir alan sayımını kapsadı. Gerçek JSON ve CSV üç sorguda eşit sonuç verdi. Sonuçlarda 43 üniversite, 903 çift ve 713 nadir alan var. Aşama 1 graf istatistikleri doğrulandı.
+- **Yapay zekâ katkısı** · Codex sorgu fonksiyonlarını ve geçici testleri yazdı, testleri çalıştırdı ve ilerleme kaydını güncelledi.
+- **Eksik ekip bağımlılığı** · Aşama 2 için yok.
+
+## Aşama 3 — Alt graf çizimi
+
+- **Durum** · Genel çizim altyapısı kullanıcı tarafından kabul edildi. Ekip entegrasyonları ve gerçek pencere testi sonraya kaldı.
+- **Git** · Dal `kisi4-universite-alan`. Onaylanan commit `1f9a3563245f6c99dbd4ba10a1187423a08e32cb`.
+- **Teknik kararlar** · `alt_graf_ciz(graf, merkez_dugum, agirliklari_goster=None, eksen=None)` merkez ve doğrudan komşuların oluşturduğu alt grafı çizer, `Figure` döndürür. Var olan bir Matplotlib ekseni de kullanılabilir. Eksik merkez `ValueError` verir. Bağlantısız merkez tek başına çizilir. Tüm ağırlıklar 1 olsa da etiketleri göstermek için `agirliklari_goster=True` verilebilir.
+- **Testler** · Python 3.13.13 ve Matplotlib Agg ile 5 test geçti. Üniversite, alan ve akademisyen merkezleri, düz metin ve tuple anahtarlar, ağırlıklar, olmayan ve bağlantısız düğümler denendi. Bursa Teknik Üniversitesi (39 düğüm) ve Machine Learning (23 düğüm) PNG'leri üretildi ve görsel olarak incelendi. Gerçek pencere testi çalıştırılmadı.
+- **Yapay zekâ katkısı** · Codex çizim fonksiyonunu ve geçici testleri yazdı, PNG'leri üretti ve inceledi, ilerleme kaydını güncelledi.
+- **Ekip entegrasyonları** · Üniversite–Alan gerçek veriyle denendi. Yasir'in `akademisyen_alan.py` dosyası `kisi2-akademisyen-alan` dalında mevcut. Bu dosyayla, Arif'in Alan grafıyla ve Hüseyin'in Akademisyen Benzerlik grafıyla gerçek entegrasyon sonraki aşamaya kaldı.
+
+## Aşama 4 — Komut satırı menüsü
+
+- **Durum** · Menü altyapısı kullanıcı tarafından kabul edildi. Yedi sorgunun entegrasyonu bekliyor.
+- **Git** · Dal `kisi4-universite-alan`. Onaylanan commit `3ef336acfeb17e8d4c7352f50f9af2239b6285fe`.
+- **Kullanım** · `python menu.py [veri_dosyası]`. Dosya belirtilmezse menü, kendi klasöründeki `akademisyenler.json` dosyasını yükler. Graf oturum başına bir kez kurulur. Çıkış için `0` veya `12` kullanılır.
+- **Çalışan seçenekler** · Sorgu 6, bir üniversiteyi veya tümünü gösterir. Sorgu 7 ve 9 varsayılan olarak ilk 10 sonucu gösterir. `E` ile tüm sonuçlar açılır. Seçenek 11 bir üniversite veya alanın alt grafını PNG olarak kaydedebilir. Pencere seçeneği için çalışır bir grafik arka ucu gerekir.
+- **Testler** · Python 3.13.13 ile 9 otomatik test geçti. Menü açılışı ve çıkış, hatalı seçimler, gerçek veriyle sorgular, tek graf yüklemesi, bulunamayan düğümler, eksik ve bozuk veri dosyaları ile Agg altında PNG kaydı denendi. Gerçek pencere testi `NOT RUN`.
+- **Yapay zekâ katkısı** · Codex menüyü ve geçici testleri yazdı, testleri çalıştırdı ve ilerleme kaydını güncelledi.
+- **Eksik ekip entegrasyonları** · Yasir'in Sorgu 1–3 fonksiyonları, Hüseyin'in Sorgu 4, 5 ve 8 fonksiyonları ve Arif'in Sorgu 10 fonksiyonu bağlanmayı bekliyor. Menü bu seçeneklerde entegrasyon durumunu bildirir.
+
+## Aşama 5 — Bonus Tkinter arayüzü
+
+- **Durum** · Bağımsız Tkinter arayüzü kullanıcı tarafından kabul edildi.
+- **Git** · Dal `kisi4-universite-alan`. Onaylanan commit `1f622609ec0835a3ac3eb102d44a8a55e88dcfa0`.
+- **Kullanım** · `python arayuz.py [veri_dosyası]`. Varsayılan kaynak `akademisyenler.json`. Zorunlu komut satırı menüsüne `python menu.py` ile erişilir.
+- **Teknik kararlar** · Üniversite–Alan grafı pencere başına bir kez yüklenir. Sorgu 6, 7 ve 9 mevcut fonksiyonları kullanır ve sonuçları kaydırılabilir alanda gösterir. Seçilen üniversite veya alanın çizimi `alt_graf_ciz()` ile hazırlanır ve ayrı bir Tkinter penceresine yerleştirilir. Veri okunamazsa sonuç alanında hata gösterilir, sorgu ve çizim düğmeleri devre dışı kalır.
+- **Testler** · Python 3.13.13 ve Tk 8.6 ile 7 test geçti. Gerçek pencere açılışı ve kapanışı, tek veri yüklemesi, sorgular, hatalı girişler, eksik sorgular, veri hataları ve iki alt graf penceresi doğrulandı. Sorgu 6 gösterilirken `noesis-tkinter.png` ekran görüntüsü alındı ve incelendi.
+- **Yapay zekâ katkısı** · Codex arayüzü ve geçici testleri yazdı, gerçek pencere testlerini çalıştırdı, ekran görüntüsünü aldı ve ilerleme kaydını güncelledi.
+- **Eksik ekip entegrasyonları** · Yasir'in Sorgu 1–3, Hüseyin'in Sorgu 4, 5 ve 8 ve Arif'in Sorgu 10 fonksiyonları bekleniyor. Bu seçenekler arayüzde entegrasyon durumunu bildirir.
+
+## Aşama 6 — Tam entegrasyon
+
+- **Durum** · Dört grafın ve on sorgunun CLI ve Tkinter entegrasyonu kullanıcı tarafından kabul edildi.
+- **Git** · Dal `kisi4-tam-entegrasyon`, ortak dalın `6d8f33fc1e3af56b05481ff203d7f23d43c451f3` commit'inden açıldı. Yasir'in `142f90c38323766b08513e34f1d20a0a5521273b` düzeltmesi ile genel çizim ve Pyvis dosyaları `2c0e6500c7e5cd52388a4c1c4287ebe726013534` commit'inde alındı.
+- **Bağlantı commit'i** · `0cf2fe9b20d9691a4c0b93f3b820870acddb11ac`. Bu kaydı içeren arayüz commit'i için `git log -1 -- arayuz.py`.
+- **Teknik kararlar** · Veri oturum başına bir kez okunur. Mevcut kurucular Akademisyen–Alan, Akademisyen Benzerlik, Alan–Alan ve Üniversite–Alan graflarını kurar. Sorgular mevcut ekip fonksiyonlarını kullanır. Tkinter'da ad arama, çalışma alanı ve arama türü seçimi, dört graf ve sorguya göre açılan girişler var.
+- **Veri sonucu** · Ortak normalizasyonla 835 benzersiz alan var. Üniversite–Alan grafında 43 üniversite, 1.520 kenar ve 1.639 toplam ağırlık var. Üç üniversite sorgusunun JSON ve CSV çıktıları eşleşti. Sorgu 7'de 903 çift ve Sorgu 9'da 710 nadir alan var.
+- **Testler** · Python 3.13.13 ile temiz ortamda `requirements.txt` kuruldu ve `pip check` geçti. Birleşik pakette 19 test geçti. CLI ve gerçek Tkinter penceresinde 10 sorgu ve dört alt graf, Yasir'in düz/tuple uyumu ve danışman filtresi doğrulandı. Arif'in alan çifti ağırlığı ve danışman testi `test_alan_etiketleri.py` içindedir ve geçti.
+- **Ekip bonusları** · Genel graf PNG ve Pyvis HTML üretimi denendi. Ağırlıklı topluluk tespiti testi geçti. Pyvis'in tarayıcıdaki etkileşimi `NOT RUN`.
+- **Yapay zekâ katkısı** · Codex bağlantı kodunu, kurulum bilgisini ve geçici entegrasyon testlerini hazırladı. Gerçek Tkinter testlerini çalıştırdı ve Sorgu 10 ekran görüntüsünü aldı.
+- **Eksik ekip bağımlılığı** · Yok.
+
+## Aşama 7 — Son testler ve teslim denetimi
+
+- **Durum** · Zorunlu gereklilikler doğrulandı. Dal PR açmaya hazır. PR ve Aşama 8 için kullanıcı onayı bekleniyor.
+- **Git** · `kisi4-tam-entegrasyon` dalında onaylanan `15e558def514e93257337f5e01d5a2498c25c352` üzerine çalışıldı. Uzak ekip dallarında alınması gereken yeni işlev bulunmadı. Son teslim commit'i için `git log -1`.
+- **Düzeltmeler** · CLI ve Tkinter, kabul edilen eksik kayıt alanlarının sayısını açılışta bir kez bildirir. Tkinter alt grafı doğal yüksekliğinde çizilir ve yoğun graflarda kaydırılır. Ekip algoritmaları korundu.
+- **Kalıcı testler** · `python -m unittest discover -v` ile 20/20. Sekiz yeni test dört grafı ve tüm kenar ağırlıklarını, tek veri okumasını, JSON–CSV eşdeğerliğini, on sorguyu ve iki arayüzü kapsıyor. Temiz ortamda `pip check`, iki veri biçimiyle CLI açılışı ve gerçek Tkinter testleri geçti.
+- **Performans** · Gerçek 202 akademisyen verisinde iki yöntem 2.681 aynı skor üretti. Yedi tekrarın medyanı kaba kuvvette 6,791 ms, ters indekste 1,246 ms. Yoğun örnekte kaba kuvvet daha hızlı çıktı.
+- **Çizim ve bonuslar** · Genel graf PNG'si, dereceye göre boyutlandırma, dört alt graf ve topluluk tespiti doğrulandı. Gerçek Chrome motorunda Pyvis düğüm seçimi, sürükleme ve iki yönlü yakınlaştırma geçti. Tkinter ana ekranı, üniversite araması ve akademisyen alt grafı görüntülendi.
+- **Kalan ekip işi** · Arif'in alan hiyerarşisi bonusu depoda bulunmadı. Zorunlu teslim koşullarını etkilemiyor.
+- **Yapay zekâ katkısı** · Codex kalıcı entegrasyon testlerini yazdı, iki doğrulanmış sorunu düzeltti ve teslim kontrollerini gerçekleştirdi.
