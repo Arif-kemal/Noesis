@@ -129,7 +129,7 @@ def sorgu_verisini_hazirla(oturum, no, ad, ikinci, tur):
     return sutunlar, satirlar, skor_sutunu, ek
 
 
-def onerili_girdi(ust, ad, calistir, adaylari_ele=None):
+def onerili_girdi(ust, ad, calistir, adaylari_ele=None, *, secilince=None):
     alan = tk.Frame(ust, bg=KART)
     baslik = etiket(alan, "", KART, IKINCIL, kalin=True)
     baslik.pack(fill="x", pady=(0, 4))
@@ -177,6 +177,8 @@ def onerili_girdi(ust, ad, calistir, adaylari_ele=None):
         if coklu and "," in onceki:
             secilen = onceki.rsplit(",", 1)[0] + ", " + secilen
         deger.set(secilen)
+        if secilince is not None:
+            secilince(secilen)
         giris.icursor("end")
         giris.focus_set()
         gizle()
@@ -331,8 +333,6 @@ def sorgu_ekranini_kur(sayfa, oturum, uyari=""):
         numaralar, varsayilan = tuple(range(1, 11)), 6
         if sayfa_adi == "benzerlik":
             numaralar, varsayilan = (5, 7, 8), 7
-        elif sayfa_adi == "danisman":
-            numaralar, varsayilan = (10,), 10
         secim.configure(values=[f"{no}. {SORGULAR[no-1][0]}" for no in numaralar])
         secim.current(numaralar.index(varsayilan))
         sorgu_degisti()

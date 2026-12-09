@@ -329,7 +329,8 @@ class EntegrasyonTesti(unittest.TestCase):
                         if sayfa == "benzerlik":
                             self.assertTrue(bilesen(pencere, "sorgu").get().startswith("7."))
                         if sayfa == "danisman":
-                            self.assertTrue(bilesen(pencere, "sorgu").get().startswith("10."))
+                            pencere.update()
+                            self.assertTrue(bilesen(pencere, "danisman_bul").winfo_ismapped())
                 pencere.geometry("740x500")
                 pencere.update()
                 cikis = bilesen(pencere, "cikis")

@@ -9,11 +9,13 @@ import tkinter as tk
 from pathlib import Path
 
 from arayuz_arama import akademik_aramayi_kur
+from arayuz_danisman import danisman_ekranini_kur
 from arayuz_duzeni import (
     ARKA_PLAN, HATA, HAZIR, IKINCIL, METIN, SECILI, VURGU, YAN_MENU,
     ana_sayfayi_kur, etiket, pencere_duzenini_kur,
 )
 from arayuz_graf import graf_ekranini_kur
+from arayuz_rehber import rehberi_kur
 from arayuz_sorgu import sorgu_ekranini_kur
 from entegrasyon import eksik_veri_raporu, oturumu_yukle
 
@@ -46,12 +48,8 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
     akademik_arama = tk.Frame(icerik, bg=ARKA_PLAN)
     sorgu_sayfasi = tk.Frame(icerik, bg=ARKA_PLAN)
     rehber = tk.Frame(icerik, bg=ARKA_PLAN)
-    for bilgi in (
-        "Akademik Arama’da grafı ve arama türünü seçip ad girin.",
-        "Graf Yapıları’nda bir düğümün bağlantılarını arayın veya alt grafını çizin.",
-        "Sorgular’da bir analiz seçin ve görünen alanları doldurun.",
-    ):
-        etiket(rehber, bilgi, renk=METIN, wraplength=440, justify="left").pack(fill="x", pady=(0, 12))
+    rehberi_kur(rehber)
+    danisman = tk.Frame(icerik, bg=ARKA_PLAN)
 
     ilk_uyari = ""
     etkin_sayfa = None
@@ -68,8 +66,8 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
             "graflar": ("Graf Yapıları", "İncelemek istediğiniz akademik ilişkiyi seçin."),
             "sorgular": ("Akademik Sorgular", "10 farklı analiz seçeneğiyle akademik verileri inceleyin."),
             "benzerlik": ("Benzerlik Sonuçları", "Üniversitelerin ve akademisyenlerin çalışma alanlarını karşılaştırın."),
-            "danisman": ("Danışman Önerisi", "İlgi alanlarınıza uygun akademisyenleri bulun."),
-            "rehber": ("Kullanım Rehberi", "Noesis’te arama, sorgu ve alt graf çizimini kullanın."),
+            "danisman": ("Danışman Önerisi", "İlgilendiğiniz araştırma alanlarına göre akademisyenleri karşılaştırın."),
+            "rehber": ("Kullanım Rehberi", "Noesis’teki kavramları ve analiz sonuçlarını anlayın."),
         }
         baslik, bilgi = basliklar[kod]
         sayfa_basligi.configure(text=baslik)
@@ -77,12 +75,14 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         for ad, dugme in gezinme.items():
             dugme.configure(bg=SECILI if ad == kod else YAN_MENU, fg=VURGU if ad == kod else METIN,
                             font=("Segoe UI", 10, "bold" if ad == kod else "normal"))
-        for panel in (ana, akademik_arama, graf_sayfasi, rehber, sorgu_sayfasi):
+        for panel in (ana, akademik_arama, graf_sayfasi, rehber, sorgu_sayfasi, danisman):
             panel.pack_forget()
         if kod == "ana":
             ana.pack(fill="x")
         elif kod == "arama":
             akademik_arama.pack(fill="x")
+        elif kod == "danisman":
+            danisman.pack(fill="x")
         elif kod == "rehber":
             rehber.pack(fill="x")
         elif kod == "graflar":
@@ -109,6 +109,7 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         alanlar = sorted(oturum["graflar"][2].dugumler("alan"))
         graf_kartlarini_goster, grafi_incele = graf_ekranini_kur(graf_sayfasi, oturum, sayfanin_ustune_git)
         akademik_aramayi_kur(akademik_arama, oturum, aramadan_grafa_git)
+        danisman_ekranini_kur(danisman, oturum, aramadan_grafa_git)
         ilk_uyari = eksik_veri_raporu(oturum["veri"])
         degerler = (len(oturum["veri"]), len(oturum["universiteler"]), len(alanlar), len(oturum["graflar"]))
         for etiket_bileseni, deger in zip(sayilar, degerler):
@@ -123,6 +124,7 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         veri_durumu.configure(text="Veri yüklenemedi")
         durum_noktasi.itemconfigure("nokta", fill=HATA)
         etiket(graf_sayfasi, ilk_uyari, renk=HATA, wraplength=420).pack(anchor="w")
+        etiket(danisman, "Danışman önerileri için veri setini yükleyin.", renk=HATA).pack(anchor="w")
         etiket(akademik_arama, "Aramak için veri setini yükleyin.", renk=HATA).pack(anchor="w")
     if ilk_uyari:
         ana_uyari.configure(text=ilk_uyari)

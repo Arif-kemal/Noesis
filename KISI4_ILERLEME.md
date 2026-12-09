@@ -102,9 +102,19 @@ Bu dosya Kişi 4'ün sorumluluğundaki geliştirmeleri ve test sonuçlarını a�
 
 ## Aşama 7.5 — Graf İnceleme ve Görselleştirme
 
-- **Durum** · Dört grafın kartları, bağlantı tabloları ve koyu alt graf pencereleri hazır. Görsel ve teknik onay bekleniyor.
+- **Durum** · Dört grafın kartları, bağlantı tabloları ve koyu alt graf pencereleri görsel ve teknik olarak kabul edildi.
 - **Git** · `kisi4-arayuz-revizyonu` dalında onaylanan `93b05e33886e462662e6bdb01f039617a8583d00` üzerine çalışıldı.
 - **Teknik kararlar** · Graf kartları sayıları hazır oturumdan alır. İncelemede ad önerileri ve çalışma alanı filtresi merkez seçimine yardım eder. Akademik Arama seçilen düğümü doğrudan ilgili grafa aktarır. Jaccard skorları ve akademisyen sayıları sayısal olarak sıralanır.
 - **Çizim** · Küçük alt graflar merkez etrafında, yoğun alt graflar iki sütunda çizilir. Yakınlaştırma, iki eksenli kaydırma, sıfırlama ve tam boy PNG kaydı vardır. Yoğun çizimde komşular arası kenarların ağırlık etiketleri Kenar listesi’nde okunur. Tüm kenarlar çizimde korunur. Önceki açık çizim ve Pyvis bonusu korunur.
 - **Testler** · Önceki 27 testin kapsamı korundu, iki kalıcı Tkinter testi eklendi. `python -m unittest discover -v` ile 29/29 geçti. Machine Learning alt grafında 170 doğrudan bağlantı ve tam kenar listesinde 1.190 kenar doğrulandı. Sekiz gerçek pencere görüntüsü ve Bursa Teknik Üniversitesi için programdan kaydedilen PNG hazırlandı.
 - **Yapay zekâ katkısı** · Codex ekranları, çizim araçlarını, testleri ve ekran görüntülerini hazırladı.
+
+## Aşama 7.6 — Danışman Önerisi ve Kullanım Rehberi
+
+- **Durum** · Danışman Önerisi ve Kullanım Rehberi hazır. Görsel ve teknik onay bekleniyor.
+- **Git** · `kisi4-arayuz-revizyonu` dalında onaylanan `ec324b71a86a6cc12378a0d25f6a42ab5030b7e8` üzerine çalışıldı.
+- **Teknik kararlar** · Alan ve üniversite önerileri hazır oturumdan alınır. Seçilen alanlar tek tek kaldırılabilir. Kartlar `danisman_oner` fonksiyonunun ham skor sırasını ve sonuç kapsamını korur. Turuncu çubuklar Jaccard oranını gösterir. Her kart Akademisyen–Alan grafına açılır. Sorgu 10 mevcut Sorgular ekranında da kullanılabilir.
+- **Rehber** · Temel kavramlar, dört graf, altı ekran ve alt graf araçları kısa örneklerle açıklandı.
+- **Testler** · Önceki 29 testin kapsamı korundu ve üç Tkinter testi eklendi. `python -m unittest discover -v` ile 32/32 geçti. 980×810 ve 740×500 boyutlarında altı gerçek pencere görüntüsü alındı.
+- **Yapay zekâ katkısı** · Codex ekranları ve testleri hazırladı, gerçek pencere kontrollerini yaptı.
+- **Aşama 7.7 için not** · Yoğun alt graflarda tüm kenarlar ile yalnızca merkez bağlantıları arasında isteğe bağlı görünüm geçişi değerlendirilecek. Gerçek graf verileri ve tam alt graf görünümü korunacak. Bu seçenek Aşama 7.6'da uygulanmadı.
