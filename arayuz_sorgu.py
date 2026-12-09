@@ -1,4 +1,7 @@
-"""Kişi 4 sorumluluğu: Sorgu formları ve ekip sonuçlarının gösterimi."""
+"""Kişi 4 sorumluluğu: Akademik sorgu ekranları.
+
+On sorgunun giriş alanlarını, açıklamalarını ve sonuçlarının gösterimini yönetir.
+"""
 
 import tkinter as tk
 from tkinter import ttk
