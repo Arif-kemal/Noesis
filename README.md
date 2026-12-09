@@ -14,7 +14,7 @@ py -3.13 -m venv .venv
 
 Linux ve macOS'ta sanal ortamın Python yolu `.venv/bin/python` olur. Sisteminizde Tkinter ayrı sağlanıyorsa Python dağıtımınızın Tk paketini kurun. Giriş noktaları isteğe bağlı olarak JSON veya CSV yolu alır. Varsayılan veri `akademisyenler.json`.
 
-Tkinter'da üstteki kutudan ad arayın. Grafı, arama türünü ve gerekirse çalışma alanını seçin. Alt graf çizimi seçilen grafın düğümünün tam adını kullanır. Sorgu seçiminde ilgili giriş alanları açılır.
+Tkinter'da sol menüden Akademik Arama, Graf Yapıları, Sorgular, Benzerlik Sonuçları, Danışman Önerisi veya Kullanım Rehberi’ni açın. Akademik Arama’da kayıt türünü seçip adın bir bölümünü yazabilirsiniz. Graf incelemede bir düğüm seçin ve Alt grafı çiz’e basın. Tüm kenarlar ve Merkez bağlantıları seçenekleri çizimin görünümünü belirler. PNG kaydet, o anda seçili görünümü dosyaya yazar.
 
 ## Ekip çizimleri ve bonuslar
 

@@ -7,272 +7,130 @@ Alt grafı ayrı bir pencerede, sorgu sonuçlarını kaydırılabilir alanda gö
 import sys
 import tkinter as tk
 from pathlib import Path
-from tkinter import ttk
-from tkinter.scrolledtext import ScrolledText
 
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-
-from akademisyen_alan import dugum_adi
-from alt_graf import alt_graf_ciz
-from danisman import danisman_oner
-from entegrasyon import (
-    GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul, ekip_sorgusu,
-    eksik_veri_raporu, graf_aramasi, oturumu_yukle,
+from arayuz_arama import akademik_aramayi_kur
+from arayuz_danisman import danisman_ekranini_kur
+from arayuz_duzeni import (
+    ARKA_PLAN, HATA, HAZIR, IKINCIL, METIN, SECILI, VURGU, YAN_MENU,
+    ana_sayfayi_kur, etiket, pencere_duzenini_kur,
 )
-from universite_alan import sorgu_6, sorgu_7, sorgu_9
+from arayuz_graf import graf_ekranini_kur
+from arayuz_rehber import rehberi_kur
+from arayuz_sorgu import sorgu_ekranini_kur
+from entegrasyon import eksik_veri_raporu, oturumu_yukle
 
 
 VARSAYILAN_VERI = Path(__file__).with_name("akademisyenler.json")
-SORGU_ADLARI = (
-    "1. Akademisyen ve çalışma alanı listelemeleri",
-    "2. BFS ile en kısa bağlantı",
-    "3. Derece merkeziliği",
-    "4. Bağlantılı bileşenler",
-    "5. En benzer 5 akademisyen",
-    "6. Üniversitelerin en güçlü 5 çalışma alanı",
-    "7. En benzer üniversite çiftleri",
-    "8. Farklı üniversitelerdeki benzer akademisyenler",
-    "9. Nadir çalışma alanları",
-    "10. Danışman önerisi",
-)
-
-
-def sorgu_sonucu(oturum, numara, ad="", ikinci="", tur=""):
-    """Sorgu dönüşünü sonuç alanında gösterilecek metne çevirir."""
-    graf = oturum["graflar"][3]
-    satirlar = []
-    if numara == 6:
-        sonuclar = sorgu_6(graf)
-        if ad:
-            if ad not in sonuclar:
-                return f"Üniversite bulunamadı: {ad}"
-            universiteler = [ad]
-        else:
-            universiteler = list(sonuclar)
-        if not universiteler:
-            return "Gösterilecek üniversite yok."
-
-        for universite in universiteler:
-            satirlar.append(universite)
-            if not sonuclar[universite]:
-                satirlar.append("  Çalışma alanı bulunamadı.")
-            for alan, sayi in sonuclar[universite]:
-                satirlar.append(f"  {alan} · {sayi} akademisyen")
-            satirlar.append("")
-    elif numara == 7:
-        sonuclar = sorgu_7(graf)
-        satirlar.append(f"Benzer üniversiteler · {len(sonuclar)} çift\n")
-        for birinci, ikinci, skor in sonuclar:
-            satirlar.append(f"{birinci} / {ikinci} · {skor:.4f}")
-    elif numara == 9:
-        sonuclar = sorgu_9(graf)
-        satirlar.append(f"Nadir çalışma alanları · {len(sonuclar)} alan\n")
-        for alan, sayi, universiteler in sonuclar:
-            satirlar.append(f"{alan} · {sayi} üniversite · {', '.join(universiteler)}")
-    elif numara == 10:
-        alanlar = [alan.strip() for alan in ad.split(",") if alan.strip()]
-        if not alanlar:
-            return "En az bir ilgi alanı girin."
-        sonuclar = danisman_oner(oturum["veri"], alanlar, ikinci)
-        if not sonuclar:
-            return "Eşleşen danışman bulunamadı."
-        for isim, kurum, skor, ortak in sonuclar:
-            kurum = kurum or "Üniversite bilgisi yok"
-            satirlar.append(f"{isim} · {kurum} · skor {skor:.4f} · ortak alanlar: {', '.join(ortak)}")
-    else:
-        satirlar = ekip_sorgusu(oturum, numara, ad, ikinci, tur)
-    return "\n".join(satirlar)
 
 
 def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
     """Pencereyi hazırlar, veriyi ve dört grafı bir kez yükler."""
     pencere.title("Noesis")
-    pencere.geometry("990x640")
-    pencere.minsize(800, 490)
+    pencere.geometry("980x810")
+    pencere.minsize(730, 490)
 
-    icerik = ttk.Frame(pencere, padding=16)
-    icerik.pack(fill="both", expand=True)
-    ttk.Label(icerik, text="Noesis", font=("Segoe UI", 16, "bold")).pack(anchor="w")
+    def sayfa_sec(kod):
+        sayfayi_ac(kod)
 
-    arama = ttk.Frame(icerik)
-    arama.pack(fill="x", pady=(10, 4))
-    arama_girisi = ttk.Entry(arama, name="arama", font=("Segoe UI", 13))
-    arama_girisi.pack(side="left", fill="x", expand=True, ipady=5)
-    secenekler = ttk.Frame(icerik)
-    secenekler.pack(fill="x", pady=(4, 10))
+    icerik, sayfa_tuvali, gezinme, veri_durumu, durum_noktasi = pencere_duzenini_kur(pencere, sayfa_sec)
+    sayfa_basligi = etiket(icerik, "", boyut=18, kalin=True, name="sayfa_basligi")
+    sayfa_basligi.pack(fill="x", pady=(0, 12))
+    sayfa_bilgisi = etiket(icerik, "", renk=IKINCIL, boyut=12, justify="left")
+    sayfa_bilgisi.pack(fill="x", pady=(0, 13))
 
-    ttk.Label(secenekler, text="Çalışma alanı").pack(side="left", padx=(0, 6))
-    alan_secimi = ttk.Combobox(secenekler, name="alan", state="readonly", width=25)
-    alan_secimi.pack(side="left", padx=(0, 12))
-    ttk.Label(secenekler, text="Arama türü").pack(side="left", padx=(0, 6))
-    tur_secimi = ttk.Combobox(secenekler, name="tur", state="readonly", width=15)
-    tur_secimi.pack(side="left", padx=(0, 12))
-    ttk.Label(secenekler, text="Graf").pack(side="left", padx=(0, 6))
-    graf_secimi = ttk.Combobox(secenekler, name="graf", state="readonly", values=GRAF_ADLARI, width=22)
-    graf_secimi.pack(side="left")
-    graf_secimi.current(0)
+    def bilginin_genisligini_ayarla(olay):
+        sayfa_bilgisi.configure(wraplength=max(1, olay.width - 32))
 
-    form = ttk.Frame(icerik)
-    form.pack(fill="x", pady=(6, 10))
-    form.columnconfigure(1, weight=1)
-    ttk.Label(form, text="Sorgu").grid(row=0, column=0, sticky="w", padx=(0, 10))
-    sorgu_secimi = ttk.Combobox(form, name="sorgu", values=SORGU_ADLARI, state="readonly")
-    sorgu_secimi.grid(row=0, column=1, sticky="ew")
-    sorgu_secimi.current(5)
+    icerik.bind("<Configure>", bilginin_genisligini_ayarla, add="+")
+    ana, sayilar = ana_sayfayi_kur(icerik, sayfa_sec)
+    ana_uyari = etiket(ana, "", renk=VURGU, name="ana_uyari", justify="left", wraplength=440)
+    graf_sayfasi = tk.Frame(icerik, bg=ARKA_PLAN)
+    akademik_arama = tk.Frame(icerik, bg=ARKA_PLAN)
+    sorgu_sayfasi = tk.Frame(icerik, bg=ARKA_PLAN)
+    rehber = tk.Frame(icerik, bg=ARKA_PLAN)
+    rehberi_kur(rehber)
+    danisman = tk.Frame(icerik, bg=ARKA_PLAN)
 
-    sorgu_turu_etiketi = ttk.Label(form, text="Sorgu türü")
-    sorgu_turu_etiketi.grid(row=1, column=0, sticky="w")
-    sorgu_turu = ttk.Combobox(form, name="sorgu_turu", state="readonly")
-    sorgu_turu.grid(row=1, column=1, sticky="ew", pady=(5, 0))
-    ad_etiketi = ttk.Label(form)
-    ad_etiketi.grid(row=2, column=0, sticky="w", padx=(0, 10))
-    ad_girisi = ttk.Entry(form, name="ad")
-    ad_girisi.grid(row=2, column=1, columnspan=2, sticky="ew", pady=(5, 0))
-    ikinci_etiket = ttk.Label(form)
-    ikinci_etiket.grid(row=3, column=0, sticky="w", padx=(0, 10))
-    ikinci_giris = ttk.Entry(form, name="ikinci")
-    ikinci_giris.grid(row=3, column=1, columnspan=2, sticky="ew", pady=(5, 0))
+    ilk_uyari = ""
+    etkin_sayfa = None
+    graf_kartlarini_goster = None
 
-    ttk.Label(icerik, text="Sonuçlar").pack(anchor="w", pady=(2, 4))
-    sonuc_alani = ScrolledText(icerik, name="sonuc", height=12, wrap="word", state="disabled")
-    sonuc_alani.pack(fill="both", expand=True)
-
-    dugmeler = ttk.Frame(icerik)
-    dugmeler.pack(fill="x", pady=(10, 0))
-    ttk.Button(dugmeler, name="cikis", text="Çıkış", command=pencere.destroy).pack(side="right")
-
-    def sonucu_yaz(metin):
-        sonuc_alani.configure(state="normal")
-        sonuc_alani.delete("1.0", "end")
-        sonuc_alani.insert("1.0", metin)
-        sonuc_alani.yview_moveto(0)
-        sonuc_alani.configure(state="disabled")
-
-    def sorgu_girislerini_goster(olay=None):
-        numara = sorgu_secimi.current() + 1
-        for bilesen in (sorgu_turu_etiketi, sorgu_turu, ad_etiketi, ad_girisi, ikinci_etiket, ikinci_giris):
-            bilesen.grid_remove()
-        ad_girisi.delete(0, "end")
-        ikinci_giris.delete(0, "end")
-        adlar = {
-            1: ("Ad", ""), 2: ("Başlangıç akademisyeni", "Hedef akademisyen"),
-            3: ("Sonuç sayısı (boş: 10)", ""), 5: ("Akademisyen adı", ""),
-            6: ("Üniversite (boş: tümü)", ""),
-            10: ("İlgi alanları (virgülle)", "Üniversite (isteğe bağlı)"),
-        }
-        if numara in (1, 3):
-            turler = ("Akademisyen", "Alan", "Üniversite") if numara == 1 else ("Akademisyen", "Alan")
-            sorgu_turu.configure(values=turler)
-            sorgu_turu.current(0)
-            sorgu_turu_etiketi.grid()
-            sorgu_turu.grid()
-        if numara in adlar:
-            birinci, ikinci = adlar[numara]
-            ad_etiketi.configure(text=birinci)
-            ad_etiketi.grid()
-            ad_girisi.grid()
-            if ikinci:
-                ikinci_etiket.configure(text=ikinci)
-                ikinci_etiket.grid()
-                ikinci_giris.grid()
-
-    def sorguyu_goster():
-        numara = sorgu_secimi.current() + 1
-        if not 1 <= numara <= 10:
-            sonucu_yaz("Bir sorgu seçin.")
+    def sayfayi_ac(kod):
+        nonlocal etkin_sayfa
+        if etkin_sayfa == kod:
             return
-        try:
-            tur = etiket_turleri.get(sorgu_turu.get(), "")
-            metin = sorgu_sonucu(oturum, numara, ad_girisi.get().strip(), ikinci_giris.get().strip(), tur)
-            sonucu_yaz(metin)
-        except ValueError as hata:
-            sonucu_yaz(str(hata))
+        etkin_sayfa = kod
+        basliklar = {
+            "ana": ("Akademik araştırmaları keşfet", "Akademisyenler, üniversiteler ve çalışma alanları arasındaki ilişkileri keşfedin."),
+            "arama": ("Akademik Arama", "İsim veya araştırma alanına göre akademik kayıtları bulun."),
+            "graflar": ("Graf Yapıları", "İncelemek istediğiniz akademik ilişkiyi seçin."),
+            "sorgular": ("Akademik Sorgular", "10 farklı analiz seçeneğiyle akademik verileri inceleyin."),
+            "benzerlik": ("Benzerlik Sonuçları", "Üniversitelerin ve akademisyenlerin çalışma alanlarını karşılaştırın."),
+            "danisman": ("Danışman Önerisi", "İlgilendiğiniz araştırma alanlarına göre akademisyenleri karşılaştırın."),
+            "rehber": ("Kullanım Rehberi", "Noesis’teki kavramları ve analiz sonuçlarını anlayın."),
+        }
+        baslik, bilgi = basliklar[kod]
+        sayfa_basligi.configure(text=baslik)
+        sayfa_bilgisi.configure(text=bilgi)
+        for ad, dugme in gezinme.items():
+            dugme.configure(bg=SECILI if ad == kod else YAN_MENU, fg=VURGU if ad == kod else METIN,
+                            font=("Segoe UI", 10, "bold" if ad == kod else "normal"))
+        for panel in (ana, akademik_arama, graf_sayfasi, rehber, sorgu_sayfasi, danisman):
+            panel.pack_forget()
+        if kod == "ana":
+            ana.pack(fill="x")
+        elif kod == "arama":
+            akademik_arama.pack(fill="x")
+        elif kod == "danisman":
+            danisman.pack(fill="x")
+        elif kod == "rehber":
+            rehber.pack(fill="x")
+        elif kod == "graflar":
+            graf_sayfasi.pack(fill="x")
+            if graf_kartlarini_goster is not None:
+                graf_kartlarini_goster()
+        else:
+            sorgu_sayfasi.pack(fill="x")
+            sorgu_gorunumu_sec(kod)
+        sayfa_tuvali.yview_moveto(0)
 
-    def arama_turlerini_goster(olay=None):
-        turler = GRAF_TURLERI[graf_secimi.current()]
-        tur_secimi.configure(values=[TUR_ADLARI[tur] for tur in turler])
-        tur_secimi.current(0)
+    def sayfanin_ustune_git():
+        sayfa_tuvali.yview_moveto(0)
 
-    def aramayi_goster(olay=None):
-        graf_no = graf_secimi.current()
-        tur = etiket_turleri[tur_secimi.get()]
-        alan = alan_secimi.get() if alan_secimi.current() > 0 else ""
-        try:
-            satirlar = graf_aramasi(oturum, graf_no, tur, arama_girisi.get().strip(), alan)
-            sonucu_yaz("\n".join(satirlar))
-        except ValueError as hata:
-            sonucu_yaz(str(hata))
+    def aramadan_grafa_git(graf_no, tur, ad):
+        sayfayi_ac("graflar")
+        grafi_incele(graf_no, tur, ad)
 
-    def alt_grafi_goster():
-        graf_no = graf_secimi.current()
-        tur = etiket_turleri[tur_secimi.get()]
-        graf = oturum["graflar"][graf_no]
-        ad = arama_girisi.get().strip()
-        if not ad and tur == "alan" and alan_secimi.current() > 0:
-            ad = alan_secimi.get()
+    sayfayi_ac("ana")
 
-        cizim_penceresi = None
-        try:
-            dugum = dugumu_bul(graf, tur, ad)
-            figur = alt_graf_ciz(graf, dugum, agirliklari_goster=graf_no != 0)
-            figur.set_figwidth(10)
-            cizim_penceresi = tk.Toplevel(pencere)
-            cizim_penceresi.title(f"Alt graf · {dugum_adi(dugum)}")
-            cizim_penceresi.geometry("1020x720")
-            # Büyük grafı sıkıştırmadan, tuvali kaydırılabilir alana yerleştir.
-            gorunum = tk.Canvas(cizim_penceresi, name="graf_gorunumu", highlightthickness=0, bg="white")
-            dikey = ttk.Scrollbar(cizim_penceresi, orient="vertical", command=gorunum.yview)
-            yatay = ttk.Scrollbar(cizim_penceresi, orient="horizontal", command=gorunum.xview)
-            gorunum.configure(yscrollcommand=dikey.set, xscrollcommand=yatay.set)
-            dikey.pack(side="right", fill="y")
-            yatay.pack(side="bottom", fill="x")
-            gorunum.pack(fill="both", expand=True)
-            tuval = FigureCanvasTkAgg(figur, master=gorunum)
-            tuval.draw()
-            cizim = tuval.get_tk_widget()
-            gorunum.create_window(0, 0, window=cizim, anchor="nw")
-            gorunum.configure(scrollregion=gorunum.bbox("all"))
-            cizim_penceresi.update_idletasks()
-            yukseklik = cizim.winfo_height()
-            fark = yukseklik - gorunum.winfo_height()
-            if fark > 0:
-                gorunum.yview_moveto(fark / (2 * yukseklik))
-        except (tk.TclError, ValueError, RuntimeError) as hata:
-            if cizim_penceresi is not None:
-                cizim_penceresi.destroy()
-            sonucu_yaz(f"Alt graf çizilemedi: {hata}")
-
-    calistir = ttk.Button(form, name="calistir", text="Sorguyu çalıştır", command=sorguyu_goster)
-    calistir.grid(row=0, column=2, padx=(8, 0))
-    ara = ttk.Button(arama, name="ara", text="Ara", command=aramayi_goster)
-    ara.pack(side="left", padx=(8, 0))
-    alt_graf = ttk.Button(dugmeler, name="alt_graf", text="Alt grafı çiz", command=alt_grafi_goster)
-    alt_graf.pack(side="left")
-    etiket_turleri = {etiket: tur for tur, etiket in TUR_ADLARI.items()}
-    graf_secimi.bind("<<ComboboxSelected>>", arama_turlerini_goster)
-    sorgu_secimi.bind("<<ComboboxSelected>>", sorgu_girislerini_goster)
-    arama_turlerini_goster()
-    sorgu_girislerini_goster()
-
+    oturum = None
     try:
         oturum = oturumu_yukle(dosya_yolu)
         alanlar = sorted(oturum["graflar"][2].dugumler("alan"))
-        alan_secimi.configure(values=["Tüm alanlar"] + alanlar)
-        alan_secimi.current(0)
-        arama_girisi.bind("<Return>", aramayi_goster)
-        uyari = eksik_veri_raporu(oturum["veri"])
-        if uyari:
-            sonucu_yaz(uyari)
-        return
+        graf_kartlarini_goster, grafi_incele = graf_ekranini_kur(graf_sayfasi, oturum, sayfanin_ustune_git)
+        akademik_aramayi_kur(akademik_arama, oturum, aramadan_grafa_git)
+        danisman_ekranini_kur(danisman, oturum, aramadan_grafa_git)
+        ilk_uyari = eksik_veri_raporu(oturum["veri"])
+        degerler = (len(oturum["veri"]), len(oturum["universiteler"]), len(alanlar), len(oturum["graflar"]))
+        for etiket_bileseni, deger in zip(sayilar, degerler):
+            etiket_bileseni.configure(text=str(deger))
+        veri_durumu.configure(text="Veri seti hazır")
+        durum_noktasi.itemconfigure("nokta", fill=HAZIR)
     except FileNotFoundError:
-        sonucu_yaz(f"Veri dosyası bulunamadı: {dosya_yolu}")
+        ilk_uyari = f"Veri dosyası bulunamadı: {dosya_yolu}"
     except (OSError, ValueError) as hata:
-        sonucu_yaz(f"Veri dosyası okunamadı: {dosya_yolu}\n{hata}")
+        ilk_uyari = f"Veri dosyası okunamadı: {dosya_yolu}\n{hata}"
+    if veri_durumu["text"] != "Veri seti hazır":
+        veri_durumu.configure(text="Veri yüklenemedi")
+        durum_noktasi.itemconfigure("nokta", fill=HATA)
+        etiket(graf_sayfasi, ilk_uyari, renk=HATA, wraplength=420).pack(anchor="w")
+        etiket(danisman, "Danışman önerileri için veri setini yükleyin.", renk=HATA).pack(anchor="w")
+        etiket(akademik_arama, "Aramak için veri setini yükleyin.", renk=HATA).pack(anchor="w")
+    if ilk_uyari:
+        ana_uyari.configure(text=ilk_uyari)
+        ana_uyari.pack(fill="x", before=ana.winfo_children()[0], pady=(0, 12))
 
-    calistir.state(["disabled"])
-    ara.state(["disabled"])
-    alt_graf.state(["disabled"])
-
+    sorgu_gorunumu_sec = sorgu_ekranini_kur(sorgu_sayfasi, oturum, ilk_uyari)
 
 def arayuzu_baslat(dosya_yolu=VARSAYILAN_VERI):
     try:

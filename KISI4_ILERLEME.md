@@ -74,3 +74,55 @@ Bu dosya Kişi 4'ün sorumluluğundaki geliştirmeleri ve test sonuçlarını a�
 - **Çizim ve bonuslar** · Genel graf PNG'si, dereceye göre boyutlandırma, dört alt graf ve topluluk tespiti doğrulandı. Gerçek Chrome motorunda Pyvis düğüm seçimi, sürükleme ve iki yönlü yakınlaştırma geçti. Tkinter ana ekranı, üniversite araması ve akademisyen alt grafı görüntülendi.
 - **Kalan ekip işi** · Arif'in alan hiyerarşisi bonusu depoda bulunmadı. Zorunlu teslim koşullarını etkilemiyor.
 - **Yapay zekâ katkısı** · Codex kalıcı entegrasyon testlerini yazdı, iki doğrulanmış sorunu düzeltti ve teslim kontrollerini gerçekleştirdi.
+
+## Aşama 7.2 — Koyu tema ve ana sayfa
+
+- **Durum** · Koyu tema, ana sayfa ve yedi bölümlü sol menü görsel ve teknik olarak kabul edildi.
+- **Git** · `kisi4-arayuz-revizyonu` dalı `main` üzerindeki `90c1f9e1c4f6a4831d18ce12b3d9b49d2e3c3601` commit'inden açıldı. Aşama commit'i için `git log -1 -- arayuz_duzeni.py`.
+- **Teknik kararlar** · Ana sayfa istatistikleri bir kez yüklenen oturumdan hesaplanır. Yeni menü mevcut arama, sorgu, danışman ve alt graf işlevlerini açar. Kullanım Rehberi bu aşamada temel gezinmeyi anlatır. Küçük pencerede ana içerik kaydırılabilir.
+- **Testler** · Mevcut 20 testin doğrulamaları korundu ve bir gezinme testi eklendi. `python -m unittest discover -v` ile 21/21 geçti. Gerçek Tkinter ana sayfası 980×810 ve 740×500 boyutlarında yakalanıp incelendi.
+- **Yapay zekâ katkısı** · Codex pencere düzenini hazırladı, mevcut ekranları yeni menüye bağladı ve regresyon denetimlerini çalıştırdı.
+
+## Aşama 7.3 — Akademik Arama
+
+- **Durum** · Akademik Arama ekranı görsel ve teknik olarak kabul edildi.
+- **Git** · `kisi4-arayuz-revizyonu` dalında onaylanan `f74df11aa70e94698fd1871d5fbb84970a123b6b` üzerine çalışıldı. Aşama commit'i için `git log -1 -- arayuz_arama.py`.
+- **Teknik kararlar** · Üç kayıt türü hazır oturumdan aranır. Kısmi isim ve çalışma alanı filtresi birlikte çalışır. Öneriler klavye ve fareyle seçilir. Sonuç kartları mevcut sorguları kullanır ve seçilen kaydın grafına geçiş sağlar. Benzerlikler sayısal skora göre sıralanır ve ondalık ile yüzde biçiminde gösterilir.
+- **Testler** · Önceki 21 testin kapsamı korundu. İki yeni Tkinter testinde öneri seçimi, Enter, filtre, temizleme, sonuç kartları, grafa geçiş ve küçük pencere kaydırması doğrulandı. `python -m unittest discover -v` ile 23/23 geçti. Altı gerçek pencere görüntüsü alındı.
+- **Yapay zekâ katkısı** · Codex arama ekranını, kalıcı testleri ve ekran görüntülerini hazırladı.
+
+## Aşama 7.4 — Sorgular ve Benzerlik Sonuçları
+
+- **Durum** · On sorgunun arayüzü ve Benzerlik Sonuçları ekranı görsel ve teknik olarak kabul edildi.
+- **Git** · `kisi4-arayuz-revizyonu` dalında `a23fc46fa6bea389230a6b2942acd1d34bd8e8a7` üzerine çalışıldı. Aşama commit'i için `git log -1 -- arayuz_sorgu.py`.
+- **Teknik kararlar** · Dinamik formlar gerçek ad önerileri sunar. Tablolar mevcut sorguların ham sonuçlarından beslenir. Jaccard varsayılan olarak sayısal skora göre azalan sıralanır ve ondalık ile yüzde biçiminde gösterilir. Akademik Arama benzerlik tablosu aynı bileşeni kullanır.
+- **Testler** · Önceki 23 testin doğrulama kapsamı korundu. Tam sonuçlar ve kaydırma, ham skor sıralaması ve eşitlikler, hatalı giriş ve alansız üniversite için dört kalıcı test eklendi. `python -m unittest discover -v` ile 27/27 geçti. Dokuz gerçek Tkinter görüntüsü 980×810 ve 740×500 boyutlarında alındı.
+- **Yapay zekâ katkısı** · Codex sorgu ekranlarını ve testleri hazırladı, ekran görüntülerini aldı.
+- **Sonraki adım** · Görsel ve teknik onaydan sonra Aşama 7.5.
+
+## Aşama 7.5 — Graf İnceleme ve Görselleştirme
+
+- **Durum** · Dört grafın kartları, bağlantı tabloları ve koyu alt graf pencereleri görsel ve teknik olarak kabul edildi.
+- **Git** · `kisi4-arayuz-revizyonu` dalında onaylanan `93b05e33886e462662e6bdb01f039617a8583d00` üzerine çalışıldı.
+- **Teknik kararlar** · Graf kartları sayıları hazır oturumdan alır. İncelemede ad önerileri ve çalışma alanı filtresi merkez seçimine yardım eder. Akademik Arama seçilen düğümü doğrudan ilgili grafa aktarır. Jaccard skorları ve akademisyen sayıları sayısal olarak sıralanır.
+- **Çizim** · Küçük alt graflar merkez etrafında, yoğun alt graflar iki sütunda çizilir. Yakınlaştırma, iki eksenli kaydırma, sıfırlama ve tam boy PNG kaydı vardır. Yoğun çizimde komşular arası kenarların ağırlık etiketleri Kenar listesi’nde okunur. Tüm kenarlar çizimde korunur. Önceki açık çizim ve Pyvis bonusu korunur.
+- **Testler** · Önceki 27 testin kapsamı korundu, iki kalıcı Tkinter testi eklendi. `python -m unittest discover -v` ile 29/29 geçti. Machine Learning alt grafında 170 doğrudan bağlantı ve tam kenar listesinde 1.190 kenar doğrulandı. Sekiz gerçek pencere görüntüsü ve Bursa Teknik Üniversitesi için programdan kaydedilen PNG hazırlandı.
+- **Yapay zekâ katkısı** · Codex ekranları, çizim araçlarını, testleri ve ekran görüntülerini hazırladı.
+
+## Aşama 7.6 — Danışman Önerisi ve Kullanım Rehberi
+
+- **Durum** · Danışman Önerisi ve Kullanım Rehberi görsel ve teknik olarak kabul edildi.
+- **Git** · `kisi4-arayuz-revizyonu` dalında onaylanan `ec324b71a86a6cc12378a0d25f6a42ab5030b7e8` üzerine çalışıldı.
+- **Teknik kararlar** · Alan ve üniversite önerileri hazır oturumdan alınır. Seçilen alanlar tek tek kaldırılabilir. Kartlar `danisman_oner` fonksiyonunun ham skor sırasını ve sonuç kapsamını korur. Turuncu çubuklar Jaccard oranını gösterir. Her kart Akademisyen–Alan grafına açılır. Sorgu 10 mevcut Sorgular ekranında da kullanılabilir.
+- **Rehber** · Temel kavramlar, dört graf, altı ekran ve alt graf araçları kısa örneklerle açıklandı.
+- **Testler** · Önceki 29 testin kapsamı korundu ve üç Tkinter testi eklendi. `python -m unittest discover -v` ile 32/32 geçti. 980×810 ve 740×500 boyutlarında altı gerçek pencere görüntüsü alındı.
+- **Yapay zekâ katkısı** · Codex ekranları ve testleri hazırladı, gerçek pencere kontrollerini yaptı.
+- **Aşama 7.7 için not** · Yoğun alt graflarda tüm kenarlar ile yalnızca merkez bağlantıları arasında isteğe bağlı görünüm geçişi değerlendirilecek. Gerçek graf verileri ve tam alt graf görünümü korunacak. Bu seçenek Aşama 7.6'da uygulanmadı.
+
+## Aşama 7.7 — Nihai kalite kontrolü
+
+- **Durum** · Görsel ve teknik onay bekleniyor. Çalışma, `kisi4-arayuz-revizyonu` dalında kabul edilen `612bde2e1106c3cdaa955b29149fe25a86010802` üzerinden yapıldı.
+- **Graf görünümü** · Machine Learning alt grafında Tüm kenarlar görünümünde 1.190, Merkez bağlantıları görünümünde 170 çizgi doğrulandı. Kenar listesi her iki görünümde de 1.190 kenarı içerir. PNG, seçilen görünümü başlığında ve dosya bilgisinde belirtir.
+- **Düzeltmeler** · Birincil düğmeler ortak turuncu stili kullanır. Girdi düzenlenince önceki bağlantı tablosu, arama, sorgu veya danışman sonuçları gizlenir. Graf penceresi kapatılırken bekleyen çizim nedeniyle oluşan Tkinter hatası giderildi. Kullanım Rehberi ve README güncellendi.
+- **Testler** · Temiz Python 3.13.13 ortamına `requirements.txt` ile kurulum yapıldı. `pip check` ve gerçek Tkinter oturumundaki 34 kalıcı test geçti. Yedi ekran 980×810, 740×500 ve 2048×1209 boyutlarında kontrol edildi. Pyvis HTML üretimi, iki görünümün PNG kaydı ve yedi ekran görüntüsü doğrulandı.
+- **Yapay zekâ katkısı** · Codex görünüm seçimini, arayüz düzeltmelerini, regresyon testlerini ve kanıtları hazırladı.

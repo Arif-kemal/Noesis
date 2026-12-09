@@ -203,29 +203,57 @@ class EntegrasyonTesti(unittest.TestCase):
             arayuz.arayuzu_kur(pencere, CSV)
             pencere.update()
             self.assertTrue(pencere.winfo_ismapped())
+            bilesen(pencere, "nav_sorgular").invoke()
+            pencere.update()
             sorgu = bilesen(pencere, "sorgu")
-            sonuc = bilesen(pencere, "sonuc")
+            self.assertTrue(sorgu.winfo_ismapped())
+            mesaj = bilesen(pencere, "graf_mesaji")
             self.assertEqual(len(sorgu["values"]), 10)
             girdiler = {1: (HOCA, ""), 2: (HOCA, HEDEF), 3: ("3", ""),
                         5: (HOCA, ""), 6: (BTU, ""), 10: (ML, BTU)}
-            for no, beklenen in SORGU_ORNEKLERI.items():
+            tablo_ornekleri = {
+                1: (("Biomedical Technologies",),),
+                2: ((HOCA, "0"), ("Image Processing", "1"), (HEDEF, "2")),
+                3: (("Cem Ersoy", "11"),),
+                4: (("En büyük bileşendeki akademisyenler", "201"),),
+                5: (("Habil Kalkan", "0,2857"),),
+                6: (("Machine Learning", "4"),),
+                7: (("Shanghai Jiao Tong University / University of Science and Technology of China", "0,2292"),),
+                8: (("Cem Ersoy / Ertan Onur", "0,5833"),),
+                9: (("3D Generative Models", "1", "University College London"),),
+                10: (("Erdem Yavuz", "0,2000", "%20", BTU, ML),),
+            }
+            for no, beklenenler in tablo_ornekleri.items():
                 with self.subTest(sorgu=no):
                     sec(sorgu, no - 1)
                     ad, ikinci = girdiler.get(no, ("", ""))
                     yaz(bilesen(pencere, "ad"), ad)
                     yaz(bilesen(pencere, "ikinci"), ikinci)
                     bilesen(pencere, "calistir").invoke()
-                    metin = sonuc.get("1.0", "end")
-                    self.assertIn(beklenen, metin)
+                    tablo = bilesen(pencere, "sorgu_tablosu")
+                    satirlar = [tuple(map(str, tablo.item(satir, "values")[1:])) for satir in tablo.get_children()]
+                    for beklenen in beklenenler:
+                        self.assertTrue(any(all(deger in satir for deger in beklenen) for satir in satirlar))
+                    if no == 2:
+                        self.assertEqual(satirlar, list(beklenenler))
                     if no == 10:
-                        self.assertTrue(all(BTU in satir for satir in metin.splitlines() if satir))
+                        self.assertTrue(all(BTU in satir for satir in satirlar))
 
-            for no, ad, beklenen in ((0, HOCA, "Alan:"), (1, self.az_komsulu, "benzerlik"),
-                                     (2, ML, "akademisyen"), (3, BTU, "38 doğrudan bağlantı")):
+            bilesen(pencere, "nav_graflar").invoke()
+            pencere.update()
+            bilesen(pencere, "grafi_kesfet_0").invoke()
+            pencere.update()
+            self.assertTrue(bilesen(pencere, "ara").winfo_ismapped())
+            for no, ad, sutun in ((0, HOCA, "Düğüm türü"), (1, self.az_komsulu, "Jaccard"),
+                                  (2, ML, "Akademisyen sayısı"), (3, BTU, "Akademisyen sayısı")):
                 sec(bilesen(pencere, "graf"), no)
-                yaz(bilesen(pencere, "arama"), ad)
+                yaz(bilesen(pencere, "graf_arama"), ad)
                 bilesen(pencere, "ara").invoke()
-                self.assertIn(beklenen, sonuc.get("1.0", "end"))
+                tablo = bilesen(pencere, "graf_tablosu")
+                self.assertIn(sutun, [tablo.heading(kolon)["text"].removesuffix(" ↓") for kolon in tablo["columns"]])
+                self.assertTrue(tablo.get_children())
+                if no == 3:
+                    self.assertIn("38 doğrudan bağlantı", mesaj["text"])
                 bilesen(pencere, "alt_graf").invoke()
                 pencere.update()
                 alt = next(w for w in pencere.winfo_children() if isinstance(w, tk.Toplevel))
@@ -243,12 +271,12 @@ class EntegrasyonTesti(unittest.TestCase):
                 alt.destroy()
             alan = bilesen(pencere, "alan")
             alan.current(list(alan["values"]).index(ML))
-            yaz(bilesen(pencere, "arama"), "Cambridge")
+            yaz(bilesen(pencere, "graf_arama"), "Cambridge")
             bilesen(pencere, "ara").invoke()
-            self.assertIn("University of Cambridge", sonuc.get("1.0", "end"))
-            yaz(bilesen(pencere, "arama"), "Olmayan")
+            self.assertIn("University of Cambridge", mesaj["text"])
+            yaz(bilesen(pencere, "graf_arama"), "Olmayan")
             bilesen(pencere, "ara").invoke()
-            self.assertIn("Eşleşen düğüm bulunamadı", sonuc.get("1.0", "end"))
+            self.assertIn("Eşleşen düğüm bulunamadı", mesaj["text"])
             bilesen(pencere, "cikis").invoke()
             with self.assertRaises(tk.TclError):
                 pencere.winfo_exists()
@@ -270,10 +298,54 @@ class EntegrasyonTesti(unittest.TestCase):
                     self.skipTest(f"Tk penceresi açılamadı: {hata}")
                 try:
                     arayuz.arayuzu_kur(pencere, yol)
-                    self.assertIn(beklenen, bilesen(pencere, "sonuc").get("1.0", "end"))
+                    self.assertIn(beklenen, bilesen(pencere, "ana_uyari")["text"])
                     self.assertEqual(bilesen(pencere, "calistir").instate(["disabled"]), icerik is None)
+                    durum = bilesen(pencere, "veri_durumu")
+                    self.assertEqual(durum["text"], "Veri yüklenemedi" if icerik is None else "Veri seti hazır")
                 finally:
                     pencere.destroy()
+
+    def test_tk_ana_sayfa_ve_gezinme(self):
+        try:
+            pencere = tk.Tk()
+        except tk.TclError as hata:
+            self.skipTest(f"Tk penceresi açılamadı: {hata}")
+        try:
+            with patch.object(arayuz, "oturumu_yukle", wraps=arayuz.oturumu_yukle) as yukle:
+                arayuz.arayuzu_kur(pencere, JSON)
+                pencere.update()
+                self.assertEqual([bilesen(pencere, f"istatistik_{i}")["text"] for i in range(4)],
+                                 ["202", "43", "835", "4"])
+                self.assertEqual(bilesen(pencere, "veri_durumu")["text"], "Veri seti hazır")
+                for sayfa, baslik in (("arama", "Akademik Arama"), ("graflar", "Graf Yapıları"),
+                                      ("sorgular", "Akademik Sorgular"), ("benzerlik", "Benzerlik Sonuçları"),
+                                      ("danisman", "Danışman Önerisi"), ("rehber", "Kullanım Rehberi"),
+                                      ("ana", "Akademik araştırmaları keşfet")):
+                    with self.subTest(sayfa=sayfa):
+                        dugme = bilesen(pencere, f"nav_{sayfa}")
+                        dugme.invoke()
+                        self.assertEqual(dugme["fg"], "#ffa116")
+                        self.assertEqual(bilesen(pencere, "sayfa_basligi")["text"], baslik)
+                        if sayfa == "benzerlik":
+                            self.assertTrue(bilesen(pencere, "sorgu").get().startswith("7."))
+                        if sayfa == "danisman":
+                            pencere.update()
+                            self.assertTrue(bilesen(pencere, "danisman_bul").winfo_ismapped())
+                pencere.geometry("740x500")
+                pencere.update()
+                cikis = bilesen(pencere, "cikis")
+                self.assertTrue(cikis.winfo_ismapped())
+                self.assertGreaterEqual(cikis.winfo_height(), cikis.winfo_reqheight())
+                alan = bilesen(pencere, "sayfa_tuvali")
+                alan.yview_moveto(1)
+                self.assertGreater(alan.yview()[0], 0)
+                self.assertAlmostEqual(alan.yview()[1], 1.0)
+                bilesen(pencere, "hizli_arama").invoke()
+                pencere.update()
+                self.assertTrue(bilesen(pencere, "arama_calistir").winfo_ismapped())
+                yukle.assert_called_once_with(JSON)
+        finally:
+            pencere.destroy()
 
 
 def ikinci_deger(cift):
