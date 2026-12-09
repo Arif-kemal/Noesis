@@ -1,4 +1,4 @@
-"""Danışman seçimini ve rehber gezinmesini gerçek Tkinter penceresinde sınar."""
+"""Kişi 4 sorumluluğu: Danışman seçimini ve rehber gezinmesini gerçek Tkinter penceresinde sınar."""
 
 import tkinter as tk
 import unittest
@@ -80,6 +80,7 @@ class DanismanArayuzuTesti(unittest.TestCase):
             self.assertEqual(self.b(f"danisman_kurum_{sira}")["text"], kurum)
             self.assertEqual(self.b(f"danisman_skor_{sira}")["text"], f"{-skor:.4f}".replace(".", ","))
         universite = self.gir("danisman_universite", "Bursa Tek")
+        self.assertFalse(self.b("danisman_sonuc_sayisi").winfo_ismapped())
         self.assertIn(BTU, self.b("danisman_universite_onerileri").get(0, "end"))
         self.b("danisman_bul").invoke()
         self.assertEqual(universite.get(), BTU)

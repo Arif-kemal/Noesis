@@ -111,10 +111,18 @@ Bu dosya Kişi 4'ün sorumluluğundaki geliştirmeleri ve test sonuçlarını a�
 
 ## Aşama 7.6 — Danışman Önerisi ve Kullanım Rehberi
 
-- **Durum** · Danışman Önerisi ve Kullanım Rehberi hazır. Görsel ve teknik onay bekleniyor.
+- **Durum** · Danışman Önerisi ve Kullanım Rehberi görsel ve teknik olarak kabul edildi.
 - **Git** · `kisi4-arayuz-revizyonu` dalında onaylanan `ec324b71a86a6cc12378a0d25f6a42ab5030b7e8` üzerine çalışıldı.
 - **Teknik kararlar** · Alan ve üniversite önerileri hazır oturumdan alınır. Seçilen alanlar tek tek kaldırılabilir. Kartlar `danisman_oner` fonksiyonunun ham skor sırasını ve sonuç kapsamını korur. Turuncu çubuklar Jaccard oranını gösterir. Her kart Akademisyen–Alan grafına açılır. Sorgu 10 mevcut Sorgular ekranında da kullanılabilir.
 - **Rehber** · Temel kavramlar, dört graf, altı ekran ve alt graf araçları kısa örneklerle açıklandı.
 - **Testler** · Önceki 29 testin kapsamı korundu ve üç Tkinter testi eklendi. `python -m unittest discover -v` ile 32/32 geçti. 980×810 ve 740×500 boyutlarında altı gerçek pencere görüntüsü alındı.
 - **Yapay zekâ katkısı** · Codex ekranları ve testleri hazırladı, gerçek pencere kontrollerini yaptı.
 - **Aşama 7.7 için not** · Yoğun alt graflarda tüm kenarlar ile yalnızca merkez bağlantıları arasında isteğe bağlı görünüm geçişi değerlendirilecek. Gerçek graf verileri ve tam alt graf görünümü korunacak. Bu seçenek Aşama 7.6'da uygulanmadı.
+
+## Aşama 7.7 — Nihai kalite kontrolü
+
+- **Durum** · Görsel ve teknik onay bekleniyor. Çalışma, `kisi4-arayuz-revizyonu` dalında kabul edilen `612bde2e1106c3cdaa955b29149fe25a86010802` üzerinden yapıldı.
+- **Graf görünümü** · Machine Learning alt grafında Tüm kenarlar görünümünde 1.190, Merkez bağlantıları görünümünde 170 çizgi doğrulandı. Kenar listesi her iki görünümde de 1.190 kenarı içerir. PNG, seçilen görünümü başlığında ve dosya bilgisinde belirtir.
+- **Düzeltmeler** · Birincil düğmeler ortak turuncu stili kullanır. Girdi düzenlenince önceki bağlantı tablosu, arama, sorgu veya danışman sonuçları gizlenir. Graf penceresi kapatılırken bekleyen çizim nedeniyle oluşan Tkinter hatası giderildi. Kullanım Rehberi ve README güncellendi.
+- **Testler** · Temiz Python 3.13.13 ortamına `requirements.txt` ile kurulum yapıldı. `pip check` ve gerçek Tkinter oturumundaki 34 kalıcı test geçti. Yedi ekran 980×810, 740×500 ve 2048×1209 boyutlarında kontrol edildi. Pyvis HTML üretimi, iki görünümün PNG kaydı ve yedi ekran görüntüsü doğrulandı.
+- **Yapay zekâ katkısı** · Codex görünüm seçimini, arayüz düzeltmelerini, regresyon testlerini ve kanıtları hazırladı.

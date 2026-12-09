@@ -1,4 +1,4 @@
-"""Akademik aramayı gerçek veri ve Tkinter olaylarıyla denetler."""
+"""Kişi 4 sorumluluğu: Akademik aramayı gerçek veri ve Tkinter olaylarıyla denetler."""
 
 import tkinter as tk
 import unittest
@@ -68,6 +68,9 @@ class AkademikAramaTesti(unittest.TestCase):
         self.assertIn("Üniversiteler", self.metinler())
         filtre = self.b("arama_alan_filtresi")
         filtre.set("Machine Learning")
+        self.pencere.update()
+        self.assertEqual(self.b("arama_sayisi")["text"], "")
+        self.assertFalse(self.b("arama_ayrinti").winfo_ismapped())
         self.b("arama_calistir").invoke()
         self.assertIn("Eşleşen kayıt bulunamadı", self.b("arama_mesaji")["text"])
         self.b("arama_temizle").invoke()

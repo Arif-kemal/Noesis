@@ -80,7 +80,9 @@ def graf_ekranini_kur(sayfa, oturum, sayfanin_ustune_git):
     etiket(secenekler, "Çalışma alanı filtresi", KART, IKINCIL, kalin=True).grid(row=0, column=1, sticky="w")
     tur_secimi = ttk.Combobox(secenekler, name="tur", width=12, state="readonly")
     tur_secimi.grid(row=1, column=0, sticky="ew", padx=(0, 8))
-    filtre = ttk.Combobox(secenekler, name="alan", width=12, values=[TUM_ALANLAR] + alanlar)
+    filtre_metni = tk.StringVar(secenekler)
+    filtre = ttk.Combobox(secenekler, name="alan", width=12, textvariable=filtre_metni,
+                          values=[TUM_ALANLAR] + alanlar)
     filtre.current(0)
     filtre.grid(row=1, column=1, sticky="ew")
 
@@ -90,7 +92,7 @@ def graf_ekranini_kur(sayfa, oturum, sayfanin_ustune_git):
 
     def adaylari_ele(adlar):
         try:
-            alan = alan_filtresini_bul(alanlar, filtre.get().strip())
+            alan = alan_filtresini_bul(alanlar, filtre_metni.get().strip())
         except ValueError:
             return []
         return kayitlari_ara(oturum, adlar, turu_al(), "", alan)
@@ -99,9 +101,15 @@ def graf_ekranini_kur(sayfa, oturum, sayfanin_ustune_git):
         ara()
         return "break"
 
+    def merkez_adayi_degisti():
+        sonucu_temizle()
+        mesaj_yaz("Bağlantıları görmek için bir düğüm seçin.")
+
     girdi_koku = tk.Frame(govde, bg=KART)
     girdi_koku.pack(fill="x")
-    _, giris, girisi_ayarla, onerileri_gizle = onerili_girdi(girdi_koku, "graf_arama", enter_ile_ara, adaylari_ele)
+    _, giris, girisi_ayarla, onerileri_gizle = onerili_girdi(
+        girdi_koku, "graf_arama", enter_ile_ara, adaylari_ele, degisince=merkez_adayi_degisti,
+    )
     dugmeler = tk.Frame(govde, bg=KART)
     dugmeler.pack(fill="x")
     bilgi = jaccard_bilgisi(inceleme)
@@ -146,7 +154,7 @@ def graf_ekranini_kur(sayfa, oturum, sayfanin_ustune_git):
         graf = graflar[graf_secimi.current()]
         tur = turu_al()
         try:
-            alan = alan_filtresini_bul(alanlar, filtre.get().strip())
+            alan = alan_filtresini_bul(alanlar, filtre_metni.get().strip())
             aranan = giris.get().strip()
             if not aranan and not alan:
                 raise ValueError("Bir düğüm adı yazın veya çalışma alanı filtresi seçin.")
@@ -222,13 +230,18 @@ def graf_ekranini_kur(sayfa, oturum, sayfanin_ustune_git):
             ara()
         sayfanin_ustune_git()
 
-    def filtre_degisti(olay):
-        if merkez is not None:
+    def filtre_yazildi(*_):
+        onerileri_gizle()
+        merkez_adayi_degisti()
+
+    def filtre_secildi(olay):
+        if giris.get().strip() or filtre.current() > 0:
             ara()
 
     graf_secimi.bind("<<ComboboxSelected>>", graf_degisti)
     tur_secimi.bind("<<ComboboxSelected>>", dugum_turu_degisti)
-    filtre.bind("<<ComboboxSelected>>", filtre_degisti)
+    filtre_metni.trace_add("write", filtre_yazildi)
+    filtre.bind("<<ComboboxSelected>>", filtre_secildi)
     filtre.bind("<Return>", enter_ile_ara)
     aday_listesi.bind("<Return>", aday_sec)
     aday_listesi.bind("<Double-Button-1>", aday_sec)

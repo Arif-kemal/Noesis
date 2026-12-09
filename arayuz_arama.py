@@ -186,7 +186,9 @@ def akademik_aramayi_kur(sayfa, oturum, grafi_ac):
     oneri_cercevesi, oneriler = liste_kur(govde, "arama_onerileri", 4)
     filtre_etiketi = etiket(govde, "Çalışma alanı filtresi", KART, IKINCIL, kalin=True)
     filtre_etiketi.pack(anchor="w", pady=(2, 5))
-    alan_filtresi = ttk.Combobox(govde, name="arama_alan_filtresi", values=[TUM_ALANLAR] + alanlar)
+    filtre_metni = tk.StringVar(govde)
+    alan_filtresi = ttk.Combobox(govde, name="arama_alan_filtresi", textvariable=filtre_metni,
+                                values=[TUM_ALANLAR] + alanlar)
     alan_filtresi.current(0)
     alan_filtresi.pack(fill="x")
     alt = tk.Frame(govde, bg=KART)
@@ -208,6 +210,7 @@ def akademik_aramayi_kur(sayfa, oturum, grafi_ac):
     def sonucu_gizle():
         sayi.configure(text="")
         liste_cercevesi.pack_forget()
+        liste.selection_clear(0, "end")
         kart.pack_forget()
         mesaj.pack(fill="x", pady=(0, 6))
 
@@ -228,7 +231,7 @@ def akademik_aramayi_kur(sayfa, oturum, grafi_ac):
         tur = TURLER[tur_secimi.current()]
         girilen = ad.get().strip()
         try:
-            filtre = alan_filtresini_bul(alanlar, alan_filtresi.get().strip())
+            filtre = alan_filtresini_bul(alanlar, filtre_metni.get().strip())
         except ValueError as hata:
             mesaj.configure(text=str(hata))
             return "break"
@@ -259,7 +262,7 @@ def akademik_aramayi_kur(sayfa, oturum, grafi_ac):
         if not girilen:
             return
         try:
-            filtre = alan_filtresini_bul(alanlar, alan_filtresi.get().strip())
+            filtre = alan_filtresini_bul(alanlar, filtre_metni.get().strip())
         except ValueError:
             return
         tur = TURLER[tur_secimi.current()]
@@ -298,14 +301,13 @@ def akademik_aramayi_kur(sayfa, oturum, grafi_ac):
     def filtreyi_daralt(olay):
         if olay.keysym in ("Return", "Escape", "Up", "Down", "Tab"):
             return
-        girilen = alan_filtresi.get().strip()
+        girilen = filtre_metni.get().strip()
         if not girilen or girilen == TUM_ALANLAR:
             eslesenler = alanlar
         else:
             anahtar = ad_anahtari(girilen, "alan")
             eslesenler = [alan for alan in alanlar if anahtar in ad_anahtari(alan, "alan")]
         alan_filtresi.configure(values=[TUM_ALANLAR] + eslesenler)
-        onerileri_guncelle()
 
     def temizle():
         alan_filtresi.configure(values=[TUM_ALANLAR] + alanlar)
@@ -315,14 +317,14 @@ def akademik_aramayi_kur(sayfa, oturum, grafi_ac):
         mesaj.configure(text=ARAMA_IPUCU)
         giris.focus_set()
 
-    def arama_secimi_degisti(olay):
+    def arama_secimi_degisti(*_):
         sonucu_gizle()
         mesaj.configure(text=ARAMA_IPUCU)
         onerileri_guncelle()
 
-    ad.trace_add("write", onerileri_guncelle)
+    ad.trace_add("write", arama_secimi_degisti)
+    filtre_metni.trace_add("write", arama_secimi_degisti)
     tur_secimi.bind("<<ComboboxSelected>>", arama_secimi_degisti)
-    alan_filtresi.bind("<<ComboboxSelected>>", arama_secimi_degisti)
     alan_filtresi.bind("<KeyRelease>", filtreyi_daralt)
     alan_filtresi.bind("<Return>", ara)
     giris.bind("<Return>", ara)

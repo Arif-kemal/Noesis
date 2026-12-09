@@ -187,22 +187,23 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
         mesaj_yaz("")
         alan_girisi.focus_set()
 
+    def girdi_degisti():
+        sonuc.pack_forget()
+        mesaj_yaz("")
+
     _, alan_girisi, alan_adlarini_ayarla, _ = onerili_girdi(
-        alan_formu, "danisman_alan", alan_enter, secilince=alani_ekle,
+        alan_formu, "danisman_alan", alan_enter, secilince=alani_ekle, degisince=girdi_degisti,
     )
     alan_adlarini_ayarla("İlgi alanlarınız · Çalışma alanı ara", alanlar, "alan")
     _, universite_girisi, universiteleri_ayarla, universite_onerilerini_gizle = onerili_girdi(
-        universite_formu, "danisman_universite", onerileri_goster,
+        universite_formu, "danisman_universite", onerileri_goster, degisince=girdi_degisti,
     )
     universiteleri_ayarla("Üniversite tercihi · İsteğe bağlı", universiteler, "universite")
     kart_metni(govde, "Üniversite boş bırakılırsa tüm üniversiteler değerlendirilir.", IKINCIL, 10)
     etiketler.bind("<Configure>", etiketleri_yerlestir)
     etiketleri_yenile()
 
-    ttk.Style(sayfa).configure("Danisman.TButton", background=VURGU, foreground=KART,
-                              bordercolor=VURGU, lightcolor=VURGU, darkcolor=VURGU, padding=9)
-    ttk.Style(sayfa).map("Danisman.TButton", background=[("active", "#ffb347")], foreground=[("active", KART)])
-    ttk.Button(govde, text="Uygun danışmanları bul", name="danisman_bul", style="Danisman.TButton",
+    ttk.Button(govde, text="Uygun danışmanları bul", name="danisman_bul", style="Birincil.TButton",
                command=onerileri_goster).pack(fill="x")
     ttk.Button(govde, text="Tüm seçimleri temizle", name="danisman_temizle",
                command=temizle).pack(anchor="e", pady=(5, 0))

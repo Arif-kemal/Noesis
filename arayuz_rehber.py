@@ -36,7 +36,8 @@ def rehberi_kur(sayfa):
             ("Benzerlik Sonuçları", "Bir analiz seçin. Örneğin üniversite çiftlerini Jaccard skoruna göre karşılaştırın."),
             ("Danışman Önerisi", "İlgi alanlarınızı önerilerden seçin. İsterseniz üniversite ekleyip Uygun danışmanları bul’a basın."),
             ("Graf araçları", "Alt grafı çiz’e basın. Yakınlaştır ve Uzaklaştır ile ölçeği değiştirin. İki kaydırma çubuğuyla grafı dolaşın. "
-             "Sıfırla ilk görünümü, Kenar listesi tüm kenarları ve ağırlıkları açar. PNG kaydet ile tam çizimi diske yazın."),
+             "Sıfırla ilk ölçeği geri getirir. Tüm kenarlar tam alt grafı, Merkez bağlantıları merkezin doğrudan kenarlarını "
+             "gösterir. Kenar listesinde her iki görünümde de bütün kenarlar bulunur. PNG kaydet, seçili görünümü kaydeder."),
         )),
     )
     for bolum, kartlar in bolumler:

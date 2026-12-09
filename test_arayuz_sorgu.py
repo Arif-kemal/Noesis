@@ -1,4 +1,4 @@
-"""Tkinter sorgu formlarını, tam sonuçları ve sayısal sıralamayı denetler."""
+"""Kişi 4 sorumluluğu: Tkinter sorgu formlarını, tam sonuçları ve sayısal sıralamayı denetler."""
 
 import tkinter as tk
 import unittest
@@ -66,6 +66,12 @@ class SorguArayuzuTesti(unittest.TestCase):
         self.b("calistir").invoke()
         self.pencere.update()
         self.assertTrue(self.b("sorgu_tablosu").winfo_ismapped())
+        yaz(self.b("ad"), "3")
+        self.pencere.update()
+        self.assertFalse(self.b("sorgu_tablosu").winfo_ismapped())
+        self.b("calistir").invoke()
+        self.pencere.update()
+        self.assertEqual(len(self.b("sorgu_tablosu").get_children()), 3)
         sec(self.b("sorgu_turu"), 0)
         self.pencere.update()
         self.assertFalse(self.b("sorgu_tablosu").winfo_ismapped())

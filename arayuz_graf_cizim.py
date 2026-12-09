@@ -7,17 +7,22 @@ from tkinter import filedialog, ttk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 from akademisyen_alan import dugum_adi
-from alt_graf import KOYU_TUR_RENKLERI, alt_graf_ciz
-from arayuz_duzeni import ARKA_PLAN, HATA, HAZIR, IKINCIL, KART, KENARLIK, METIN, VURGU, etiket
+from alt_graf import KOMSU_KENAR_ISARETI, KOYU_TUR_RENKLERI, alt_graf_ciz
+from arayuz_duzeni import ARKA_PLAN, HATA, HAZIR, IKINCIL, KART, KENARLIK, METIN, SECILI, VURGU, etiket
 from arayuz_tablo import satira_sigdir, sonuc_tablosu
 
 
 def alt_graf_penceresi_ac(pencere, graf, merkez, graf_no, graf_adi, anlam):
     figur = alt_graf_ciz(graf, merkez, agirliklari_goster=graf_no != 0, koyu=True)
     figur.set_figwidth(9.3)
-    figur_gostergesi = figur.axes[0].get_legend()
+    eksen = figur.axes[0]
+    figur_gostergesi = eksen.get_legend()
+    komsu_cizimleri = [oge for oge in eksen.get_children() if oge.get_gid() == KOMSU_KENAR_ISARETI]
     figur_gostergesi.set_visible(False)
     ad = dugum_adi(merkez)
+    komsular = set(graf.komsular(merkez))
+    dugumler = komsular | {merkez}
+    kenarlar = [(a, b, w) for a, b, w in graf.kenarlar() if a in dugumler and b in dugumler]
     ust = tk.Toplevel(pencere, bg=ARKA_PLAN)
     ust.title(f"Alt graf · {ad}")
     ust.geometry("980x810")
@@ -35,6 +40,10 @@ def alt_graf_penceresi_ac(pencere, graf, merkez, graf_no, graf_adi, anlam):
     merkez_etiketi = etiket(bilgi, f"{ad} · Alt graf", renk=IKINCIL, justify="left")
     merkez_etiketi.pack(fill="x")
     satira_sigdir(merkez_etiketi)
+    gorunum_secimi = tk.Frame(bilgi, bg=ARKA_PLAN)
+    gorunum_secimi.pack(fill="x", pady=(5, 0))
+    secim = tk.StringVar(ust, "tum")
+    gorunum_adlari = {"tum": "Tüm kenarlar", "merkez": "Merkez bağlantıları"}
 
     yorum = tk.Frame(ust, bg=KART, padx=10, pady=6)
     yorum.pack(side="bottom", fill="x", padx=14, pady=(5, 9))
@@ -49,16 +58,19 @@ def alt_graf_penceresi_ac(pencere, graf, merkez, graf_no, graf_adi, anlam):
     panel.pack(fill="both", expand=True, padx=14)
     araclar = tk.Frame(panel, bg=KART, padx=7, pady=6)
     araclar.pack(fill="x")
-    durum = etiket(panel, "", KART, HAZIR, 9)
+    durum = etiket(panel, "", KART, HAZIR, 9, name="graf_kayit_durumu")
     durum.pack(side="bottom", fill="x", padx=7)
+    tam_gorunum_notu = f"{len(kenarlar)} kenar · Merkez ve komşular arasındaki tüm kenarlar görünür."
+    gorunum_notu = etiket(panel, tam_gorunum_notu, KART, IKINCIL, 9)
+    gorunum_notu.pack(side="bottom", fill="x", padx=7, pady=(0, 3))
 
     gosterge = tk.Frame(panel, bg=KART, padx=7, pady=4)
     gosterge.pack(side="bottom", fill="x")
     turler = {graf.tur(dugum) for dugum in [merkez] + list(graf.komsular(merkez))}
-    for tur, (ad, renk) in KOYU_TUR_RENKLERI.items():
+    for tur, (tur_adi, renk) in KOYU_TUR_RENKLERI.items():
         if tur in turler:
             etiket(gosterge, "●", KART, renk, 10).pack(side="left", padx=(0, 4))
-            etiket(gosterge, ad, KART, IKINCIL, 10).pack(side="left", padx=(0, 12))
+            etiket(gosterge, tur_adi, KART, IKINCIL, 10).pack(side="left", padx=(0, 12))
 
     alan = tk.Frame(panel, bg=KART)
     alan.pack(fill="both", expand=True)
@@ -98,7 +110,6 @@ def alt_graf_penceresi_ac(pencere, graf, merkez, graf_no, graf_adi, anlam):
         gorunum.configure(scrollregion=(0, 0, genislik, yukseklik))
         olcek.configure(text=f"%{round(100 * oran)}")
         gorunum.update_idletasks()
-        tuval.draw_idle()
 
     def yakinlastir(katsayi):
         x = sum(gorunum.xview()) / 2
@@ -113,19 +124,40 @@ def alt_graf_penceresi_ac(pencere, graf, merkez, graf_no, graf_adi, anlam):
         gorunen_oran = gorunum.winfo_height() / (boy * ilk_dpi)
         gorunum.yview_moveto(max(0, (1 - gorunen_oran) / 2))
 
+    def gorunumu_degistir():
+        tumu = secim.get() == "tum"
+        for oge in komsu_cizimleri:
+            oge.set_visible(tumu)
+        metin = (tam_gorunum_notu if tumu
+                 else f"{len(komsular)} doğrudan bağlantı · Tüm kenarlar Kenar listesi’nde.")
+        gorunum_notu.configure(text=metin)
+        durum.configure(text="")
+        tuval.draw()
+
+    for kod, deger in (("graf_tum_kenarlar", "tum"), ("graf_sadece_merkez", "merkez")):
+        tk.Radiobutton(gorunum_secimi, name=kod, text=gorunum_adlari[deger],
+                       variable=secim, value=deger, indicatoron=False, command=gorunumu_degistir,
+                       bg=KART, fg=METIN, selectcolor=SECILI, activebackground=KENARLIK,
+                       activeforeground=VURGU, relief="flat", offrelief="flat", bd=0, padx=10, pady=4,
+                       font=("Segoe UI", 10, "bold")).pack(side="left", padx=(0, 5))
+
     def png_kaydet():
+        gorunum_adi = gorunum_adlari[secim.get()]
         yol = filedialog.asksaveasfilename(parent=ust, defaultextension=".png",
                                          filetypes=[("PNG görseli", "*.png")],
-                                         initialfile="noesis-alt-graf.png")
+                                         initialfile=f"noesis-alt-graf-{secim.get()}.png")
         if not yol:
             return
+        baslik = eksen.get_title()
         figur_gostergesi.set_visible(True)
+        eksen.title.set_text(f"{graf.ad or 'Alt graf'} · {gorunum_adi}")
         try:
-            figur.savefig(yol, format="png", dpi=ilk_dpi)
-            durum.configure(text="PNG kaydedildi.", fg=HAZIR)
+            figur.savefig(yol, format="png", dpi=ilk_dpi, metadata={"Title": f"{ad} · {gorunum_adi}"})
+            durum.configure(text=f"PNG kaydedildi · {gorunum_adi}", fg=HAZIR)
         except (OSError, ValueError) as hata:
             durum.configure(text=f"PNG kaydedilemedi: {hata}", fg=HATA)
         finally:
+            eksen.title.set_text(baslik)
             figur_gostergesi.set_visible(False)
 
     def kenarlari_goster():
@@ -134,12 +166,10 @@ def alt_graf_penceresi_ac(pencere, graf, merkez, graf_no, graf_adi, anlam):
         pencere2.geometry("740x475")
         govde = tk.Frame(pencere2, bg=KART, padx=12, pady=12)
         govde.pack(fill="both", expand=True, padx=10, pady=10)
-        dugumler = set(graf.komsular(merkez)) | {merkez}
         satirlar = []
-        for a, b, w in graf.kenarlar():
-            if a in dugumler and b in dugumler:
-                satir = (dugum_adi(a), dugum_adi(b))
-                satirlar.append(satir if graf_no == 0 else satir + (w,))
+        for a, b, w in kenarlar:
+            satir = (dugum_adi(a), dugum_adi(b))
+            satirlar.append(satir if graf_no == 0 else satir + (w,))
         sutunlar = (("Birinci düğüm", 210, "metin"), ("İkinci düğüm", 210, "metin"))
         if graf_no == 1:
             sutunlar += (("Jaccard", 86, "skor"),)

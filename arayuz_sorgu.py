@@ -129,7 +129,7 @@ def sorgu_verisini_hazirla(oturum, no, ad, ikinci, tur):
     return sutunlar, satirlar, skor_sutunu, ek
 
 
-def onerili_girdi(ust, ad, calistir, adaylari_ele=None, *, secilince=None):
+def onerili_girdi(ust, ad, calistir, adaylari_ele=None, *, secilince=None, degisince=None):
     alan = tk.Frame(ust, bg=KART)
     baslik = etiket(alan, "", KART, IKINCIL, kalin=True)
     baslik.pack(fill="x", pady=(0, 4))
@@ -192,7 +192,12 @@ def onerili_girdi(ust, ad, calistir, adaylari_ele=None, *, secilince=None):
         if etiket_metni:
             alan.pack(fill="x", pady=(0, 9))
 
-    deger.trace_add("write", onerileri_yaz)
+    def girdi_degisti(*_):
+        if degisince is not None:
+            degisince()
+        onerileri_yaz()
+
+    deger.trace_add("write", girdi_degisti)
     giris.bind("<Down>", listeye_gec)
     giris.bind("<Return>", calistir)
     oneriler.bind("<Return>", oneriyi_al)
@@ -230,9 +235,15 @@ def sorgu_ekranini_kur(sayfa, oturum, uyari=""):
     def enter_ile_calistir(olay):
         return calistir(olay)
 
-    ad_alani, ad, adi_ayarla, ad_onerilerini_gizle = onerili_girdi(girdi_alani, "ad", enter_ile_calistir)
+    def girdiyi_guncelle():
+        sonuc.pack_forget()
+        mesaj_yaz(uyari)
+
+    ad_alani, ad, adi_ayarla, ad_onerilerini_gizle = onerili_girdi(
+        girdi_alani, "ad", enter_ile_calistir, degisince=girdiyi_guncelle,
+    )
     ikinci_alani, ikinci, ikinciyi_ayarla, ikinci_onerileri_gizle = onerili_girdi(
-        girdi_alani, "ikinci", enter_ile_calistir,
+        girdi_alani, "ikinci", enter_ile_calistir, degisince=girdiyi_guncelle,
     )
     mesaj = etiket(sayfa, uyari, renk=HATA, name="sorgu_mesaji", justify="left")
     satira_sigdir(mesaj)

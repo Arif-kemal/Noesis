@@ -19,6 +19,7 @@ _TUR_RENKLERI = {
     "universite": ("Üniversite", "#a84e18"),
     None: ("Türü belirtilmemiş", "#64748b"),
 }
+KOMSU_KENAR_ISARETI = "komsular-arasi-kenar"
 KOYU_TUR_RENKLERI = {
     "akademisyen": ("Akademisyen", "#2cbb5d"),
     "alan": ("Çalışma alanı", "#63a6f0"),
@@ -89,8 +90,10 @@ def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None,
                 merkez_cizgileri.append((a, b))
             else:
                 komsu_cizgileri.append((a, b))
-        nx.draw_networkx_edges(alt_ag, konumlar, edgelist=komsu_cizgileri, ax=eksen,
-                               edge_color="#8b8b8b", width=0.7, alpha=0.38)
+        if komsu_cizgileri:
+            cizgiler = nx.draw_networkx_edges(alt_ag, konumlar, edgelist=komsu_cizgileri, ax=eksen,
+                                              edge_color="#8b8b8b", width=0.7, alpha=0.38)
+            cizgiler.set_gid(KOMSU_KENAR_ISARETI)
         nx.draw_networkx_edges(alt_ag, konumlar, edgelist=merkez_cizgileri, ax=eksen,
                                edge_color="#a3a3a3", width=1.5, alpha=0.86)
     else:
@@ -136,11 +139,14 @@ def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None,
             diger_kenarlar = {}
         for etiketler, konum in ((merkez_kenarlari, 0.60 if dairesel else 0.83), (diger_kenarlar, 0.5)):
             if etiketler:
-                nx.draw_networkx_edge_labels(
+                agirlik_yazilari = nx.draw_networkx_edge_labels(
                     alt_ag, konumlar, edge_labels=etiketler, label_pos=konum,
                     rotate=False, font_size=8, font_color="#ffa116" if koyu else "#475569",
                     bbox=dict(facecolor=zemin, edgecolor="none", pad=0.15) if koyu else None, ax=eksen,
                 )
+                if koyu and etiketler is diger_kenarlar:
+                    for yazi in agirlik_yazilari.values():
+                        yazi.set_gid(KOMSU_KENAR_ISARETI)
 
     for dugum, (x, y) in konumlar.items():
         if dugum == merkez_dugum:

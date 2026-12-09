@@ -46,8 +46,11 @@ def koyu_tema_kur(pencere):
     stil.configure("TButton", background=KART, bordercolor=KENARLIK, lightcolor=KART,
                    darkcolor=KART, foreground=METIN, padding=(10, 5))
     stil.map("TButton", background=[("active", KENARLIK)], foreground=[("disabled", IKINCIL)])
-    stil.configure("Birincil.TButton", background=METIN, foreground=ARKA_PLAN)
-    stil.map("Birincil.TButton", background=[("active", "#d6d6d6")], foreground=[("disabled", "#575757")])
+    stil.configure("Birincil.TButton", background=VURGU, foreground=ARKA_PLAN,
+                   bordercolor=VURGU, lightcolor=VURGU, darkcolor=VURGU, padding=(10, 7))
+    stil.map("Birincil.TButton", background=[("disabled", KART), ("active", "#ffb347")],
+             foreground=[("disabled", IKINCIL)], bordercolor=[("disabled", KENARLIK)],
+             lightcolor=[("disabled", KART)], darkcolor=[("disabled", KART)])
     stil.configure("Vertical.TScrollbar", background=KENARLIK, troughcolor=ARKA_PLAN,
                    arrowcolor=IKINCIL, bordercolor=ARKA_PLAN, lightcolor=KENARLIK, darkcolor=KENARLIK, width=10)
     pencere.option_add("*TCombobox*Listbox.background", KART)

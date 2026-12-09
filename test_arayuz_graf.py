@@ -1,4 +1,4 @@
-"""Graf keşfini, koyu çizimi ve gerçek pencere araçlarını denetler."""
+"""Kişi 4 sorumluluğu: Graf keşfini, koyu çizimi ve gerçek pencere araçlarını denetler."""
 
 import tkinter as tk
 import unittest
@@ -6,7 +6,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from matplotlib.collections import LineCollection
+from PIL import Image
+
 import arayuz
+import arayuz_graf_cizim
 from test_entegrasyon import BTU, HOCA, JSON, ML, bilesen, yaz
 
 
@@ -90,3 +94,60 @@ class GrafArayuzuTesti(unittest.TestCase):
         # Alt graftaki komşular arası kenarların da eksiksiz listelendiğini doğrula.
         self.assertEqual(len(tablo.get_children()), 1190)
         alt.destroy()
+
+
+    def test_kenar_gorunumu_cizimi_pngyi_ve_tam_listeyi_korur(self):
+        self.incele(2, ML)
+        with patch.object(arayuz_graf_cizim, "FigureCanvasTkAgg", wraps=arayuz_graf_cizim.FigureCanvasTkAgg) as tuval:
+            self.b("alt_graf").invoke()
+        self.pencere.update()
+        alt = next(w for w in self.pencere.winfo_children() if isinstance(w, tk.Toplevel))
+        figur = tuval.call_args.args[0]
+        gorunum = bilesen(alt, "graf_gorunumu")
+
+        def gorunen_kenar_sayisi():
+            return sum(len(cizgi.get_segments()) for cizgi in figur.axes[0].collections
+                       if isinstance(cizgi, LineCollection) and cizgi.get_visible())
+
+        self.assertEqual(gorunen_kenar_sayisi(), 1190)
+        bilesen(alt, "graf_yakinlastir").invoke()
+        self.pencere.update()
+        bolge, x, y = gorunum["scrollregion"], gorunum.xview(), gorunum.yview()
+        with TemporaryDirectory() as dizin:
+            for dugme, sayi, baslik in (("graf_sadece_merkez", 170, "Merkez bağlantıları"),
+                                        ("graf_tum_kenarlar", 1190, "Tüm kenarlar")):
+                bilesen(alt, dugme).invoke()
+                self.pencere.update()
+                self.assertEqual(gorunen_kenar_sayisi(), sayi)
+                self.assertEqual((gorunum["scrollregion"], gorunum.xview(), gorunum.yview()), (bolge, x, y))
+                png = Path(dizin) / f"{dugme}.png"
+                with patch("arayuz_graf_cizim.filedialog.asksaveasfilename", return_value=str(png)):
+                    bilesen(alt, "graf_png_kaydet").invoke()
+                with Image.open(png) as resim:
+                    self.assertEqual(resim.info.get("Title"), f"{ML} · {baslik}")
+        bilesen(alt, "graf_sadece_merkez").invoke()
+        bilesen(alt, "graf_kenarlari").invoke()
+        self.assertEqual(len(bilesen(alt, "graf_kenar_tablosu").get_children()), 1190)
+        hatalar = []
+        self.pencere.tk.createcommand("bgerror", hatalar.append)
+        bilesen(alt, "graf_yakinlastir").invoke()
+        alt.destroy()
+        self.pencere.update()
+        self.assertEqual(hatalar, [])
+
+    def test_merkez_degistiginde_eski_tablo_ve_cizim_dugmesi_kapanir(self):
+        tablo = self.incele(3, BTU)
+        self.assertTrue(tablo.winfo_ismapped())
+        yaz(self.b("graf_arama"), "Bursa")
+        self.pencere.update()
+        self.assertFalse(tablo.winfo_ismapped())
+        self.assertTrue(self.b("alt_graf").instate(["disabled"]))
+        yaz(self.b("graf_arama"), BTU)
+        self.b("ara").invoke()
+        self.pencere.update()
+        tablo = self.b("graf_tablosu")
+        self.assertTrue(tablo.winfo_ismapped())
+        self.b("alan").set("Olmayan alan")
+        self.pencere.update()
+        self.assertFalse(tablo.winfo_ismapped())
+        self.assertTrue(self.b("alt_graf").instate(["disabled"]))
