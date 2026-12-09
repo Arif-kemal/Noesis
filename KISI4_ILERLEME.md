@@ -93,9 +93,18 @@ Bu dosya Kişi 4'ün sorumluluğundaki geliştirmeleri ve test sonuçlarını a�
 
 ## Aşama 7.4 — Sorgular ve Benzerlik Sonuçları
 
-- **Durum** · On sorgunun arayüzü ve Benzerlik Sonuçları ekranı hazır. Görsel ve teknik kabul bekleniyor.
+- **Durum** · On sorgunun arayüzü ve Benzerlik Sonuçları ekranı görsel ve teknik olarak kabul edildi.
 - **Git** · `kisi4-arayuz-revizyonu` dalında `a23fc46fa6bea389230a6b2942acd1d34bd8e8a7` üzerine çalışıldı. Aşama commit'i için `git log -1 -- arayuz_sorgu.py`.
 - **Teknik kararlar** · Dinamik formlar gerçek ad önerileri sunar. Tablolar mevcut sorguların ham sonuçlarından beslenir. Jaccard varsayılan olarak sayısal skora göre azalan sıralanır ve ondalık ile yüzde biçiminde gösterilir. Akademik Arama benzerlik tablosu aynı bileşeni kullanır.
 - **Testler** · Önceki 23 testin doğrulama kapsamı korundu. Tam sonuçlar ve kaydırma, ham skor sıralaması ve eşitlikler, hatalı giriş ve alansız üniversite için dört kalıcı test eklendi. `python -m unittest discover -v` ile 27/27 geçti. Dokuz gerçek Tkinter görüntüsü 980×810 ve 740×500 boyutlarında alındı.
 - **Yapay zekâ katkısı** · Codex sorgu ekranlarını ve testleri hazırladı, ekran görüntülerini aldı.
 - **Sonraki adım** · Görsel ve teknik onaydan sonra Aşama 7.5.
+
+## Aşama 7.5 — Graf İnceleme ve Görselleştirme
+
+- **Durum** · Dört grafın kartları, bağlantı tabloları ve koyu alt graf pencereleri hazır. Görsel ve teknik onay bekleniyor.
+- **Git** · `kisi4-arayuz-revizyonu` dalında onaylanan `93b05e33886e462662e6bdb01f039617a8583d00` üzerine çalışıldı.
+- **Teknik kararlar** · Graf kartları sayıları hazır oturumdan alır. İncelemede ad önerileri ve çalışma alanı filtresi merkez seçimine yardım eder. Akademik Arama seçilen düğümü doğrudan ilgili grafa aktarır. Jaccard skorları ve akademisyen sayıları sayısal olarak sıralanır.
+- **Çizim** · Küçük alt graflar merkez etrafında, yoğun alt graflar iki sütunda çizilir. Yakınlaştırma, iki eksenli kaydırma, sıfırlama ve tam boy PNG kaydı vardır. Yoğun çizimde komşular arası kenarların ağırlık etiketleri Kenar listesi’nde okunur. Tüm kenarlar çizimde korunur. Önceki açık çizim ve Pyvis bonusu korunur.
+- **Testler** · Önceki 27 testin kapsamı korundu, iki kalıcı Tkinter testi eklendi. `python -m unittest discover -v` ile 29/29 geçti. Machine Learning alt grafında 170 doğrudan bağlantı ve tam kenar listesinde 1.190 kenar doğrulandı. Sekiz gerçek pencere görüntüsü ve Bursa Teknik Üniversitesi için programdan kaydedilen PNG hazırlandı.
+- **Yapay zekâ katkısı** · Codex ekranları, çizim araçlarını, testleri ve ekran görüntülerini hazırladı.

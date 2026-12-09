@@ -129,7 +129,7 @@ def sorgu_verisini_hazirla(oturum, no, ad, ikinci, tur):
     return sutunlar, satirlar, skor_sutunu, ek
 
 
-def onerili_girdi(ust, ad, calistir):
+def onerili_girdi(ust, ad, calistir, adaylari_ele=None):
     alan = tk.Frame(ust, bg=KART)
     baslik = etiket(alan, "", KART, IKINCIL, kalin=True)
     baslik.pack(fill="x", pady=(0, 4))
@@ -149,6 +149,8 @@ def onerili_girdi(ust, ad, calistir):
             return
         anahtar = ad_anahtari(metin, tur)
         eslesenler = [isim for isim in adaylar if anahtar in ad_anahtari(isim, tur)]
+        if adaylari_ele is not None:
+            eslesenler = adaylari_ele(eslesenler)
         if eslesenler:
             oneriler.delete(0, "end")
             oneriler.insert("end", *eslesenler)

@@ -207,7 +207,7 @@ class EntegrasyonTesti(unittest.TestCase):
             pencere.update()
             sorgu = bilesen(pencere, "sorgu")
             self.assertTrue(sorgu.winfo_ismapped())
-            sonuc = bilesen(pencere, "sonuc")
+            mesaj = bilesen(pencere, "graf_mesaji")
             self.assertEqual(len(sorgu["values"]), 10)
             girdiler = {1: (HOCA, ""), 2: (HOCA, HEDEF), 3: ("3", ""),
                         5: (HOCA, ""), 6: (BTU, ""), 10: (ML, BTU)}
@@ -241,13 +241,19 @@ class EntegrasyonTesti(unittest.TestCase):
 
             bilesen(pencere, "nav_graflar").invoke()
             pencere.update()
+            bilesen(pencere, "grafi_kesfet_0").invoke()
+            pencere.update()
             self.assertTrue(bilesen(pencere, "ara").winfo_ismapped())
-            for no, ad, beklenen in ((0, HOCA, "Alan:"), (1, self.az_komsulu, "benzerlik"),
-                                     (2, ML, "akademisyen"), (3, BTU, "38 doğrudan bağlantı")):
+            for no, ad, sutun in ((0, HOCA, "Düğüm türü"), (1, self.az_komsulu, "Jaccard"),
+                                  (2, ML, "Akademisyen sayısı"), (3, BTU, "Akademisyen sayısı")):
                 sec(bilesen(pencere, "graf"), no)
-                yaz(bilesen(pencere, "arama"), ad)
+                yaz(bilesen(pencere, "graf_arama"), ad)
                 bilesen(pencere, "ara").invoke()
-                self.assertIn(beklenen, sonuc.get("1.0", "end"))
+                tablo = bilesen(pencere, "graf_tablosu")
+                self.assertIn(sutun, [tablo.heading(kolon)["text"].removesuffix(" ↓") for kolon in tablo["columns"]])
+                self.assertTrue(tablo.get_children())
+                if no == 3:
+                    self.assertIn("38 doğrudan bağlantı", mesaj["text"])
                 bilesen(pencere, "alt_graf").invoke()
                 pencere.update()
                 alt = next(w for w in pencere.winfo_children() if isinstance(w, tk.Toplevel))
@@ -265,12 +271,12 @@ class EntegrasyonTesti(unittest.TestCase):
                 alt.destroy()
             alan = bilesen(pencere, "alan")
             alan.current(list(alan["values"]).index(ML))
-            yaz(bilesen(pencere, "arama"), "Cambridge")
+            yaz(bilesen(pencere, "graf_arama"), "Cambridge")
             bilesen(pencere, "ara").invoke()
-            self.assertIn("University of Cambridge", sonuc.get("1.0", "end"))
-            yaz(bilesen(pencere, "arama"), "Olmayan")
+            self.assertIn("University of Cambridge", mesaj["text"])
+            yaz(bilesen(pencere, "graf_arama"), "Olmayan")
             bilesen(pencere, "ara").invoke()
-            self.assertIn("Eşleşen düğüm bulunamadı", sonuc.get("1.0", "end"))
+            self.assertIn("Eşleşen düğüm bulunamadı", mesaj["text"])
             bilesen(pencere, "cikis").invoke()
             with self.assertRaises(tk.TclError):
                 pencere.winfo_exists()
@@ -292,7 +298,7 @@ class EntegrasyonTesti(unittest.TestCase):
                     self.skipTest(f"Tk penceresi açılamadı: {hata}")
                 try:
                     arayuz.arayuzu_kur(pencere, yol)
-                    self.assertIn(beklenen, bilesen(pencere, "sonuc").get("1.0", "end"))
+                    self.assertIn(beklenen, bilesen(pencere, "ana_uyari")["text"])
                     self.assertEqual(bilesen(pencere, "calistir").instate(["disabled"]), icerik is None)
                     durum = bilesen(pencere, "veri_durumu")
                     self.assertEqual(durum["text"], "Veri yüklenemedi" if icerik is None else "Veri seti hazır")

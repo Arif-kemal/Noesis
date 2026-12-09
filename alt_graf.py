@@ -4,6 +4,7 @@ Ortak Graph yapısında seçilen düğümü ve doğrudan komşularını çizer.
 Düğüm türlerini renklerle, istenirse kenar ağırlıklarını sayılarla gösterir.
 """
 
+from math import cos, pi, sin
 from textwrap import fill
 
 import networkx as nx
@@ -18,6 +19,12 @@ _TUR_RENKLERI = {
     "universite": ("Üniversite", "#a84e18"),
     None: ("Türü belirtilmemiş", "#64748b"),
 }
+KOYU_TUR_RENKLERI = {
+    "akademisyen": ("Akademisyen", "#2cbb5d"),
+    "alan": ("Çalışma alanı", "#63a6f0"),
+    "universite": ("Üniversite", "#ffa116"),
+    None: ("Türü belirtilmemiş", "#a3a3a3"),
+}
 
 
 def _dugum_adi(dugum):
@@ -26,7 +33,7 @@ def _dugum_adi(dugum):
     return str(dugum)
 
 
-def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None) -> Figure:
+def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None, *, koyu=False) -> Figure:
     """Merkez ve doğrudan komşularını çizer, pencere açmadan Figure döndürür.
 
     Merkez grafın özgün anahtarıdır. Bulunamazsa ValueError oluşur.
@@ -40,11 +47,17 @@ def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None)
     ag = graf.to_networkx()
     alt_ag = ag.subgraph(dugumler)
 
-    # Komşuları iki sütuna yayarak adlara yer aç.
+    # Küçük koyu graflar merkez etrafında, büyük graflar iki sütunda çizilir.
+    dairesel = koyu and 0 < len(komsular) <= 8
     konumlar = {merkez_dugum: (0, 0)}
-    for x, sutun in ((-1, komsular[::2]), (1, komsular[1::2])):
-        for sira, dugum in enumerate(sutun):
-            konumlar[dugum] = (x, (len(sutun) - 1) / 2 - sira)
+    if dairesel:
+        for sira, dugum in enumerate(komsular):
+            aci = pi / 2 - 2 * pi * sira / len(komsular)
+            konumlar[dugum] = (1.3 * cos(aci), sin(aci))
+    else:
+        for x, sutun in ((-1, komsular[::2]), (1, komsular[1::2])):
+            for sira, dugum in enumerate(sutun):
+                konumlar[dugum] = (x, (len(sutun) - 1) / 2 - sira)
 
     adlar = {}
     en_cok_satir = 1
@@ -55,6 +68,8 @@ def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None)
     satir_sayisi = len(komsular[::2])
     if eksen is None:
         yukseklik = max(4, 1.8 + satir_sayisi * (0.20 + 0.16 * en_cok_satir))
+        if koyu:
+            yukseklik = 4.7 if dairesel else max(4.3, yukseklik)
         figur = Figure(figsize=(13, yukseklik))
         figur.subplots_adjust(left=0.03, right=0.97, bottom=0.10, top=0.92)
         eksen = figur.subplots()
@@ -62,7 +77,24 @@ def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None)
         figur = eksen.figure
         eksen.clear()
 
-    nx.draw_networkx_edges(alt_ag, konumlar, ax=eksen, edge_color="#a5b4c4")
+    zemin = "#282828" if koyu else "white"
+    metin = "#efefef" if koyu else "black"
+    renkler = KOYU_TUR_RENKLERI if koyu else _TUR_RENKLERI
+    if koyu:
+        figur.set_facecolor(zemin)
+        eksen.set_facecolor(zemin)
+        merkez_cizgileri, komsu_cizgileri = [], []
+        for a, b in alt_ag.edges:
+            if merkez_dugum in (a, b):
+                merkez_cizgileri.append((a, b))
+            else:
+                komsu_cizgileri.append((a, b))
+        nx.draw_networkx_edges(alt_ag, konumlar, edgelist=komsu_cizgileri, ax=eksen,
+                               edge_color="#8b8b8b", width=0.7, alpha=0.38)
+        nx.draw_networkx_edges(alt_ag, konumlar, edgelist=merkez_cizgileri, ax=eksen,
+                               edge_color="#a3a3a3", width=1.5, alpha=0.86)
+    else:
+        nx.draw_networkx_edges(alt_ag, konumlar, ax=eksen, edge_color="#a5b4c4")
 
     tur_gruplari = {tur: [] for tur in _TUR_RENKLERI}
     for dugum in dugumler:
@@ -75,11 +107,13 @@ def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None)
 
     for tur, grup in tur_gruplari.items():
         if grup:
-            etiket, renk = _TUR_RENKLERI[tur]
+            etiket, renk = renkler[tur]
             boyutlar = [370 if dugum == merkez_dugum else 100 for dugum in grup]
+            if koyu:
+                boyutlar = [860 if dugum == merkez_dugum else 220 if dairesel else 105 for dugum in grup]
             nx.draw_networkx_nodes(
                 alt_ag, konumlar, nodelist=grup, node_size=boyutlar, node_color=renk,
-                edgecolors="white", linewidths=1, label=etiket, ax=eksen,
+                edgecolors=zemin, linewidths=1, label=etiket, ax=eksen,
             )
 
     if agirliklari_goster is None:
@@ -88,6 +122,8 @@ def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None)
         merkez_kenarlari = {}
         diger_kenarlar = {}
         for baslangic, bitis, agirlik in alt_ag.edges(data="weight"):
+            if koyu and isinstance(agirlik, float):
+                agirlik = f"{agirlik:.4f}".replace(".", ",")
             if baslangic == merkez_dugum:
                 merkez_kenarlari[baslangic, bitis] = agirlik
             elif bitis == merkez_dugum:
@@ -95,31 +131,39 @@ def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None)
             else:
                 diger_kenarlar[baslangic, bitis] = agirlik
 
-        # Merkez kenarlarının ağırlıklarını komşuya yakın yaz.
-        for etiketler, konum in ((merkez_kenarlari, 0.83), (diger_kenarlar, 0.5)):
+        # Yoğun çizimde komşular arası ağırlıklar Kenar listesi üzerinden okunur.
+        if koyu and alt_ag.number_of_edges() > 100:
+            diger_kenarlar = {}
+        for etiketler, konum in ((merkez_kenarlari, 0.60 if dairesel else 0.83), (diger_kenarlar, 0.5)):
             if etiketler:
                 nx.draw_networkx_edge_labels(
                     alt_ag, konumlar, edge_labels=etiketler, label_pos=konum,
-                    rotate=False, font_size=8, font_color="#475569", ax=eksen,
+                    rotate=False, font_size=8, font_color="#ffa116" if koyu else "#475569",
+                    bbox=dict(facecolor=zemin, edgecolor="none", pad=0.15) if koyu else None, ax=eksen,
                 )
 
     for dugum, (x, y) in konumlar.items():
         if dugum == merkez_dugum:
             eksen.annotate(
-                adlar[dugum], (x, y), xytext=(0, 13), textcoords="offset points",
+                adlar[dugum], (x, y), xytext=(0, 20 if koyu else 13), textcoords="offset points",
                 ha="center", va="bottom", fontsize=12, fontweight="bold",
-                bbox={"facecolor": "white", "edgecolor": "none", "pad": 2},
+                color=metin, bbox={"facecolor": zemin, "edgecolor": "none", "pad": 2},
             )
+        elif dairesel:
+            eksen.annotate(adlar[dugum], (x, y), xytext=(0, 10), textcoords="offset points",
+                           ha="center", va="bottom", fontsize=10, color=metin,
+                           bbox={"facecolor": zemin, "edgecolor": "none", "pad": 1})
         else:
             hizalama = "right" if x < 0 else "left"
             eksen.annotate(
                 adlar[dugum], (x, y), xytext=(9 * x, 0), textcoords="offset points",
-                ha=hizalama, va="center", fontsize=9,
+                ha=hizalama, va="center", fontsize=9, color=metin,
             )
 
     eksen.set_xlim(-2.25, 2.25)
-    eksen.set_ylim(-satir_sayisi / 2 - 0.8, satir_sayisi / 2 + 0.8)
-    eksen.set_title(f"{graf.ad or 'Alt graf'} · {len(komsular)} doğrudan komşu", fontsize=15)
-    eksen.legend(loc="upper center", bbox_to_anchor=(0.5, 0), ncols=4, frameon=False)
+    sinir = 1.65 if dairesel else satir_sayisi / 2 + 0.8
+    eksen.set_ylim(-sinir, sinir)
+    eksen.set_title(f"{graf.ad or 'Alt graf'} · {len(komsular)} doğrudan komşu", fontsize=15, color=metin)
+    eksen.legend(loc="upper center", bbox_to_anchor=(0.5, 0), ncols=4, frameon=False, labelcolor=metin)
     eksen.set_axis_off()
     return figur
