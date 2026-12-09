@@ -1,4 +1,7 @@
-"""Kişi 4 sorumluluğu: Graf keşfini, koyu çizimi ve gerçek pencere araçlarını denetler."""
+"""Kişi 4 sorumluluğu: Graf inceleme ve çizim testleri.
+
+Graf keşfini, görünüm seçeneklerini, yakınlaştırmayı ve PNG kaydını sınar.
+"""
 
 import tkinter as tk
 import unittest
