@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Noesis'in Tkinter arayüzü.
+"""Kişi 4 sorumluluğu: Ana uygulama ve ekran yönetimi.
 
-Akademisyen, alan veya üniversite aramayı ve on ekip sorgusunu çalıştırmayı sağlar.
-Alt grafı ayrı bir pencerede, sorgu sonuçlarını kaydırılabilir alanda gösterir.
+Noesis'in ana Tkinter penceresini, ortak oturumu ve ekranlar arasındaki geçişleri yönetir.
 """
 
 import sys
