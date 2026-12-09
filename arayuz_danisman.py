@@ -1,4 +1,7 @@
-"""Kişi 4 sorumluluğu: İlgi alanı seçimi ve danışman önerisi ekranı."""
+"""Kişi 4 sorumluluğu: Danışman önerisi arayüzü.
+
+İlgi alanı seçimini, üniversite filtresini ve benzerliğe göre danışman sonuçlarının gösterimini yönetir.
+"""
 
 import tkinter as tk
 from functools import partial
