@@ -1,4 +1,7 @@
-"""Kişi 4 sorumluluğu: Ham değerlerle sıralanan Tkinter sonuç tabloları."""
+"""Kişi 4 sorumluluğu: Sonuç tabloları ve sayısal sıralama.
+
+Sonuç tablolarını oluşturur ve ham sayısal değerlerle sıralama yapar.
+"""
 
 import tkinter as tk
 from functools import partial
