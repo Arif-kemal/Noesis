@@ -1,4 +1,7 @@
-"""Kişi 4 sorumluluğu: Graf kartları ve bağlantı inceleme ekranı."""
+"""Kişi 4 sorumluluğu: Graf inceleme ekranı.
+
+Dört graf türünün kartlarını, düğüm seçimini ve bağlantı tablolarını yönetir.
+"""
 
 import tkinter as tk
 from functools import partial
