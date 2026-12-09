@@ -1,4 +1,7 @@
-"""Kişi 4 sorumluluğu: Danışman seçimini ve rehber gezinmesini gerçek Tkinter penceresinde sınar."""
+"""Kişi 4 sorumluluğu: Danışman önerisi ve rehber testleri.
+
+Danışman seçimini, filtreleri, sonuçları ve rehber gezinmesini sınar.
+"""
 
 import tkinter as tk
 import unittest
