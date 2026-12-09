@@ -1,5 +1,7 @@
 # Noesis
 
+Akademik araştırma ağlarını incelemek için geliştirilen Python dönem projesi. Bu rehber kurulum, komut satırı, grafik arayüz ve ekip analizlerinin çalıştırılmasını açıklar.
+
 ## Kurulum ve çalıştırma
 
 Python 3.13 ve Tkinter desteği olan bir Python kurulumu kullanın. Tkinter Python ile sağlanır.
