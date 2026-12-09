@@ -1,7 +1,6 @@
 """Kişi 4 sorumluluğu: Alt graf görselleştirmesi.
 
-Ortak Graph yapısında seçilen düğümü ve doğrudan komşularını çizer.
-Düğüm türlerini renklerle, istenirse kenar ağırlıklarını sayılarla gösterir.
+Seçilen düğümü, komşularını ve aralarındaki kenarları çizerek alt grafı görselleştirir.
 """
 
 from math import cos, pi, sin

@@ -1,4 +1,7 @@
-"""Kişi 4 sorumluluğu: Akademik arama, öneriler ve kayıt kartları."""
+"""Kişi 4 sorumluluğu: Akademik arama sistemi.
+
+Akademisyen, üniversite ve çalışma alanı aramalarını, önerileri, filtreleri ve sonuç kartlarını yönetir.
+"""
 
 import tkinter as tk
 from functools import partial

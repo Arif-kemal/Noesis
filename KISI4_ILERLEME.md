@@ -1,4 +1,4 @@
-# Kişi 4 ilerleme kaydı
+# Kişi 4 – Geliştirme ve test ilerleme kaydı
 
 Bu dosya Kişi 4'ün sorumluluğundaki geliştirmeleri ve test sonuçlarını aşama sırasıyla kaydeder. İlgili commit'ler, ekip bağımlılıkları ve bekleyen onaylar da burada izlenir.
 

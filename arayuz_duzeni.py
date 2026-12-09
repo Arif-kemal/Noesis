@@ -1,4 +1,7 @@
-"""Kişi 4 sorumluluğu: Noesis'in koyu teması ve ortak pencere düzeni."""
+"""Kişi 4 sorumluluğu: Arayüz teması ve pencere düzeni.
+
+Koyu temayı, ortak bileşenleri, ana sayfayı ve gezinme düzenini oluşturur.
+"""
 
 import tkinter as tk
 from functools import partial

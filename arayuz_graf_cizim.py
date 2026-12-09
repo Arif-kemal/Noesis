@@ -1,4 +1,7 @@
-"""Kişi 4 sorumluluğu: Koyu alt graf penceresi ve görüntüleme araçları."""
+"""Kişi 4 sorumluluğu: Graf çizimi ve görüntüleme araçları.
+
+Alt graf penceresini, görünüm seçimini, yakınlaştırmayı, kaydırmayı ve PNG kaydını yönetir.
+"""
 
 import tkinter as tk
 from functools import partial

@@ -1,7 +1,7 @@
 """Kişi 4 sorumluluğu: Entegrasyon ve doğruluk testleri.
 
 Dört grafın kenar ağırlıklarını ve JSON ile CSV sonuçlarının eşitliğini denetler.
-On sorguyu, alt graf çizimini ve iki arayüzün hata mesajlarını sınar.
+On sorgunun, alt graf çiziminin, komut satırının ve Tkinter arayüzünün doğruluğunu sınar.
 """
 
 import io

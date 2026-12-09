@@ -1,4 +1,7 @@
-"""Kişi 4 sorumluluğu: Tkinter sorgu formlarını, tam sonuçları ve sayısal sıralamayı denetler."""
+"""Kişi 4 sorumluluğu: Akademik sorgu ve sıralama testleri.
+
+Sorgu formlarını, sonuç kapsamını, hatalı girdileri ve sayısal sıralamayı sınar.
+"""
 
 import tkinter as tk
 import unittest
