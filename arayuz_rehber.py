@@ -1,4 +1,7 @@
-"""Kişi 4 sorumluluğu: Noesis kullanım rehberi."""
+"""Kişi 4 sorumluluğu: Kullanım rehberi.
+
+Graf kavramlarını, uygulama ekranlarını ve çizim araçlarını açıklar.
+"""
 
 import tkinter as tk
 
