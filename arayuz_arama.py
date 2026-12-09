@@ -7,6 +7,7 @@ from tkinter import ttk
 
 from akademisyen_benzerlik import sorgu_5
 from arayuz_duzeni import ARKA_PLAN, IKINCIL, KART, KENARLIK, METIN, SECILI, VURGU, etiket, kart_kur, kart_simgesi
+from arayuz_tablo import JACCARD_ACIKLAMASI, sonuc_tablosu
 from entegrasyon import TUR_ADLARI, ad_anahtari
 from universite_alan import sorgu_6
 
@@ -98,12 +99,6 @@ def liste_kur(ust, ad, yukseklik):
     return cerceve, liste
 
 
-def jaccard_metni(skor):
-    ondalik = f"{skor:.4f}".replace(".", ",")
-    yuzde = f"{100 * skor:.2f}".rstrip("0").rstrip(".").replace(".", ",")
-    return f"{ondalik} · %{yuzde} ortaklık"
-
-
 def alan_cubugu(ust, oran):
     cubuk = tk.Canvas(ust, bg=KENARLIK, height=2, highlightthickness=0)
     cubuk.pack(fill="x", pady=(0, 7))
@@ -119,14 +114,16 @@ def kayit_kartini_yaz(govde, oturum, tur, ad, universite_alanlari, grafi_ac):
     kaynak, benzerlik, _, universite_grafi = oturum["graflar"]
     ust = tk.Frame(govde, bg=KART)
     ust.pack(fill="x")
+    ttk.Button(ust, name="arama_grafina_git", text="Graf bağlantılarını incele",
+               command=partial(grafi_ac, GRAF_NUMARALARI[tur], tur, ad)).pack(
+                   side="right", anchor="n", padx=(7, 0),
+               )
     kart_simgesi(ust, tur).pack(side="left", anchor="n", padx=(0, 8), pady=(3, 0))
     kimlik = tk.Frame(ust, bg=KART)
     kimlik.pack(side="left", fill="x", expand=True)
     kart_metni(kimlik, ad, boyut=14, kalin=True)
     kart_metni(kimlik, "Çalışma alanı" if tur == "alan" else TUR_ADLARI[tur], IKINCIL)
     ayir(govde)
-    graf_dugmesi = ttk.Button(govde, name="arama_grafina_git", text="Graf bağlantılarını incele",
-                             command=partial(grafi_ac, GRAF_NUMARALARI[tur], tur, ad))
     if tur == "universite":
         kart_metni(govde, "Öne çıkan çalışma alanları", IKINCIL, kalin=True)
         alanlar = universite_alanlari.get(ad, [])
@@ -148,23 +145,20 @@ def kayit_kartini_yaz(govde, oturum, tur, ad, universite_alanlari, grafi_ac):
         if benzerler:
             ayir(govde)
             kart_metni(govde, "En benzer akademisyenler · Jaccard", kalin=True)
-            for isim, skor in benzerler:
-                kart_metni(govde, f"{isim} · {jaccard_metni(skor)}", VURGU)
-            kart_metni(govde, "Jaccard, ortak alanların tüm farklı alanlara oranıdır. "
-                       "Akademik başarı puanı değildir.", IKINCIL, 10)
+            sutunlar = (("Akademisyen", 175, "metin"), ("Jaccard", 85, "skor"), ("Ortaklık", 85, "oran"))
+            satirlar = [(isim, skor, skor) for isim, skor in benzerler]
+            sonuc_tablosu(govde, sutunlar, satirlar, skor_sutunu=1, ad="arama_benzerlik", yukseklik=5)
+            kart_metni(govde, JACCARD_ACIKLAMASI, IKINCIL, 10)
     else:
         dugum = ("alan", ad)
         akademisyenler = sorted(isim for _, isim in kaynak.komsular(dugum))
         universiteler = sorted(universite_grafi.komsular(dugum).items(), key=itemgetter(1), reverse=True)
-        graf_dugmesi.pack(fill="x", pady=(0, 10))
         kart_metni(govde, f"Üniversiteler · {len(universiteler)} kayıt", IKINCIL, kalin=True)
         for (_, kurum), sayi in universiteler:
             kart_metni(govde, f"{kurum} · {sayi} akademisyen")
         kart_metni(govde, f"Akademisyenler · {len(akademisyenler)} kayıt", IKINCIL, kalin=True)
         for isim in akademisyenler:
             kart_metni(govde, isim)
-    if tur != "alan":
-        graf_dugmesi.pack(fill="x", pady=(7, 0))
 
 
 def akademik_aramayi_kur(sayfa, oturum, grafi_ac):

@@ -85,9 +85,17 @@ Bu dosya Kişi 4'ün sorumluluğundaki geliştirmeleri ve test sonuçlarını a�
 
 ## Aşama 7.3 — Akademik Arama
 
-- **Durum** · Akademik Arama ekranı tamamlandı. Görsel ve teknik kabul bekleniyor.
+- **Durum** · Akademik Arama ekranı görsel ve teknik olarak kabul edildi.
 - **Git** · `kisi4-arayuz-revizyonu` dalında onaylanan `f74df11aa70e94698fd1871d5fbb84970a123b6b` üzerine çalışıldı. Aşama commit'i için `git log -1 -- arayuz_arama.py`.
 - **Teknik kararlar** · Üç kayıt türü hazır oturumdan aranır. Kısmi isim ve çalışma alanı filtresi birlikte çalışır. Öneriler klavye ve fareyle seçilir. Sonuç kartları mevcut sorguları kullanır ve seçilen kaydın grafına geçiş sağlar. Benzerlikler sayısal skora göre sıralanır ve ondalık ile yüzde biçiminde gösterilir.
 - **Testler** · Önceki 21 testin kapsamı korundu. İki yeni Tkinter testinde öneri seçimi, Enter, filtre, temizleme, sonuç kartları, grafa geçiş ve küçük pencere kaydırması doğrulandı. `python -m unittest discover -v` ile 23/23 geçti. Altı gerçek pencere görüntüsü alındı.
 - **Yapay zekâ katkısı** · Codex arama ekranını, kalıcı testleri ve ekran görüntülerini hazırladı.
-- **Sonraki adım** · Görsel ve teknik onaydan sonra Aşama 7.4.
+
+## Aşama 7.4 — Sorgular ve Benzerlik Sonuçları
+
+- **Durum** · On sorgunun arayüzü ve Benzerlik Sonuçları ekranı hazır. Görsel ve teknik kabul bekleniyor.
+- **Git** · `kisi4-arayuz-revizyonu` dalında `a23fc46fa6bea389230a6b2942acd1d34bd8e8a7` üzerine çalışıldı. Aşama commit'i için `git log -1 -- arayuz_sorgu.py`.
+- **Teknik kararlar** · Dinamik formlar gerçek ad önerileri sunar. Tablolar mevcut sorguların ham sonuçlarından beslenir. Jaccard varsayılan olarak sayısal skora göre azalan sıralanır ve ondalık ile yüzde biçiminde gösterilir. Akademik Arama benzerlik tablosu aynı bileşeni kullanır.
+- **Testler** · Önceki 23 testin doğrulama kapsamı korundu. Tam sonuçlar ve kaydırma, ham skor sıralaması ve eşitlikler, hatalı giriş ve alansız üniversite için dört kalıcı test eklendi. `python -m unittest discover -v` ile 27/27 geçti. Dokuz gerçek Tkinter görüntüsü 980×810 ve 740×500 boyutlarında alındı.
+- **Yapay zekâ katkısı** · Codex sorgu ekranlarını ve testleri hazırladı, ekran görüntülerini aldı.
+- **Sonraki adım** · Görsel ve teknik onaydan sonra Aşama 7.5.

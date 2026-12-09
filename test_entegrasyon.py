@@ -211,17 +211,33 @@ class EntegrasyonTesti(unittest.TestCase):
             self.assertEqual(len(sorgu["values"]), 10)
             girdiler = {1: (HOCA, ""), 2: (HOCA, HEDEF), 3: ("3", ""),
                         5: (HOCA, ""), 6: (BTU, ""), 10: (ML, BTU)}
-            for no, beklenen in SORGU_ORNEKLERI.items():
+            tablo_ornekleri = {
+                1: (("Biomedical Technologies",),),
+                2: ((HOCA, "0"), ("Image Processing", "1"), (HEDEF, "2")),
+                3: (("Cem Ersoy", "11"),),
+                4: (("En büyük bileşendeki akademisyenler", "201"),),
+                5: (("Habil Kalkan", "0,2857"),),
+                6: (("Machine Learning", "4"),),
+                7: (("Shanghai Jiao Tong University / University of Science and Technology of China", "0,2292"),),
+                8: (("Cem Ersoy / Ertan Onur", "0,5833"),),
+                9: (("3D Generative Models", "1", "University College London"),),
+                10: (("Erdem Yavuz", "0,2000", "%20", BTU, ML),),
+            }
+            for no, beklenenler in tablo_ornekleri.items():
                 with self.subTest(sorgu=no):
                     sec(sorgu, no - 1)
                     ad, ikinci = girdiler.get(no, ("", ""))
                     yaz(bilesen(pencere, "ad"), ad)
                     yaz(bilesen(pencere, "ikinci"), ikinci)
                     bilesen(pencere, "calistir").invoke()
-                    metin = sonuc.get("1.0", "end")
-                    self.assertIn(beklenen, metin)
+                    tablo = bilesen(pencere, "sorgu_tablosu")
+                    satirlar = [tuple(map(str, tablo.item(satir, "values")[1:])) for satir in tablo.get_children()]
+                    for beklenen in beklenenler:
+                        self.assertTrue(any(all(deger in satir for deger in beklenen) for satir in satirlar))
+                    if no == 2:
+                        self.assertEqual(satirlar, list(beklenenler))
                     if no == 10:
-                        self.assertTrue(all(BTU in satir for satir in metin.splitlines() if satir))
+                        self.assertTrue(all(BTU in satir for satir in satirlar))
 
             bilesen(pencere, "nav_graflar").invoke()
             pencere.update()
@@ -305,9 +321,9 @@ class EntegrasyonTesti(unittest.TestCase):
                         self.assertEqual(dugme["fg"], "#ffa116")
                         self.assertEqual(bilesen(pencere, "sayfa_basligi")["text"], baslik)
                         if sayfa == "benzerlik":
-                            self.assertEqual(bilesen(pencere, "sorgu").current(), 6)
+                            self.assertTrue(bilesen(pencere, "sorgu").get().startswith("7."))
                         if sayfa == "danisman":
-                            self.assertEqual(bilesen(pencere, "sorgu").current(), 9)
+                            self.assertTrue(bilesen(pencere, "sorgu").get().startswith("10."))
                 pencere.geometry("740x500")
                 pencere.update()
                 cikis = bilesen(pencere, "cikis")

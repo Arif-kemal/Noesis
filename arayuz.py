@@ -18,74 +18,15 @@ from arayuz_duzeni import (
     ARKA_PLAN, HATA, HAZIR, IKINCIL, KART, KENARLIK, METIN, SECILI, VURGU, YAN_MENU,
     ana_sayfayi_kur, etiket, pencere_duzenini_kur,
 )
-from danisman import danisman_oner
+from arayuz_sorgu import sorgu_ekranini_kur
+from arayuz_tablo import JACCARD_ACIKLAMASI, satira_sigdir
 from entegrasyon import (
-    GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul, ekip_sorgusu,
+    GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul,
     eksik_veri_raporu, graf_aramasi, oturumu_yukle,
 )
-from universite_alan import sorgu_6, sorgu_7, sorgu_9
 
 
 VARSAYILAN_VERI = Path(__file__).with_name("akademisyenler.json")
-SORGU_ADLARI = (
-    "1. Akademisyen ve çalışma alanı listelemeleri",
-    "2. BFS ile en kısa bağlantı",
-    "3. Derece merkeziliği",
-    "4. Bağlantılı bileşenler",
-    "5. En benzer 5 akademisyen",
-    "6. Üniversitelerin en güçlü 5 çalışma alanı",
-    "7. En benzer üniversite çiftleri",
-    "8. Farklı üniversitelerdeki benzer akademisyenler",
-    "9. Nadir çalışma alanları",
-    "10. Danışman önerisi",
-)
-
-
-def sorgu_sonucu(oturum, numara, ad="", ikinci="", tur=""):
-    """Sorgu dönüşünü sonuç alanında gösterilecek metne çevirir."""
-    graf = oturum["graflar"][3]
-    satirlar = []
-    if numara == 6:
-        sonuclar = sorgu_6(graf)
-        if ad:
-            if ad not in sonuclar:
-                return f"Üniversite bulunamadı: {ad}"
-            universiteler = [ad]
-        else:
-            universiteler = list(sonuclar)
-        if not universiteler:
-            return "Gösterilecek üniversite yok."
-
-        for universite in universiteler:
-            satirlar.append(universite)
-            if not sonuclar[universite]:
-                satirlar.append("  Çalışma alanı bulunamadı.")
-            for alan, sayi in sonuclar[universite]:
-                satirlar.append(f"  {alan} · {sayi} akademisyen")
-            satirlar.append("")
-    elif numara == 7:
-        sonuclar = sorgu_7(graf)
-        satirlar.append(f"Benzer üniversiteler · {len(sonuclar)} çift\n")
-        for birinci, ikinci, skor in sonuclar:
-            satirlar.append(f"{birinci} / {ikinci} · {skor:.4f}")
-    elif numara == 9:
-        sonuclar = sorgu_9(graf)
-        satirlar.append(f"Nadir çalışma alanları · {len(sonuclar)} alan\n")
-        for alan, sayi, universiteler in sonuclar:
-            satirlar.append(f"{alan} · {sayi} üniversite · {', '.join(universiteler)}")
-    elif numara == 10:
-        alanlar = [alan.strip() for alan in ad.split(",") if alan.strip()]
-        if not alanlar:
-            return "En az bir ilgi alanı girin."
-        sonuclar = danisman_oner(oturum["veri"], alanlar, ikinci)
-        if not sonuclar:
-            return "Eşleşen danışman bulunamadı."
-        for isim, kurum, skor, ortak in sonuclar:
-            kurum = kurum or "Üniversite bilgisi yok"
-            satirlar.append(f"{isim} · {kurum} · skor {skor:.4f} · ortak alanlar: {', '.join(ortak)}")
-    else:
-        satirlar = ekip_sorgusu(oturum, numara, ad, ikinci, tur)
-    return "\n".join(satirlar)
 
 
 def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
@@ -111,6 +52,7 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
     ana_uyari = etiket(ana, "", renk=VURGU, name="ana_uyari", justify="left", wraplength=440)
     calisma = ttk.Frame(icerik)
     akademik_arama = tk.Frame(icerik, bg=ARKA_PLAN)
+    sorgu_sayfasi = tk.Frame(icerik, bg=ARKA_PLAN)
     rehber = tk.Frame(icerik, bg=ARKA_PLAN)
     for bilgi in (
         "Akademik Arama’da grafı ve arama türünü seçip ad girin.",
@@ -120,6 +62,7 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         etiket(rehber, bilgi, renk=METIN, wraplength=440, justify="left").pack(fill="x", pady=(0, 12))
 
     arama_grubu = ttk.Frame(calisma)
+    arama_grubu.pack(fill="x", pady=(0, 10))
     arama = ttk.Frame(arama_grubu)
     arama.pack(fill="x", pady=(10, 4))
     arama_girisi = ttk.Entry(arama, name="arama", font=("Segoe UI", 13))
@@ -136,28 +79,11 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
     graf_secimi = ttk.Combobox(secenekler, name="graf", state="readonly", values=GRAF_ADLARI, width=1)
     graf_secimi.grid(row=1, column=2, sticky="ew")
     graf_secimi.current(0)
-
-    form = ttk.Frame(calisma)
-    form.columnconfigure(1, weight=1)
-    ttk.Label(form, text="Sorgu").grid(row=0, column=0, sticky="w", padx=(0, 10))
-    sorgu_secimi = ttk.Combobox(form, name="sorgu", values=SORGU_ADLARI, state="readonly")
-    sorgu_secimi.grid(row=0, column=1, sticky="ew")
-    sorgu_secimi.current(5)
-
-    sorgu_turu_etiketi = ttk.Label(form, text="Sorgu türü")
-    sorgu_turu_etiketi.grid(row=1, column=0, sticky="w")
-    sorgu_turu = ttk.Combobox(form, name="sorgu_turu", state="readonly")
-    sorgu_turu.grid(row=1, column=1, sticky="ew", pady=(5, 0))
-    ad_etiketi = ttk.Label(form)
-    ad_etiketi.grid(row=2, column=0, sticky="w", padx=(0, 10))
-    ad_girisi = ttk.Entry(form, name="ad")
-    ad_girisi.grid(row=2, column=1, columnspan=2, sticky="ew", pady=(5, 0))
-    ikinci_etiket = ttk.Label(form)
-    ikinci_etiket.grid(row=3, column=0, sticky="w", padx=(0, 10))
-    ikinci_giris = ttk.Entry(form, name="ikinci")
-    ikinci_giris.grid(row=3, column=1, columnspan=2, sticky="ew", pady=(5, 0))
+    graf_aciklamasi = etiket(arama_grubu, "", renk=IKINCIL, boyut=10, justify="left")
+    satira_sigdir(graf_aciklamasi)
 
     sonuc_cercevesi = ttk.Frame(calisma)
+    sonuc_cercevesi.pack(fill="both", expand=True)
     ttk.Label(sonuc_cercevesi, text="Sonuçlar").pack(anchor="w", pady=(2, 5))
     sonuc_alani = tk.Text(
         sonuc_cercevesi, name="sonuc", height=13, width=1, wrap="word", state="disabled",
@@ -195,7 +121,7 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         for ad, dugme in gezinme.items():
             dugme.configure(bg=SECILI if ad == kod else YAN_MENU, fg=VURGU if ad == kod else METIN,
                             font=("Segoe UI", 10, "bold" if ad == kod else "normal"))
-        for panel in (ana, akademik_arama, calisma, rehber, arama_grubu, form, sonuc_cercevesi):
+        for panel in (ana, akademik_arama, calisma, rehber, sorgu_sayfasi):
             panel.pack_forget()
         if kod == "ana":
             ana.pack(fill="x")
@@ -203,19 +129,12 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
             akademik_arama.pack(fill="x")
         elif kod == "rehber":
             rehber.pack(fill="x")
-        else:
+        elif kod == "graflar":
             calisma.pack(fill="x")
-            if kod == "graflar":
-                arama_grubu.pack(fill="x", pady=(0, 10))
-            else:
-                form.pack(fill="x", pady=(0, 10))
-                if kod == "benzerlik":
-                    sorgu_secimi.current(6)
-                elif kod == "danisman":
-                    sorgu_secimi.current(9)
-                sorgu_girislerini_goster()
-            sonuc_cercevesi.pack(fill="both", expand=True)
             sonucu_yaz(ilk_uyari)
+        else:
+            sorgu_sayfasi.pack(fill="x")
+            sorgu_gorunumu_sec(kod)
         sayfa_tuvali.yview_moveto(0)
 
     def sonucu_yaz(metin):
@@ -225,50 +144,21 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         sonuc_alani.yview_moveto(0)
         sonuc_alani.configure(state="disabled")
 
-    def sorgu_girislerini_goster(olay=None):
-        numara = sorgu_secimi.current() + 1
-        for bilesen in (sorgu_turu_etiketi, sorgu_turu, ad_etiketi, ad_girisi, ikinci_etiket, ikinci_giris):
-            bilesen.grid_remove()
-        ad_girisi.delete(0, "end")
-        ikinci_giris.delete(0, "end")
-        adlar = {
-            1: ("Ad", ""), 2: ("Başlangıç akademisyeni", "Hedef akademisyen"),
-            3: ("Sonuç sayısı (boş: 10)", ""), 5: ("Akademisyen adı", ""),
-            6: ("Üniversite (boş: tümü)", ""),
-            10: ("İlgi alanları (virgülle)", "Üniversite (isteğe bağlı)"),
-        }
-        if numara in (1, 3):
-            turler = ("Akademisyen", "Alan", "Üniversite") if numara == 1 else ("Akademisyen", "Alan")
-            sorgu_turu.configure(values=turler)
-            sorgu_turu.current(0)
-            sorgu_turu_etiketi.grid()
-            sorgu_turu.grid()
-        if numara in adlar:
-            birinci, ikinci = adlar[numara]
-            ad_etiketi.configure(text=birinci)
-            ad_etiketi.grid()
-            ad_girisi.grid()
-            if ikinci:
-                ikinci_etiket.configure(text=ikinci)
-                ikinci_etiket.grid()
-                ikinci_giris.grid()
-
-    def sorguyu_goster():
-        numara = sorgu_secimi.current() + 1
-        if not 1 <= numara <= 10:
-            sonucu_yaz("Bir sorgu seçin.")
-            return
-        try:
-            tur = etiket_turleri.get(sorgu_turu.get(), "")
-            metin = sorgu_sonucu(oturum, numara, ad_girisi.get().strip(), ikinci_giris.get().strip(), tur)
-            sonucu_yaz(metin)
-        except ValueError as hata:
-            sonucu_yaz(str(hata))
-
     def arama_turlerini_goster(olay=None):
-        turler = GRAF_TURLERI[graf_secimi.current()]
+        graf_no = graf_secimi.current()
+        turler = GRAF_TURLERI[graf_no]
         tur_secimi.configure(values=[TUR_ADLARI[tur] for tur in turler])
         tur_secimi.current(0)
+        aciklamalar = {
+            1: JACCARD_ACIKLAMASI,
+            2: "Alan–Alan ağırlığı, iki alanı birlikte çalışan akademisyen sayısıdır.",
+            3: "Üniversite–Alan ağırlığı, ilgili alanda çalışan akademisyen sayısıdır.",
+        }
+        if graf_no in aciklamalar:
+            graf_aciklamasi.configure(text=aciklamalar[graf_no])
+            graf_aciklamasi.pack(fill="x", before=dugmeler, pady=(0, 5))
+        else:
+            graf_aciklamasi.pack_forget()
 
     def aramayi_goster(olay=None):
         graf_no = graf_secimi.current()
@@ -329,19 +219,16 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
                 cizim_penceresi.destroy()
             sonucu_yaz(f"Alt graf çizilemedi: {hata}")
 
-    calistir = ttk.Button(form, name="calistir", text="Sorguyu çalıştır", style="Birincil.TButton", command=sorguyu_goster)
-    calistir.grid(row=0, column=2, padx=(8, 0))
     ara = ttk.Button(arama, name="ara", text="Ara", style="Birincil.TButton", command=aramayi_goster)
     ara.pack(side="left", padx=(8, 0))
     alt_graf = ttk.Button(dugmeler, name="alt_graf", text="Alt grafı çiz", command=alt_grafi_goster)
     alt_graf.pack(side="left")
     etiket_turleri = {etiket: tur for tur, etiket in TUR_ADLARI.items()}
     graf_secimi.bind("<<ComboboxSelected>>", arama_turlerini_goster)
-    sorgu_secimi.bind("<<ComboboxSelected>>", sorgu_girislerini_goster)
     arama_turlerini_goster()
-    sorgu_girislerini_goster()
     sayfayi_ac("ana")
 
+    oturum = None
     try:
         oturum = oturumu_yukle(dosya_yolu)
         alanlar = sorted(oturum["graflar"][2].dugumler("alan"))
@@ -362,7 +249,7 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
     if veri_durumu["text"] != "Veri seti hazır":
         veri_durumu.configure(text="Veri yüklenemedi")
         durum_noktasi.itemconfigure("nokta", fill=HATA)
-        for dugme in (calistir, ara, alt_graf):
+        for dugme in (ara, alt_graf):
             dugme.state(["disabled"])
         etiket(akademik_arama, "Aramak için veri setini yükleyin.", renk=HATA).pack(anchor="w")
     if ilk_uyari:
@@ -370,6 +257,7 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         ana_uyari.configure(text=ilk_uyari)
         ana_uyari.pack(fill="x", before=ana.winfo_children()[0], pady=(0, 12))
 
+    sorgu_gorunumu_sec = sorgu_ekranini_kur(sorgu_sayfasi, oturum, ilk_uyari)
 
 def arayuzu_baslat(dosya_yolu=VARSAYILAN_VERI):
     try:
