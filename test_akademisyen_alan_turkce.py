@@ -5,6 +5,9 @@ Sorgu 1 ve 2'de Türkçe karakterli arama testleri (Kişi 2).
 yazılan "istanbul" gibi adlar eskiden bulunamıyordu. Bu testler o hatanın
 geri gelmemesini sağlar.
 
+Ayrıca: Graph sınıfı, küçük örnek veriyle Sorgu 1-3, kısmi isimle arama,
+yazım hatasında öneri ve boş/None girişte programın çökmemesi test edilir.
+
 Çalıştırma:  py -m unittest test_akademisyen_alan_turkce -v
 """
 
@@ -15,15 +18,19 @@ import tempfile
 import unittest
 
 from akademisyen_alan import (
+    KayitBulunamadi,
     akademisyenleri_yukle,
     alandaki_hocalar,
+    en_cok_alanli_hocalar,
+    en_kalabalik_alanlar,
     en_kisa_yol,
     grafi_kur,
     hocanin_alanlari,
     ismi_bul,
     universitedeki_hocalar,
 )
-from models import universiteleri_olustur
+from graph import Graph
+from models import Akademisyen, universiteleri_olustur
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 VERI = os.path.join(KLASOR, "akademisyenler.json")
@@ -95,6 +102,124 @@ class GercekVeriTesti(unittest.TestCase):
     def test_bulunamayan_hala_hata_verir(self):
         with self.assertRaises(ValueError):
             hocanin_alanlari(self.graf, "Olmayan Hoca")
+
+
+class GraphTesti(unittest.TestCase):
+    """Ortak Graph sınıfının temel davranışları."""
+
+    def test_yonsuz_kenar(self):
+        g = Graph()
+        g.kenar_ekle("a", "b")
+        self.assertIn("b", g.komsular("a"))
+        self.assertIn("a", g.komsular("b"))
+        self.assertEqual(g.kenar_sayisi(), 1)
+
+    def test_agirlik_artir(self):
+        g = Graph()
+        g.agirlik_artir("x", "y")
+        g.agirlik_artir("y", "x", 2)
+        self.assertEqual(g.agirlik("x", "y"), 3)
+        self.assertEqual(g.agirlik("y", "x"), 3)
+
+    def test_olmayan_dugum(self):
+        g = Graph()
+        self.assertEqual(g.komsular("yok"), {})
+        self.assertEqual(g.derece("yok"), 0)
+
+    def test_self_loop_eklenmez(self):
+        g = Graph()
+        g.kenar_ekle("a", "a")
+        self.assertEqual(g.kenar_sayisi(), 0)
+
+
+def ornek_hocalar():
+    """Sonuçları elle hesaplanabilen küçük örnek veri."""
+    return [
+        Akademisyen("Ayşe Yılmaz", "Prof. Dr.", "A Üni", "CENG", alanlar={"ML", "CV"}),
+        Akademisyen("John Smith", "Professor", "B Uni", "CS", alanlar={"ML", "Robotics"}),
+        Akademisyen("Can Demir", "Doç. Dr.", "A Üni", "CENG", alanlar={"Robotics"}),
+        Akademisyen("Yalnız Kişi", "Dr.", "C Uni", "CS", alanlar={"Quantum"}),
+    ]
+
+
+def ornek_graf(hocalar):
+    """grafi_kur ile aynı yapıyı dosya okumadan kurar."""
+    graf = Graph("Akademisyen–Alan")
+    for hoca in hocalar:
+        graf.dugum_ekle(hoca.ad, "akademisyen")
+        for alan in hoca.alanlar:
+            graf.dugum_ekle(alan, "alan")
+            graf.kenar_ekle(hoca.ad, alan)
+    return graf
+
+
+class OrnekVeriTesti(unittest.TestCase):
+    """Sorgu 1-3 ve hatalı girişlerin küçük örnek veriyle denenmesi."""
+
+    def setUp(self):
+        hocalar = ornek_hocalar()
+        self.graf = ornek_graf(hocalar)
+        self.universiteler = universiteleri_olustur(hocalar)
+
+    def test_sorgu1(self):
+        self.assertEqual(alandaki_hocalar(self.graf, "ml"), ["Ayşe Yılmaz", "John Smith"])
+        self.assertEqual(hocanin_alanlari(self.graf, "ayse yilmaz"), ["CV", "ML"])
+        self.assertEqual(universitedeki_hocalar(self.universiteler, "a üni"),
+                         ["Ayşe Yılmaz", "Can Demir"])
+
+    def test_sorgu2_bfs(self):
+        self.assertEqual(en_kisa_yol(self.graf, "Ayşe Yılmaz", "Can Demir"),
+                         ["Ayşe Yılmaz", "ML", "John Smith", "Robotics", "Can Demir"])
+
+    def test_sorgu2_baglantisiz(self):
+        self.assertEqual(en_kisa_yol(self.graf, "Ayşe Yılmaz", "Yalnız Kişi"), [])
+
+    def test_sorgu2_kendisiyle(self):
+        self.assertEqual(en_kisa_yol(self.graf, "Can Demir", "Can Demir"), ["Can Demir"])
+
+    def test_sorgu3_derece(self):
+        self.assertEqual(en_kalabalik_alanlar(self.graf, 1), [("ML", 2)])
+        self.assertEqual(en_cok_alanli_hocalar(self.graf, 1), [("Ayşe Yılmaz", 2)])
+
+    def test_turkce_karaktersiz_ve_fazla_bosluk(self):
+        # ş/ğ/ü/ö/ç farkları ve kelime arası fazla boşluk yok sayılır
+        self.assertEqual(hocanin_alanlari(self.graf, "AYSE   yilmaz"), ["CV", "ML"])
+        self.assertEqual(hocanin_alanlari(self.graf, "yalniz kisi"), ["Quantum"])
+
+    def test_kismi_isim_tek_eslesme(self):
+        # "robot" yalnızca "Robotics" içinde geçiyor -> kabul edilir
+        self.assertEqual(alandaki_hocalar(self.graf, "robot"), ["Can Demir", "John Smith"])
+        self.assertEqual(universitedeki_hocalar(self.universiteler, "b"), ["John Smith"])
+
+    def test_kismi_isim_birden_fazla_eslesme(self):
+        # "uni" birden fazla üniversitede geçiyor -> tahmin edilmez, öneri verilir
+        with self.assertRaises(KayitBulunamadi) as hata:
+            universitedeki_hocalar(self.universiteler, "uni")
+        self.assertIn("Bunu mu demek istediniz", str(hata.exception))
+
+    def test_yazim_hatasinda_oneri(self):
+        with self.assertRaises(KayitBulunamadi) as hata:
+            hocanin_alanlari(self.graf, "Ayse Yilmas")
+        self.assertIn("Ayşe Yılmaz", str(hata.exception))
+
+    def test_hatali_giris_cokmez(self):
+        with self.assertRaises(KayitBulunamadi):
+            hocanin_alanlari(self.graf, "Olmayan Kişi")
+        with self.assertRaises(KayitBulunamadi):
+            alandaki_hocalar(self.graf, "")
+        with self.assertRaises(KayitBulunamadi):
+            alandaki_hocalar(self.graf, "   ")
+        with self.assertRaises(KayitBulunamadi):
+            en_kisa_yol(self.graf, None, "Can Demir")
+
+    def test_bos_giris_mesaji(self):
+        with self.assertRaises(KayitBulunamadi) as hata:
+            hocanin_alanlari(self.graf, "")
+        self.assertEqual(str(hata.exception), "Lütfen bir akademisyen adı girin.")
+
+    def test_hata_valueerror_olarak_da_yakalanir(self):
+        # Menüde "except ValueError" yazan eski kodlar bozulmasın
+        self.assertTrue(issubclass(KayitBulunamadi, ValueError))
 
 
 class BaskaKlasordenCalistirmaTesti(unittest.TestCase):
