@@ -217,4 +217,6 @@ Bonus puanı grup genelindeki zorunlu işlerin çalışmasına bağlıdır. Grup
 - [Python 3.12 time.perf_counter belgesi](https://docs.python.org/3.12/library/time.html#time.perf_counter).
 - [NetworkX ağırlıklı modülerlik algoritması](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.community.modularity_max.greedy_modularity_communities.html).
 
-İlk dal taslağında ChatGPT yardımı beyan edilmişti. Bu güncellemede OpenAI Codex kod denetimi, değişikliklerin yazımı, test senaryoları, testlerin ve ölçümlerin çalıştırılması, sonuçların doğrulanması ve Türkçe rapor/sunum hazırlanmasında kullanıldı. Sayılar Python çalıştırmalarından alınmıştır. Ekip üyelerinin kodu, ölçüm yöntemini ve sonuçları kendi sözleriyle açıklaması gerekir.
+### Yapay Zekâ Kullanım Beyanı
+
+Projenin geliştirilmesi sırasında Jaccard benzerlik algoritmasının Python ile uygulanması, Brute Force ve Inverted Index yöntemlerinin karşılaştırılması ve NetworkX kütüphanesiyle topluluk tespiti gibi teknik konularda yapay zekâ desteğinden yararlanılmıştır. Ayrıca kodların geliştirilmesi, olası hataların belirlenmesi, test senaryolarının hazırlanması ve teknik sonuçların raporlanması süreçlerinde ChatGPT ve Codex araçları kullanılmıştır.
