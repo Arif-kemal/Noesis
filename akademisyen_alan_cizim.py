@@ -98,7 +98,10 @@ def genel_gorunum_ciz(graf, dosya_adi="ciktilar/genel_gorunum.png"):
 # ============================================================
 
 if __name__ == "__main__":
-    graf = grafi_kur("akademisyenler.json")
+    # Yollar bu dosyanın klasörüne göre kurulur; böylece betik başka bir
+    # klasörden çalıştırılsa da veriyi bulur, çıktıyı aynı yere yazar.
+    klasor = os.path.dirname(os.path.abspath(__file__))
+    graf = grafi_kur(os.path.join(klasor, "akademisyenler.json"))
     print("Çiziliyor, birkaç saniye sürebilir...")
-    dosya = genel_gorunum_ciz(graf)
+    dosya = genel_gorunum_ciz(graf, os.path.join(klasor, "ciktilar", "genel_gorunum.png"))
     print("Kaydedildi:", dosya)
