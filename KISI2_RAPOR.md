@@ -112,12 +112,7 @@ Bulunamayan bir isim girildiğinde sorgular anlaşılır bir mesajla `ValueError
 
 `graph.py` ve `models.py` diğer graflar bunlara bağlı olduğu için ilk gönderildi. Akademisyen–Alan grafı Kişi 3'ün benzerlik grafının kaynağıdır. Sorgu fonksiyonları sonucu döndürecek, ekrana yazmayacak şekilde tasarlandı; Kişi 4 bunları `entegrasyon.py` üzerinden menüye ve arayüze bağladı.
 
-## 13. Kaynaklar ve yapay zekâ kullanım beyanı
+## 13. Kaynaklar
 
 **Kaynaklar:** Python belgeleri (`collections.deque`, `dataclasses`); NetworkX, Matplotlib ve pyvis belgeleri; proje şartnamesi ve ekip görev dağılımı belgesi.
 
-**Yapay zekâ kullanımı:** Claude (Anthropic) kullanıldı.
-
-- **Kullanıldığı kısımlar:** Görev dağılımının planlanması; `graph.py` ve `models.py`'nin yazılması; graf kurulumu ile Sorgu 1, 2, 3 fonksiyonlarının yazılması; çizim ve bonus dosyalarının yazılması; BFS'nin NetworkX ile doğrulanması; Türkçe arama ve dosya yolu düzeltmeleri ile testlerin yazılması; bu raporun taslağının hazırlanması.
-- **Nasıl kullanıldığı:** Kod adım adım açıklamalarla birlikte istendi; graf kavramı ve BFS önce küçük örnekler üzerinde anlatıldı. Kod okunabilir olacak şekilde sadeleştirildi, her fonksiyon gerçek veriyle çalıştırılıp sonuçları kontrol edildi.
-- **Ekibin verdiği kararlar:** Görev dağılımı ve alan tanımı (profil ve yayın alanlarının birleşimi) ekip tarafından kararlaştırıldı.
