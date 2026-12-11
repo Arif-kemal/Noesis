@@ -12,6 +12,7 @@ yazım farkları temizlenmiş halde.
 Çalıştırma (Noesis klasöründe):  py akademisyen_alan.py
 """
 
+import os
 from collections import deque
 
 from graph import Graph
@@ -94,14 +95,25 @@ def dugum_adi(dugum):
     return dugum
 
 
+def karsilastirma_anahtari(metin):
+    """İsimleri büyük/küçük harfe bakmadan karşılaştırmak için kullanılır.
+    .lower() Türkçe "İ" harfinde yanlış sonuç verir: "İ".lower() tek bir
+    "i" değil, "i" + birleşen nokta (i̇) olur ve "istanbul" ile eşleşmez.
+    Bu yüzden casefold() sonrasında bu noktayı siliyoruz (veri.py'deki
+    yöntemin aynısı). Ayrıca noktasız "ı"yı da "i" sayıyoruz: "HAKKI" girdisi
+    "hakki" olur ama veride "Hakkı" yazar; Türkçe klavyesi olmayan biri de
+    "hakki" yazabilir."""
+    return metin.strip().casefold().replace("i̇", "i").replace("ı", "i")
+
+
 def ismi_bul(girilen, isimler):
     """Kullanıcının yazdığı ismi listede arar.
-    Büyük/küçük harfe ve baştaki/sondaki boşluklara bakmaz.
+    Büyük/küçük harfe (Türkçe İ dahil) ve baştaki/sondaki boşluklara bakmaz.
     Bulursa verideki karşılığını (düğümün kendisini), bulamazsa None döndürür."""
-    aranan = girilen.strip().lower()
+    aranan = karsilastirma_anahtari(girilen)
 
     for isim in isimler:
-        if dugum_adi(isim).lower() == aranan:
+        if karsilastirma_anahtari(dugum_adi(isim)) == aranan:
             return isim
 
     return None
@@ -254,8 +266,10 @@ def en_kalabalik_alanlar(graf, kac_tane=10):
 # ============================================================
 
 if __name__ == "__main__":
-    graf = grafi_kur("akademisyenler.json")
-    akademisyenler = akademisyenleri_yukle("akademisyenler.json")
+    # Veri yolu bu dosyanın klasörüne göre kurulur (başka klasörden de çalışsın).
+    veri_dosyasi = os.path.join(os.path.dirname(os.path.abspath(__file__)), "akademisyenler.json")
+    graf = grafi_kur(veri_dosyasi)
+    akademisyenler = akademisyenleri_yukle(veri_dosyasi)
     universiteler = universiteleri_olustur(akademisyenler)
 
     print(graf)
