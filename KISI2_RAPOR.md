@@ -1,6 +1,6 @@
 # Noesis | Kişi 2 raporu
 
-11 Aralık 2026 · Akademik Uzmanlık Ağı · Ortak sınıflar ve Akademisyen–Alan grafı
+12 Aralık 2026 · Akademik Uzmanlık Ağı · Ortak sınıflar ve Akademisyen–Alan grafı
 
 ## 1. Görev kapsamı
 
@@ -57,7 +57,12 @@ Graf **iki parçalıdır**: kenarlar yalnızca bir akademisyeni çalıştığı 
 | `hocanin_alanlari` | Bu hocanın alanları ne? | Hoca düğümünün komşuları |
 | `universitedeki_hocalar` | Bu üniversitede kimler var? | `Universite` nesnesinin hoca listesi |
 
-Aramalar büyük/küçük harfe, baştaki/sondaki boşluklara ve Türkçe karakterlere duyarsızdır: "ismail hakki toroslu" girişi "İsmail Hakkı Toroslu"yu bulur. Örnek: "Machine Learning" alanında 36 hoca, Bursa Teknik Üniversitesi'nde 6 hoca var.
+Kullanıcının yazdığı isim `ismi_coz` fonksiyonuyla verideki karşılığına çevrilir:
+
+- **Yazım farkları yok sayılır:** büyük/küçük harf, Türkçe karakterler (ı, ş, ğ, ü, ö, ç), aksanlı harfler ve fazla boşluklar. "ismail hakki toroslu" ya da "haydar ozkan" girişi doğru hocayı bulur. Türkçe "İ" harfi `.lower()` ile yanlış küçültüldüğü için harfler önce bir çeviri tablosuyla İngilizce karşılıklarına çevrilir.
+- **Kısmi isim kabul edilir:** girilen metni içeren tek bir kayıt varsa o seçilir. "bursa teknik" girişi Bursa Teknik Üniversitesi'ni bulur. Birden fazla kayıt eşleşirse tahmin yapılmaz, seçenekler önerilir.
+
+Örnek: "Machine Learning" alanında 36 hoca, Bursa Teknik Üniversitesi'nde 6 hoca var.
 
 ## 6. Sorgu 2: en kısa bağlantı yolu (BFS)
 
@@ -101,7 +106,22 @@ Resimde ortada yoğun bir yapay zekâ kümesi (Machine Learning, Computer Vision
 
 ## 10. Hata yönetimi ve testler
 
-Bulunamayan bir isim girildiğinde sorgular anlaşılır bir mesajla `ValueError` fırlatır (örneğin `'Uzay Madenciliği' adında bir alan bulunamadı.`); menü bunu yakalar, program çökmez. Betikler hangi klasörden çalıştırılırsa çalıştırılsın veri ve çıktı yollarını kendi konumlarına göre bulur. `test_akademisyen_alan_turkce.py` dosyasındaki 12 test, arama ve sorguları gerçek veriyle doğruluyor.
+Bulunamayan bir isim girildiğinde sorgular `KayitBulunamadi` hatası fırlatır. Bu sınıf `ValueError`'dan türediği için menüdeki `except ValueError` blokları onu da yakalar; program çökmez. Hata mesajı doğrudan kullanıcıya gösterilebilir:
+
+| Giriş | Mesaj |
+|---|---|
+| `Machin Lerning` (yazım hatası) | 'Machin Lerning' adında bir alan bulunamadı. Bunu mu demek istediniz: Machine Learning, Robust Machine Learning, Machine Learning Systems? |
+| `teknik` (birden fazla eşleşme) | 'teknik' adında bir üniversite bulunamadı. Bunu mu demek istediniz: Bursa Teknik Üniversitesi, Gebze Teknik Üniversitesi, İstanbul Teknik Üniversitesi? |
+| boş giriş ya da `None` | Lütfen bir akademisyen adı girin. |
+
+Öneriler Python'un `difflib` modülüyle, girilen metne en çok benzeyen kayıtlar seçilerek üretilir. Betikler hangi klasörden çalıştırılırsa çalıştırılsın veri ve çıktı yollarını kendi konumlarına göre bulur.
+
+`test_akademisyen_alan_turkce.py` dosyasında 28 test var:
+
+- `Graph` sınıfı: yönsüz kenar, ağırlık artırma, olmayan düğüm, düğümün kendine bağlanmaması.
+- Sonuçları elle hesaplanabilen 4 hocalık örnek veriyle Sorgu 1-3; bağlantısız iki hoca (boş yol) ve hocanın kendisine olan yol dahil.
+- Arama: Türkçe karaktersiz yazım, kısmi isim, yazım hatasında öneri, boş ve `None` giriş.
+- Gerçek veriyle sorgular ve betiğin başka bir klasörden çalıştırılması.
 
 ## 11. Sınırlılıklar
 
@@ -114,5 +134,5 @@ Bulunamayan bir isim girildiğinde sorgular anlaşılır bir mesajla `ValueError
 
 ## 13. Kaynaklar
 
-**Kaynaklar:** Python belgeleri (`collections.deque`, `dataclasses`); NetworkX, Matplotlib ve pyvis belgeleri; proje şartnamesi ve ekip görev dağılımı belgesi.
+**Kaynaklar:** Python belgeleri (`collections.deque`, `dataclasses`, `difflib`, `unicodedata`); NetworkX, Matplotlib ve pyvis belgeleri; proje şartnamesi ve ekip görev dağılımı belgesi.
 
