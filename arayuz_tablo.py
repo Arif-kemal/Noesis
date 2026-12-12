@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Sonuç tabloları ve sayısal sıralama.
+"""kişi 4 sorumluluğu sonuç tabloları ve sayısal sıralama
 
-Sonuç tablolarını oluşturur ve ham sayısal değerlerle sıralama yapar.
-"""
+sonuçları tabloya koyar ve sayıları gerçek değerlerine göre sıralar"""
 
 import tkinter as tk
 from functools import partial
@@ -49,7 +48,7 @@ def jaccard_bilgisi(ust):
 
 
 def sonuc_tablosu(ust, sutunlar, satirlar, skor_sutunu=None, ad="sorgu_tablosu", yukseklik=7, ayrinti=False):
-    """Sütun tanımı başlık, genişlik ve değer türünden oluşur."""
+    """sütun için başlık genişlik ve veri türü tutulur"""
     cerceve = tk.Frame(ust, bg=KART)
     cerceve.pack(fill="x")
     stil = ttk.Style(ust)
