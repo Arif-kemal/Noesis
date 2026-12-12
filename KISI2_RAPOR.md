@@ -29,7 +29,7 @@ Graf **komşuluk listesi** (sözlük içinde sözlük) olarak tutulur; her düğ
 _adj = {"Ayşe": {"ML": 1, "CV": 1}, "ML": {"Ayşe": 1, "John": 1}, ...}
 ```
 
-Sorguların çoğu "bu düğümün komşuları kim?" sorusuna dayandığı için bu yapı uygun: cevap tek adımda gelir. Graf ayrıca çok seyrek (1.039 düğüm, 1.639 kenar); komşuluk matrisi bir milyondan fazla hücrenin neredeyse tamamını boş bırakırdı.
+Sorguların çoğu "bu düğümün komşuları kim?" sorusuna dayandığı için bu yapı uygun: cevap tek adımda gelir. Graf ayrıca çok seyrek (1.037 düğüm, 1.639 kenar); komşuluk matrisi bir milyondan fazla hücrenin neredeyse tamamını boş bırakırdı.
 
 Temel metotlar: `dugum_ekle`, `kenar_ekle`, `agirlik_artir` (ağırlıklı graflar için), `komsular`, `derece`, `dugumler(tur)`, `kenarlar` ve yalnızca çizim için `to_networkx`. Algoritmalar bu sınıf üzerinde saf Python ile yazıldı.
 
@@ -39,10 +39,10 @@ Graf **iki parçalıdır**: kenarlar yalnızca bir akademisyeni çalıştığı 
 
 | Ölçü | Değer |
 |---|---:|
-| Akademisyen / alan düğümü | 202 / 837 |
+| Akademisyen / alan düğümü | 202 / 835 |
 | Kenar | 1.639 |
 | Hoca başına alan (ortalama / en az / en çok) | 8,1 / 5 / 11 |
-| Yalnızca tek hocanın çalıştığı alan | 595 (%71) |
+| Yalnızca tek hocanın çalıştığı alan | 593 (%71) |
 | Bağlantılı bileşen | 2 |
 
 İkinci bileşen, alanlarını başka hiçbir hocayla paylaşmayan tek bir hocadan oluşuyor.
@@ -78,9 +78,9 @@ Graf ağırlıksız olduğu için BFS en kısa yolu garanti eder. Başlangıç h
 
 | Yol uzunluğu (adım) | 2 | 4 | 6 | 8 | 10 | 12 |
 |---|---:|---:|---:|---:|---:|---:|
-| Çift sayısı | 2.674 | 10.524 | 6.365 | 507 | 29 | 1 |
+| Çift sayısı | 2.681 | 10.544 | 6.343 | 502 | 29 | 1 |
 
-20.301 çiftin 20.100'ü bağlantılı. Ortalama yol 4,48 adım, yani iki hoca arasında ortalama 1,2 ara hoca var.
+20.301 çiftin 20.100'ü bağlantılı. Ortalama yol 4,47 adım, yani iki hoca arasında ortalama 1,2 ara hoca var.
 
 ## 7. Sorgu 3: merkezi düğümler (derece)
 
@@ -125,7 +125,7 @@ Bulunamayan bir isim girildiğinde sorgular `KayitBulunamadi` hatası fırlatır
 
 ## 11. Sınırlılıklar
 
-- "High Performance Computing" / "High-Performance Computing" gibi tireli yazımlar ayrı alan olarak kalıyor; veri normalizasyonunda düzeltilmeli.
+- Kişi 1'in veri düzeltmesiyle "High Performance Computing" / "High-Performance Computing" ve "Time Series Analysis" / "Time-Series Analysis" artık tek alan sayılıyor. "Performance Modeling" / "Performance Modelling" gibi başka yazım farkları hâlâ ayrı alan olarak kalıyor.
 - Genel görünüm çiziminin ortasındaki yoğun bölgede bazı etiketler birbirine yakın düşüyor; ayrıntı için etkileşimli sayfa kullanılabilir.
 
 ## 12. Ekip entegrasyonu
