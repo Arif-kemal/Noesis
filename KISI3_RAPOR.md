@@ -164,4 +164,4 @@ Bonus topluluk tespitinde yedi topluluk elde edilmiştir. Bunların altısı bir
 
 ### Yapay Zekâ Kullanım Beyanı
 
-Projenin geliştirilmesi sırasında Jaccard benzerlik algoritmasının Python ile uygulanması, Brute Force ve Inverted Index yöntemlerinin karşılaştırılması ve NetworkX kütüphanesiyle topluluk tespiti gibi teknik konularda yapay zekâ desteğinden yararlanılmıştır. Ayrıca kodların geliştirilmesi, olası hataların belirlenmesi, test senaryolarının hazırlanması ve teknik sonuçların raporlanması süreçlerinde ChatGPT ve Codex araçları kullanılmıştır.
+Projenin geliştirilmesi sırasında Jaccard benzerlik algoritmasının Python ile uygulanması, Brute Force ve Inverted Index yöntemlerinin karşılaştırılması ve NetworkX kütüphanesiyle topluluk tespiti gibi teknik konularda yapay zekâ desteğinden yararlanılmıştır. Ayrıca  olası hataların belirlenmesi, teknik sonuçların raporlanması süreçlerinde ChatGPT ve Codex araçları kullanılmıştır.
