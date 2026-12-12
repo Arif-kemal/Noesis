@@ -1,4 +1,4 @@
-# Noesis | Kişi 3 denetim ve geliştirme raporu
+# Noesis | Kişi 3 Raporu
 
 6 Aralık 2026 · Akademik Uzmanlık Ağı · Akademisyen benzerlik grafı
 
