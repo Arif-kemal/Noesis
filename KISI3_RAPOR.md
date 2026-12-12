@@ -1,4 +1,4 @@
-# Noesis – Kişi3 Raporu
+# Noesis – Kişi 3 Raporu
 
 
 
