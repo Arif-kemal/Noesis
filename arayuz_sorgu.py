@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Akademik sorgu ekranları.
+"""kişi 4 sorumluluğu akademik sorgu ekranları
 
-On sorgunun giriş alanlarını, açıklamalarını ve sonuçlarının gösterimini yönetir.
-"""
+on sorgunun girişlerini açıklamalarını ve sonuçlarını yönetir"""
 
 import tkinter as tk
 from tkinter import ttk
@@ -42,7 +41,7 @@ ANLAMLAR = {
 
 
 def sorgu_verisini_hazirla(oturum, no, ad, ikinci, tur):
-    """Mevcut sorguların dönüşlerini başlıklara ve ham tablo satırlarına çevirir."""
+    """sorgudan gelen sonuçları tablo başlıklarına ve sıralamaya uygun ham satırlara çevirir"""
     kaynak, benzerlik_grafi, _, kurum_grafi = oturum["graflar"]
     veri = oturum["veri"]
     ek = ""
@@ -209,7 +208,7 @@ def onerili_girdi(ust, ad, calistir, adaylari_ele=None, *, secilince=None, degis
 
 
 def sorgu_ekranini_kur(sayfa, oturum, uyari=""):
-    """Sorgular ve benzerlik sayfalarında aynı ekrandan yararlanır."""
+    """sorgu ve benzerlik sayfaları aynı ekranı kullanır"""
     graf = oturum["graflar"][3] if oturum is not None else None
     adlar = {
         "akademisyen": sorted(oturum["veri"]) if oturum is not None else [],
