@@ -1,8 +1,7 @@
-"""Kişi 4 sorumluluğu: Dört grafın ve on sorgunun entegrasyonu.
+"""kişi 4 sorumluluğu dört grafın ve on sorgunun entegrasyonu
 
-Veriyi bir kez okuyup dört grafı mevcut ekip kurucularıyla hazırlar.
-Komut satırı ve Tkinter için graf aramasını ve ekip sorgularının bağlantılarını sağlar.
-"""
+veriyi bir kere okuyup ekipteki graf kurucularıyla dört grafı oluşturur
+menü ve tkinter için graf aramasını ve sorgu bağlantılarını sağlar"""
 
 import akademisyen_alan as akademisyen_alan
 import akademisyen_benzerlik as benzerlik
@@ -63,7 +62,7 @@ def dugumu_bul(graf, tur, ad):
 
 
 def graf_aramasi(oturum, graf_no, tur, ad, alan=""):
-    """Seçilen grafın düğümlerinde ara, tek sonuçta ilişkilerini göster."""
+    """seçilen grafta düğüm arar tek sonuç varsa bağlantılarını gösterir"""
     if tur not in GRAF_TURLERI[graf_no]:
         raise ValueError("Bu graf seçilen arama türünü desteklemiyor.")
     if not ad and not alan:
@@ -114,7 +113,7 @@ def graf_aramasi(oturum, graf_no, tur, ad, alan=""):
 
 
 def ekip_sorgusu(oturum, numara, ad="", ikinci="", tur=""):
-    """Sorgu 1–5 ve 8'in ekip fonksiyonlarını çağırıp metin satırları döndürür."""
+    """sorgu 1 2 3 4 5 ve 8 için ekip fonksiyonlarını çağırıp sonuçları metin olarak verir"""
     kaynak, benzerlik_grafi, _, _ = oturum["graflar"]
     satirlar = []
     if numara == 1:
