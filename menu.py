@@ -9,7 +9,7 @@ from pathlib import Path
 
 from danisman import danisman_oner
 from entegrasyon import (
-    GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul, ekip_sorgusu,
+    GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, adi_coz, danisman_girdilerini_coz, dugumu_bul, ekip_sorgusu,
     eksik_veri_raporu, oturumu_yukle,
 )
 from universite_alan import sorgu_6, sorgu_7, sorgu_9
@@ -38,10 +38,11 @@ def universitelerin_alanlarini_yaz(graf):
     sonuclar = sorgu_6(graf)
     ad = input("Üniversite adı (tümü için Enter): ").strip()
     if ad:
-        if ad not in sonuclar:
-            print(f"Üniversite bulunamadı: {ad}")
+        try:
+            universiteler = [adi_coz(ad, sonuclar, "universite")]
+        except ValueError as hata:
+            print(hata)
             return
-        universiteler = [ad]
     else:
         universiteler = list(sonuclar)
 
@@ -80,10 +81,15 @@ def nadir_alanlari_yaz(graf):
         print(f"{alan} · {sayi} üniversite · {', '.join(universiteler)}")
 
 
-def danisman_onerilerini_yaz(akademisyenler):
-    alanlar = input("İlgi alanları (virgülle ayırın): ").split(",")
+def danisman_onerilerini_yaz(oturum):
+    metin = input("İlgi alanları (virgülle ayırın): ")
     universite = input("Üniversite adı (tümü için Enter): ")
-    sonuclar = danisman_oner(akademisyenler, alanlar, universite)
+    try:
+        alanlar, universite = danisman_girdilerini_coz(oturum, metin, universite)
+    except ValueError as hata:
+        print(f"Eşleşen danışman bulunamadı. {hata}")
+        return
+    sonuclar = danisman_oner(oturum["veri"], alanlar, universite)
     if not sonuclar:
         print("Eşleşen danışman bulunamadı.")
         return
@@ -220,7 +226,7 @@ def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
             elif secim == "9":
                 nadir_alanlari_yaz(graf)
             elif secim == "10":
-                danisman_onerilerini_yaz(oturum["veri"])
+                danisman_onerilerini_yaz(oturum)
             elif secim == "13":
                 from veri_topla import veri_yonetimi_menusu
 

@@ -11,7 +11,7 @@ from arayuz_arama import kart_metni, liste_kur, panel_kur
 from arayuz_duzeni import HATA, IKINCIL, KART, SECILI, VURGU, etiket
 from arayuz_tablo import jaccard_bilgisi, satira_sigdir, sonuc_tablosu
 from danisman import danisman_oner
-from entegrasyon import ad_anahtari, dugumu_bul
+from entegrasyon import ad_eslesmeleri, danisman_girdilerini_coz, dugumu_bul
 from universite_alan import sorgu_6, sorgu_7, sorgu_9
 
 
@@ -48,10 +48,8 @@ def sorgu_verisini_hazirla(oturum, no, ad, ikinci, tur):
     skor_sutunu = None
     if no == 1:
         if tur == "universite":
-            ad = akademisyen.dugum_adi(dugumu_bul(kurum_grafi, tur, ad))
             sonuc = akademisyen.universitedeki_hocalar(oturum["universiteler"], ad)
         else:
-            ad = akademisyen.dugum_adi(dugumu_bul(kaynak, tur, ad))
             if tur == "alan":
                 sonuc = akademisyen.alandaki_hocalar(kaynak, ad)
             else:
@@ -59,9 +57,7 @@ def sorgu_verisini_hazirla(oturum, no, ad, ikinci, tur):
         sutunlar = (("Çalışma alanı" if tur == "akademisyen" else "Akademisyen", 285, "metin"),)
         satirlar = [(isim,) for isim in sonuc]
     elif no == 2:
-        baslangic = akademisyen.dugum_adi(dugumu_bul(kaynak, "akademisyen", ad))
-        hedef = akademisyen.dugum_adi(dugumu_bul(kaynak, "akademisyen", ikinci))
-        yol = akademisyen.en_kisa_yol(kaynak, baslangic, hedef)
+        yol = akademisyen.en_kisa_yol(kaynak, ad, ikinci)
         sutunlar = (("Düğüm", 260, "metin"), ("Başlangıçtan uzaklık", 155, "sayi"))
         satirlar = [(isim, i) for i, isim in enumerate(yol)]
         ek = f"BFS mesafesi · {len(yol)-1} kenar" if yol else "Bu iki akademisyen arasında bağlantı yok."
@@ -119,13 +115,11 @@ def sorgu_verisini_hazirla(oturum, no, ad, ikinci, tur):
         sutunlar = (("Çalışma alanı", 210, "metin"), ("Üniversite sayısı", 135, "sayi"), ("Üniversiteler", 245, "metin"))
         satirlar = [(alan, sayi, ", ".join(kurumlar)) for alan, sayi, kurumlar in sorgu_9(kurum_grafi)]
     else:
-        alanlar = [alan.strip() for alan in ad.split(",") if alan.strip()]
-        if not alanlar:
-            raise ValueError("En az bir ilgi alanı girin.")
+        alanlar, universite = danisman_girdilerini_coz(oturum, ad, ikinci)
         sutunlar = (("Akademisyen", 185, "metin"),) + SKOR_SUTUNLARI + (UNIVERSITE, ORTAK_ALANLAR)
         skor_sutunu = 1
         satirlar = [(isim, skor, skor, kurum or "Bilgi yok", ", ".join(ortak))
-                    for isim, kurum, skor, ortak in danisman_oner(veri, alanlar, ikinci)]
+                    for isim, kurum, skor, ortak in danisman_oner(veri, alanlar, universite)]
         if not satirlar:
             ek = "Eşleşen danışman bulunamadı."
     return sutunlar, satirlar, skor_sutunu, ek
@@ -149,10 +143,8 @@ def onerili_girdi(ust, ad, calistir, adaylari_ele=None, *, secilince=None, degis
         metin = deger.get().rsplit(",", 1)[-1].strip() if coklu else deger.get().strip()
         if not adaylar or not metin:
             return
-        anahtar = ad_anahtari(metin, tur)
-        eslesenler = [isim for isim in adaylar if anahtar in ad_anahtari(isim, tur)]
-        if adaylari_ele is not None:
-            eslesenler = adaylari_ele(eslesenler)
+        uygun_adaylar = adaylari_ele(adaylar) if adaylari_ele is not None else adaylar
+        eslesenler = ad_eslesmeleri(metin, uygun_adaylar, tur)
         if eslesenler:
             oneriler.delete(0, "end")
             oneriler.insert("end", *eslesenler)

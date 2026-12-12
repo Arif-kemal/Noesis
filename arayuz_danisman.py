@@ -11,7 +11,7 @@ from arayuz_duzeni import HATA, IKINCIL, KART, SECILI, VURGU, etiket
 from arayuz_sorgu import onerili_girdi
 from arayuz_tablo import satira_sigdir, sayiyi_goster
 from danisman import danisman_oner
-from entegrasyon import ad_anahtari
+from entegrasyon import adi_coz
 
 
 def danisman_kartini_yaz(govde, sira, ad, kurum, skor, ortak_alanlar, grafi_ac):
@@ -132,21 +132,6 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
             yazilan_alani_ekle()
         return "break"
 
-    def universiteyi_bul(metin):
-        if not metin:
-            return None
-        anahtar = ad_anahtari(metin, "universite")
-        eslesenler = []
-        for ad in universiteler:
-            kurum = ad_anahtari(ad, "universite")
-            if anahtar == kurum:
-                return ad
-            if anahtar and anahtar in kurum:
-                eslesenler.append(ad)
-        if len(eslesenler) == 1:
-            return eslesenler[0]
-        raise ValueError("Üniversite bulunamadı veya birden fazla eşleşme var. Önerilerden bir üniversite seçin.")
-
     def onerileri_goster(olay=None):
         sonuc.pack_forget()
         mesaj_yaz("")
@@ -155,10 +140,11 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
         if not secilenler:
             mesaj_yaz("Öneri almak için en az bir çalışma alanı seçin.")
             return "break"
+        metin = universite_girisi.get().strip()
         try:
-            kurum = universiteyi_bul(universite_girisi.get().strip())
+            kurum = adi_coz(metin, universiteler, "universite") if metin else None
         except ValueError as hata:
-            mesaj_yaz(str(hata))
+            mesaj_yaz(f"Üniversite bulunamadı veya seçim belirsiz. {hata}")
             return "break"
         if kurum:
             universite_girisi.delete(0, "end")
