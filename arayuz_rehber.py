@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Kullanım rehberi.
+"""kişi 4 sorumluluğu kullanım rehberi
 
-Graf kavramlarını, uygulama ekranlarını ve çizim araçlarını açıklar.
-"""
+graf kavramlarını ekranları ve çizim araçlarını açıklar"""
 
 import tkinter as tk
 
