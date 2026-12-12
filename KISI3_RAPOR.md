@@ -1,8 +1,6 @@
 # Noesis | Kişi 3 Raporu
 
-6 Aralık 2026 · Akademik Uzmanlık Ağı · Akademisyen benzerlik grafı
 
-13 Aralık 2026 dokümantasyon güncellemesi. Veri ve çalışma sonuçları 11 Aralık 2026 tarihinde `440706d0c8c0a537bf059fdb72ad56c2d799e78a` commit'i üzerinde gerçekleştirilen Windows denetimine aittir. Sonraki `cc50ef1` sürümünde Kişi 3 algoritmaları değişmemiştir; ekip genelindeki yeni değişikliklerin regresyon testleri henüz yeniden çalıştırılmamıştır.
 
 ## 1. Amaç
 
