@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Danışman önerisi arayüzü.
+"""kişi 4 sorumluluğu danışman önerisi arayüzü
 
-İlgi alanı seçimini, üniversite filtresini ve benzerliğe göre danışman sonuçlarının gösterimini yönetir.
-"""
+ilgi alanı seçimini üniversite filtresini ve danışman sonuçlarını gösterir"""
 
 import tkinter as tk
 from functools import partial
@@ -175,7 +174,7 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
         etiket(sonuc_govdesi, f"{len(satirlar)} öneri · Skora göre sıralı", KART, IKINCIL,
                name="danisman_sonuc_sayisi").pack(fill="x")
         ayir(sonuc_govdesi)
-        # Algoritmanın ham Jaccard skoruna göre verdiği sıra korunur.
+        # sonuçların jaccard skoruna göre gelen sırasını koruyoruz
         for sira, (ad, kurum, skor, ortak_alanlar) in enumerate(satirlar, 1):
             danisman_kartini_yaz(sonuc_govdesi, sira, ad, kurum, skor, ortak_alanlar, grafi_ac)
         sonuc.pack(fill="x", pady=(0, 11), before=aciklama)
