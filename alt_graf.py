@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Alt graf görselleştirmesi.
+"""kişi 4 sorumluluğu alt graf görselleştirmesi
 
-Seçilen düğümü, komşularını ve aralarındaki kenarları çizerek alt grafı görselleştirir.
-"""
+seçilen düğümü komşularını ve aralarındaki bağlantıları çizer"""
 
 from math import cos, pi, sin
 from textwrap import fill
@@ -34,10 +33,11 @@ def _dugum_adi(dugum):
 
 
 def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None, *, koyu=False) -> Figure:
-    """Merkez ve doğrudan komşularını çizer, pencere açmadan Figure döndürür.
+    """merkezi ve komşularını çizer pencere açmadan figure döndürür
 
-    Merkez grafın özgün anahtarıdır. Bulunamazsa ValueError oluşur.
-    Ağırlık seçimi None ise grafın 1'den farklı ağırlığı olup olmadığına bakılır.
+    merkez grafın kendi düğüm anahtarı olmalı
+    merkez bulunmazsa valueerror verir
+    ağırlık seçimi none ise grafın birden farklı ağırlığı var mı diye bakar
     """
     if merkez_dugum not in graf:
         raise ValueError(f"Graf içinde düğüm bulunamadı: {merkez_dugum!r}")
@@ -47,7 +47,7 @@ def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None,
     ag = graf.to_networkx()
     alt_ag = ag.subgraph(dugumler)
 
-    # Küçük koyu graflar merkez etrafında, büyük graflar iki sütunda çizilir.
+    # koyu görünümde küçük grafları daire şeklinde büyük grafları iki sütunda çiziyoruz
     dairesel = koyu and 0 < len(komsular) <= 8
     konumlar = {merkez_dugum: (0, 0)}
     if dairesel:
@@ -133,7 +133,7 @@ def alt_graf_ciz(graf: Graph, merkez_dugum, agirliklari_goster=None, eksen=None,
             else:
                 diger_kenarlar[baslangic, bitis] = agirlik
 
-        # Yoğun çizimde komşular arası ağırlıklar Kenar listesi üzerinden okunur.
+        # yoğun graflarda komşular arasındaki ağırlıkları kenar listesinden okuyabiliyoruz
         if koyu and alt_ag.number_of_edges() > 100:
             diger_kenarlar = {}
         for etiketler, konum in ((merkez_kenarlari, 0.60 if dairesel else 0.83), (diger_kenarlar, 0.5)):

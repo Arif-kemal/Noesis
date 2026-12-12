@@ -1,8 +1,7 @@
-"""Kişi 4 sorumluluğu: Üniversite–Alan grafı ve Sorgu 6, 7, 9.
+"""kişi 4 sorumluluğu üniversite alan grafı ve sorgu 6 7 9
 
-Kenar ağırlığı, üniversitede o alanda çalışan akademisyen sayısıdır.
-Sorgular öne çıkan alanları, benzer üniversiteleri ve nadir alanları bulur.
-"""
+kenar ağırlığı o üniversitede ilgili alanda çalışan akademisyen sayısı
+bu sorgular öne çıkan alanları benzer üniversiteleri ve nadir alanları bulur"""
 
 from operator import itemgetter
 
@@ -12,7 +11,7 @@ from veri import veri_oku
 
 
 def akademisyenlerden_graf_kur(akademisyenler) -> Graph:
-    """Akademisyen nesnelerinden yönsüz, ağırlıklı bir Graph döndürür."""
+    """akademisyenlerden yönsüz ve ağırlıklı graf oluşturur"""
     graf = Graph("Üniversite–Alan")
     sayilanlar = set()
 
@@ -21,7 +20,7 @@ def akademisyenlerden_graf_kur(akademisyenler) -> Graph:
         if not universite:
             continue
 
-        # Tür, aynı adlı üniversite ve alanın düğümlerini ayırır.
+        # aynı isimdeki üniversite ve alan düğümlerini tür bilgisiyle ayırıyoruz
         universite_dugumu = ("universite", universite)
         graf.dugum_ekle(universite_dugumu, "universite")
 
@@ -30,7 +29,7 @@ def akademisyenlerden_graf_kur(akademisyenler) -> Graph:
             if not alan:
                 continue
 
-            # Her akademisyen, üniversitedeki bir alana bir kez katkı verir.
+            # aynı akademisyeni aynı üniversite ve alan için bir kere sayıyoruz
             kayit = (universite, akademisyen.ad, alan)
             if kayit in sayilanlar:
                 continue
@@ -44,7 +43,7 @@ def akademisyenlerden_graf_kur(akademisyenler) -> Graph:
 
 
 def veriden_graf_kur(veri) -> Graph:
-    """Yüklenmiş kayıtlardan Üniversite–Alan grafı kurar."""
+    """hazır veriden üniversite alan grafını oluşturur"""
     akademisyenler = []
     for ad, bilgiler in veri.items():
         akademisyen = Akademisyen(
@@ -62,19 +61,19 @@ def veriden_graf_kur(veri) -> Graph:
 
 
 def grafi_kur(dosya_yolu) -> Graph:
-    """JSON veya CSV dosyasını okuyup Üniversite–Alan grafı döndürür."""
+    """json veya csv dosyasından üniversite alan grafını oluşturur"""
     return veriden_graf_kur(veri_oku(dosya_yolu))
 
 
 def sorgu_6(graf: Graph) -> dict:
-    """Her üniversite için en çok akademisyeni olan beş (alan, sayı) çiftini döndürür."""
+    """her üniversitenin en çok akademisyeni olan beş alanını ve sayılarını verir"""
     sonuclar = {}
     for universite_dugumu in sorted(graf.dugumler("universite")):
         alanlar = []
         for alan_dugumu, sayi in graf.komsular(universite_dugumu).items():
             alanlar.append((alan_dugumu[1], sayi))
 
-        # İkinci sıralama, eşit sayılarda önceki ad sırasını korur.
+        # sayılar eşitse alanların isim sırası bozulmuyor
         alanlar.sort()
         alanlar.sort(key=itemgetter(1), reverse=True)
         sonuclar[universite_dugumu[1]] = alanlar[:5]
@@ -83,7 +82,7 @@ def sorgu_6(graf: Graph) -> dict:
 
 
 def sorgu_7(graf: Graph) -> list:
-    """(Üniversite, üniversite, Jaccard skoru) üçlülerini döndürür."""
+    """üniversite çiftlerini jaccard skoruyla birlikte verir"""
     alan_kumeleri = {}
     for universite_dugumu in graf.dugumler("universite"):
         alan_kumeleri[universite_dugumu[1]] = set(graf.komsular(universite_dugumu))
@@ -101,13 +100,13 @@ def sorgu_7(graf: Graph) -> list:
                 skor = len(ortak_alanlar) / len(tum_alanlar)
             sonuclar.append((birinci, ikinci, skor))
 
-    # Eşit skorlarda üniversite çiftlerinin ad sırası korunur.
+    # skorlar eşitse üniversite çiftlerinin isim sırası bozulmuyor
     sonuclar.sort(key=itemgetter(2), reverse=True)
     return sonuclar
 
 
 def sorgu_9(graf: Graph) -> list:
-    """Nadir alanlar için (alan, üniversite sayısı, üniversite adları) döndürür."""
+    """nadir alanları üniversite sayıları ve isimleriyle verir"""
     sonuclar = []
     for alan_dugumu in sorted(graf.dugumler("alan")):
         komsular = graf.komsular(alan_dugumu)

@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Akademik sorgu ve sıralama testleri.
+"""kişi 4 sorumluluğu akademik sorgu ve sıralama testleri
 
-Sorgu formlarını, sonuç kapsamını, hatalı girdileri ve sayısal sıralamayı sınar.
-"""
+sorgu formlarını bütün sonuçları hatalı girişleri ve sayısal sıralamayı kontrol eder"""
 
 import tkinter as tk
 import unittest
