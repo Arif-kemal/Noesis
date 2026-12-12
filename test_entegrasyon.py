@@ -69,7 +69,7 @@ class EntegrasyonTesti(unittest.TestCase):
     def test_dort_graf_ve_agirliklar(self):
         kaynak, benzerlik, alanlar, kurumlar = self.graflar
         self.assertTrue(all(isinstance(graf, Graph) for graf in self.graflar))
-        self.assertEqual([graf.dugum_sayisi() for graf in self.graflar], [1037, 202, 835, 878])
+        self.assertEqual([graf.dugum_sayisi() for graf in self.graflar], [1033, 202, 831, 874])
         kurum_nesnesi = self.oturum["universiteler"][BTU]
         self.assertIsInstance(kurum_nesnesi, Universite)
         self.assertIsInstance(kurum_nesnesi.akademisyenler[0], Akademisyen)
@@ -214,7 +214,7 @@ class EntegrasyonTesti(unittest.TestCase):
                 1: (("Biomedical Technologies",),),
                 2: ((HOCA, "0"), ("Image Processing", "1"), (HEDEF, "2")),
                 3: (("Cem Ersoy", "11"),),
-                4: (("En büyük bileşendeki akademisyenler", "201"),),
+                4: (("En büyük bileşendeki akademisyenler", "202"),),
                 5: (("Habil Kalkan", "0,2857"),),
                 6: (("Machine Learning", "4"),),
                 7: (("Shanghai Jiao Tong University / University of Science and Technology of China", "0,2292"),),
@@ -314,7 +314,7 @@ class EntegrasyonTesti(unittest.TestCase):
                 arayuz.arayuzu_kur(pencere, JSON)
                 pencere.update()
                 self.assertEqual([bilesen(pencere, f"istatistik_{i}")["text"] for i in range(4)],
-                                 ["202", "43", "835", "4"])
+                                 ["202", "43", "831", "4"])
                 self.assertEqual(bilesen(pencere, "veri_durumu")["text"], "Veri seti hazır")
                 for sayfa, baslik in (("arama", "Akademik Arama"), ("graflar", "Graf Yapıları"),
                                       ("sorgular", "Akademik Sorgular"), ("benzerlik", "Benzerlik Sonuçları"),
@@ -355,7 +355,7 @@ SORGU_ORNEKLERI = {
     1: "Biomedical Technologies",
     2: "Haydar Özkan → Image Processing → Kubilay Demir",
     3: "Cem Ersoy · derece 11",
-    4: "En büyük bileşen: 201 akademisyen",
+    4: "En büyük bileşen: 202 akademisyen",
     5: "Habil Kalkan · skor 0.2857",
     6: "Machine Learning · 4 akademisyen",
     7: "Shanghai Jiao Tong University / University of Science and Technology of China",

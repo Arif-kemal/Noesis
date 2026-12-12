@@ -43,8 +43,8 @@ class GrafArayuzuTesti(unittest.TestCase):
         return self.b("graf_tablosu")
 
     def test_dort_kart_tablo_agirlik_ve_benzerlik_siralama(self):
-        sayilar = ("1.037 düğüm · 1.639 kenar", "202 düğüm · 2.681 kenar",
-                   "835 düğüm · 5.203 kenar", "878 düğüm · 1.520 kenar")
+        sayilar = ("1.033 düğüm · 1.639 kenar", "202 düğüm · 2.698 kenar",
+                   "831 düğüm · 5.200 kenar", "874 düğüm · 1.520 kenar")
         for no, ad in enumerate((HOCA, HOCA, ML, BTU)):
             self.assertIn(sayilar[no], self.b(f"graf_sayilari_{no}")["text"])
             tablo = self.incele(no, ad)

@@ -24,6 +24,14 @@ _ALAN_ES_ADLARI={
     "high-performance computing":"High Performance Computing",
     "time series analysis":"Time Series Analysis",
     "time-series analysis":"Time Series Analysis",
+    "topic modeling":"Topic Modeling",
+    "topic modelling":"Topic Modeling",
+    "performance modeling":"Performance Modeling",
+    "performance modelling":"Performance Modeling",
+    "data visualization":"Data Visualization",
+    "data visualisation":"Data Visualization",
+    "human–computer interaction":"Human–Computer Interaction",
+    "human-computer interaction":"Human–Computer Interaction",
 }
 
 @dataclass(frozen=True)
@@ -199,7 +207,7 @@ def alan_etiketini_duzenle(etiket):
     etiket=etiket.strip()
     #büyük ve küçük harfleri eşleştirip noktalı i'den kalan işareti siliyoruz
     anahtar=etiket.casefold().replace("i\u0307","i")
-    #burada kısa adları ve tireli yazımları ortak bir biçimde topluyoruz
+    #farklı yazılan aynı alanları tek düğümde toplamak için kayıtlı eş adları kullanıyoruz
     if anahtar in _ALAN_ES_ADLARI:
         etiket=_ALAN_ES_ADLARI[anahtar]
         anahtar=etiket.casefold()
