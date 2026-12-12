@@ -1,8 +1,7 @@
-"""Kişi 4 sorumluluğu: Komut satırı menüsü ve sorgu bağlantıları.
+"""kişi 4 sorumluluğu komut satırı menüsü ve sorgular
 
-Kullanıcı seçimlerini on ekip sorgusuna veya alt graf çizimine yönlendirir.
-Dosya ve giriş hatalarını menüde bildirir.
-"""
+on sorguyu ve alt graf çizimini menüye bağlar
+hatalı girişlerde veya dosya hatalarında mesaj gösterir"""
 
 import sys
 from io import BytesIO
@@ -142,7 +141,7 @@ def alt_grafi_pencerede_goster(graf, dugum, agirlikli):
         alt_graf_ciz(graf, dugum, agirliklari_goster=agirlikli, eksen=eksen)
         pyplot.show()
     except Exception as hata:
-        # Pencere altyapısı çalışmazsa kullanıcı menüye dönebilir.
+        # pencere açılamazsa kullanıcı menüye dönebiliyor
         print(f"Pencere açılamadı: {hata}")
     finally:
         if figur is not None:
@@ -161,7 +160,7 @@ def alt_grafi_png_kaydet(graf, dugum, agirlikli):
         figur = alt_graf_ciz(graf, dugum, agirliklari_goster=agirlikli)
         with BytesIO() as resim:
             figur.savefig(resim, format="png", dpi=140)
-            # Var olan bir dosyanın üzerine yazma.
+            # mevcut dosyanın üstüne yazmıyoruz
             with yol.open("xb") as dosya:
                 dosya.write(resim.getbuffer())
         print(f"PNG kaydedildi: {yol.resolve()}")
@@ -191,7 +190,7 @@ def alt_graf_menusu(graflar):
 
 
 def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
-    """Veriyi bir kez yükler ve menüyü çıkışa kadar çalıştırır."""
+    """veriyi bir kere yükler ve çıkış seçilene kadar menüyü çalıştırır"""
     try:
         from veri_kaydet import bekleyen_kaydi_kurtar
 

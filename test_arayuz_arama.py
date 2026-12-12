@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Akademik arama testleri.
+"""kişi 4 sorumluluğu akademik arama testleri
 
-Gerçek veri ve Tkinter olaylarıyla arama, filtre ve gezinme işlevlerini sınar.
-"""
+gerçek veri ve tkinter ile arama filtre ve ekran geçişlerini kontrol eder"""
 
 import tkinter as tk
 import unittest

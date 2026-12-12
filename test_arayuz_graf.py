@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Graf inceleme ve çizim testleri.
+"""kişi 4 sorumluluğu graf inceleme ve çizim testleri
 
-Graf keşfini, görünüm seçeneklerini, yakınlaştırmayı ve PNG kaydını sınar.
-"""
+graf incelemeyi görünüm seçeneklerini yakınlaştırmayı ve png kaydını kontrol eder"""
 
 import tkinter as tk
 import unittest
@@ -94,7 +93,7 @@ class GrafArayuzuTesti(unittest.TestCase):
             self.assertTrue(png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
         bilesen(alt, "graf_kenarlari").invoke()
         tablo = bilesen(alt, "graf_kenar_tablosu")
-        # Alt graftaki komşular arası kenarların da eksiksiz listelendiğini doğrula.
+        # komşular arasındaki kenarların da listede olup olmadığına bakıyoruz
         self.assertEqual(len(tablo.get_children()), 1190)
         alt.destroy()
 

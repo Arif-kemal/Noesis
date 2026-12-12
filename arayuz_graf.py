@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Graf inceleme ekranı.
+"""kişi 4 sorumluluğu graf inceleme ekranı
 
-Dört graf türünün kartlarını, düğüm seçimini ve bağlantı tablolarını yönetir.
-"""
+dört grafın kartlarını düğüm seçimini ve bağlantı tablolarını yönetir"""
 
 import tkinter as tk
 from functools import partial
@@ -36,7 +35,7 @@ def binlik(sayi):
 
 
 def baglanti_satirlari(graf, merkez, graf_no):
-    """Merkezin tüm bağlantılarını tür veya ham kenar ağırlığıyla verir."""
+    """merkezin bütün bağlantılarını türleri veya kenar ağırlıklarıyla verir"""
     komsular = graf.komsular(merkez)
     dugumler = sorted(komsular, key=dugum_adi)
     if graf_no != 0:

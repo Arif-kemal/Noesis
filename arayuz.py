@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Ana uygulama ve ekran yönetimi.
+"""kişi 4 sorumluluğu ana uygulama ve ekran yönetimi
 
-Noesis'in ana Tkinter penceresini, ortak oturumu ve ekranlar arasındaki geçişleri yönetir.
-"""
+ana tkinter penceresini ortak oturumu ve ekran geçişlerini yönetir"""
 
 import sys
 import tkinter as tk
@@ -23,7 +22,7 @@ VARSAYILAN_VERI = Path(__file__).with_name("akademisyenler.json")
 
 
 def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
-    """Pencereyi hazırlar, veriyi ve dört grafı bir kez yükler."""
+    """pencereyi açar veriyi ve dört grafı bir kere yükler"""
     pencere.title("Noesis")
     pencere.geometry("980x810")
     pencere.minsize(730, 490)
