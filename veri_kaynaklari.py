@@ -39,8 +39,8 @@ _ETIKETLER={
     "department":"bolum","bolum":"bolum","academic title":"unvan","job title":"unvan",
     "unvan":"unvan","title":"unvan","akademik unvan":"unvan",
 }
-_BTU_PROFIL_SUNUCUSU = "sayfam.btu.edu.tr"
-_BTU_UNVAN = re.compile(
+_BTU_PROFIL_SUNUCUSU="sayfam.btu.edu.tr"
+_BTU_UNVAN=re.compile(
     r"^(?:(?:Prof\.?|Doç\.?|Yrd\.?\s+Doç\.?)(?:\s+Dr\.?)?|"
     r"Dr\.?\s+Öğr\.?\s+Üyesi|(?:Arş\.?|Öğr\.?)\s+Gör\.?(?:\s+Dr\.?)?|Dr\.?)\s+",
     re.IGNORECASE,
@@ -61,6 +61,7 @@ def alanlari_duzenle(alanlar):
         alan=temiz_metin(alan)
         if not alan or len(alan)>120 or re.search(r"@|https?://|\d{7,}",alan,re.I):
             continue
+        #çeviri ve eş adları önce uyguluyoruz ki aynı çalışma alanı iki kez sayılmasın
         alan=_CEVIRILER.get(karsilastirma_anahtari(alan),alan)
         anahtar,yazim=alan_etiketini_duzenle(alan)
         secilen.setdefault(anahtar,yazim)
@@ -108,26 +109,27 @@ def _kurum_bilgisi(kurum):
         return temiz_metin(kurum.get("name")),temiz_metin(ulke)
     return "",""
 
-def _btu_profili(sayfa, profil_url):
-    baslik = sayfa.select_one("main h2.after-effect")
-    icerik = baslik.find_next_sibling() if baslik else None
+def _btu_profili(sayfa,profil_url):
+    #çalışma alanlarını iletişim kartlarıyla karıştırmamak için profil başlığının altındaki bölümü okuyoruz
+    baslik=sayfa.select_one("main h2.after-effect")
+    icerik=baslik.find_next_sibling() if baslik else None
     if icerik is None or icerik.name != "div":
         return None
 
-    ad = temiz_metin(baslik.get_text(" ", strip=True))
-    unvan = _BTU_UNVAN.match(ad)
-    bolum = ""
-    alanlar = []
+    ad=temiz_metin(baslik.get_text(" ",strip=True))
+    unvan=_BTU_UNVAN.match(ad)
+    bolum=""
+    alanlar=[]
     for alt_baslik in icerik.find_all("h3"):
-        metin = temiz_metin(alt_baslik.get_text(" ", strip=True))
+        metin=temiz_metin(alt_baslik.get_text(" ",strip=True))
         if ">" in metin and not bolum:
-            bolum = metin.rsplit(">", 1)[-1].strip()
-            bolum = re.sub(r"^Department of\s+|\s+Bölümü$", "", bolum, flags=re.IGNORECASE)
-        elif _etiket(metin) in ("calisma alanlari", "proficiency"):
-            kartlar = alt_baslik.find_next_sibling()
+            bolum=metin.rsplit(">",1)[-1].strip()
+            bolum=re.sub(r"^Department of\s+|\s+Bölümü$","",bolum,flags=re.IGNORECASE)
+        elif _etiket(metin) in ("calisma alanlari","proficiency"):
+            kartlar=alt_baslik.find_next_sibling()
             if kartlar is not None:
                 for madde in kartlar.select(".about-box p"):
-                    alanlar.extend(_alan_parcalari(madde.get_text(" ", strip=True)))
+                    alanlar.extend(_alan_parcalari(madde.get_text(" ",strip=True)))
 
     if not ad or not (unvan or bolum or alanlar):
         return None
@@ -149,13 +151,14 @@ def profil_bilgilerini_ayikla(html,profil_url,aranan_ad=""):
     except ImportError:
         raise KaynakHatasi("Profil okuma için beautifulsoup4 gerekli. requirements.txt dosyasındaki bağımlılıkları kurun.") from None
     sayfa=BeautifulSoup(html,"html.parser")
-    if urlsplit(profil_url).hostname == _BTU_PROFIL_SUNUCUSU:
-        btu_profili = _btu_profili(sayfa, profil_url)
+    if urlsplit(profil_url).hostname==_BTU_PROFIL_SUNUCUSU:
+        btu_profili=_btu_profili(sayfa,profil_url)
         if btu_profili is not None:
             return btu_profili
     profil={alan:"" for alan in ("ad","universite","ulke","bolum","unvan")}
     alanlar=[]
     kisiler=[]
+    #sayfada birden fazla kişi varsa önce aranan adla eşleşen yapılandırılmış kaydı buluyoruz
     for betik in sayfa.find_all("script",type="application/ld+json"):
         try:
             kisiler.extend(_jsonld_kisileri(json.loads(betik.get_text())))
@@ -373,6 +376,7 @@ def _openalex_istek(yol,parametreler=None):
             except requests.exceptions.Timeout:
                 raise KaynakHatasi("OpenAlex isteği zaman aşımına uğradı.") from None
             except requests.exceptions.RequestException as hata:
+                #istek adresi api anahtarını içerebildiği için ham ağ hatasını göstermiyoruz
                 mesaj="OpenAlex sunucusunun DNS adresi bulunamadı." if _dns_hatasi(hata) else "OpenAlex bağlantısı kurulamadı."
                 raise KaynakHatasi(mesaj) from None
             if durum not in (502,503,504) or deneme:
@@ -411,6 +415,7 @@ def openalex_yazar_getir(kimlik):
     """Verilen kimliğin gerçekten seçilen OpenAlex yazarına ait olduğunu denetler."""
     kimlik=openalex_kimligi(kimlik)
     yazar=_yazari_duzenle(_openalex_istek(f"/authors/{kimlik}"))
+    #yanıt eski bir kimliği başka bir yazara bağladıysa o kişinin verisini kayda taşımıyoruz
     if yazar["id"]!=kimlik:
         raise KaynakHatasi("OpenAlex farklı bir yazar kimliği döndürdü. Kimliği yeniden doğrulayın.")
     return yazar
@@ -438,6 +443,7 @@ def _yayin_gruplari(kimlik,alan):
             gruplar[str(anahtar)]=(temiz_metin(grup.get("key_display_name")),adet)
         imlec=ust.get("next_cursor")
         if imlec is None:
+            #eksik sayfayı yayın yokmuş gibi yorumlamamak için grupları api toplamıyla karşılaştırıyoruz
             if sum(adet for _,adet in gruplar.values())!=toplam:
                 raise KaynakHatasi("OpenAlex yayın yanıtı eksik. Kayıtlı sayılar korunuyor.")
             return gruplar
@@ -463,7 +469,9 @@ def yayin_alanlarini_getir(kimlik):
 
 def uretkenlik_hesapla(sayilar):
     """Eksiksiz ve geçerli yıllık sayılardan beş yıllık üretkenliği hesaplar."""
+    #ortalamaya bilinmeyen bir yılı sıfır diye eklememek için beş yılın da sayısını arıyoruz
     if set(sayilar)!=set(_YILLAR) or any(type(sayi) is not int or sayi<0 for sayi in sayilar.values()):
         raise ValueError("Ortalama için 2021–2025 makale sayıları eksiksiz ve geçerli olmalı.")
+    ortalama=sum(sayilar.values())/len(_YILLAR)
     return {"donem":DONEM,"yillik_makale_sayilari":{yil:sayilar[yil] for yil in _YILLAR},
-            "yillik_ortalama":sum(sayilar.values())/5}
+            "yillik_ortalama":ortalama}

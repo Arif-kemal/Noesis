@@ -3,12 +3,15 @@
 veriyi bir kere okuyup ekipteki graf kurucularıyla dört grafı oluşturur
 menü ve tkinter için graf aramasını ve sorgu bağlantılarını sağlar"""
 
+from collections import Counter
+from itertools import chain, islice
+
 import akademisyen_alan as akademisyen_alan
 import akademisyen_benzerlik as benzerlik
 from alan_grafi import veriden_alan_grafi_kur
 from models import universiteleri_olustur
 from universite_alan import veriden_graf_kur as universite_grafi_kur
-from veri import alan_etiketini_duzenle, veri_oku
+from veri import alan_etiketini_duzenle, veri_raporlu_oku
 
 
 GRAF_ADLARI = ("Akademisyen–Alan", "Akademisyen Benzerlik", "Alan–Alan", "Üniversite–Alan")
@@ -17,32 +20,49 @@ GRAF_TURLERI = (("akademisyen", "alan"), ("akademisyen",), ("alan",), ("universi
 
 
 def oturumu_yukle(dosya_yolu):
-    veri = veri_oku(dosya_yolu)
+    rapor = veri_raporlu_oku(dosya_yolu)
+    veri = rapor.kayitlar
+    if not veri:
+        ayrinti = eksik_veri_raporu(rapor)
+        mesaj = "Kullanılabilir akademisyen kaydı bulunamadı."
+        raise ValueError(f"{mesaj}\n{ayrinti}" if ayrinti else mesaj)
     kaynak = akademisyen_alan.veriden_graf_kur(veri, tur_anahtarlari=True)
     akademisyenler = akademisyen_alan.veriden_akademisyenleri_yukle(veri)
     graflar = (
         kaynak, benzerlik.grafi_kur(kaynak), veriden_alan_grafi_kur(veri), universite_grafi_kur(veri),
     )
-    return {"veri": veri, "graflar": graflar, "universiteler": universiteleri_olustur(akademisyenler)}
+    universiteler = universiteleri_olustur(a for a in akademisyenler if a.universite.strip())
+    return {"veri": veri, "graflar": graflar, "universiteler": universiteler, "veri_raporu": rapor}
 
 
-def eksik_veri_raporu(veri):
+def eksik_veri_raporu(rapor, ayrinti_siniri=20):
+    if not (rapor.hatalar or rapor.uyarilar):
+        return ""
+    satirlar = ["Veri okuma sonucu",
+               f"Toplam kayıt: {rapor.toplam_kayit} · Başarıyla okunan: {len(rapor.kayitlar)}",
+               f"Hatalı kayıt: {rapor.reddedilen_kayit} · Uyarılı kayıt: {rapor.uyarili_kayit}"]
     alanlar = {
         "universite": "üniversite", "alanlar": "çalışma alanı",
         "bolum": "bölüm", "unvan": "unvan", "ulke": "ülke",
+        "openalex_id": "OpenAlex kimliği", "resmi_profil": "resmî profil",
+        "openalex_yazar": "OpenAlex bağlantısı", "profil_alanlari": "profil alanları",
+        "yayin_alanlari": "yayın alanları", "donem": "yayın dönemi",
+        "yillik_makale_sayilari": "yıllık yayın sayıları", "yillik_ortalama": "yıllık ortalama",
     }
-    satirlar = []
-    for anahtar, etiket in alanlar.items():
-        eksik = 0
-        for kayit in veri.values():
-            deger = kayit.get(anahtar)
-            if not deger or (isinstance(deger, str) and not deger.strip()):
-                eksik += 1
-        if eksik:
-            satirlar.append(f"{etiket}: {eksik}")
-    if satirlar:
-        return "Eksik veri (kayıt sayısı) · " + ", ".join(satirlar)
-    return ""
+    eksikler = Counter(sorun.alan for sorun in rapor.uyarilar)
+    ozet = [f"{etiket}: {eksikler[alan]}" for alan, etiket in alanlar.items() if eksikler[alan]]
+    if ozet:
+        satirlar.append("Eksik veri ve tutarlılık uyarıları (kayıt sayısı) · " + ", ".join(ozet))
+    if ayrinti_siniri:
+        sorunlar = chain((("Hata", sorun) for sorun in rapor.hatalar),
+                         (("Uyarı", sorun) for sorun in rapor.uyarilar))
+        satirlar.extend(f"{tur} · {sorun}" for tur, sorun in islice(sorunlar, ayrinti_siniri))
+        kalan = len(rapor.hatalar) + len(rapor.uyarilar) - ayrinti_siniri
+        if kalan > 0:
+            satirlar.append(f"{kalan} ayrıntı daha var.")
+    if rapor.kayitlar:
+        satirlar.append(f"{len(rapor.kayitlar)} akademisyen ile devam ediliyor.")
+    return "\n".join(satirlar)
 
 
 def ad_anahtari(ad, tur):

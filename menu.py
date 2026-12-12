@@ -83,7 +83,11 @@ def nadir_alanlari_yaz(graf):
 def danisman_onerilerini_yaz(akademisyenler):
     alanlar = input("İlgi alanları (virgülle ayırın): ").split(",")
     universite = input("Üniversite adı (tümü için Enter): ")
-    sonuclar = danisman_oner(akademisyenler, alanlar, universite)
+    try:
+        sonuclar = danisman_oner(akademisyenler, alanlar, universite)
+    except ValueError as hata:
+        print(hata)
+        return
     if not sonuclar:
         print("Eşleşen danışman bulunamadı.")
         return
@@ -192,9 +196,6 @@ def alt_graf_menusu(graflar):
 def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
     """veriyi bir kere yükler ve çıkış seçilene kadar menüyü çalıştırır"""
     try:
-        from veri_kaydet import bekleyen_kaydi_kurtar
-
-        bekleyen_kaydi_kurtar(dosya_yolu)
         oturum = oturumu_yukle(dosya_yolu)
         graf = oturum["graflar"][3]
     except FileNotFoundError:
@@ -204,7 +205,8 @@ def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
         print(f"Veri dosyası okunamadı: {dosya_yolu}. {hata}")
         return 1
 
-    uyari = eksik_veri_raporu(oturum["veri"])
+    rapor = oturum["veri_raporu"]
+    uyari = eksik_veri_raporu(rapor, ayrinti_siniri=20 if rapor.hatalar else 0)
     if uyari:
         print(uyari)
     try:
@@ -222,6 +224,9 @@ def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
             elif secim == "10":
                 danisman_onerilerini_yaz(oturum["veri"])
             elif secim == "13":
+                if oturum["veri_raporu"].reddedilen_kayit:
+                    print("Veri yönetimi kapalı. Önce dosyadaki hatalı kayıtları düzeltip menüyü yeniden başlatın.")
+                    continue
                 from veri_topla import veri_yonetimi_menusu
 
                 if veri_yonetimi_menusu(dosya_yolu):

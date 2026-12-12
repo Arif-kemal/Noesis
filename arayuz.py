@@ -108,7 +108,8 @@ def arayuzu_kur(pencere, dosya_yolu=VARSAYILAN_VERI):
         graf_kartlarini_goster, grafi_incele = graf_ekranini_kur(graf_sayfasi, oturum, sayfanin_ustune_git)
         akademik_aramayi_kur(akademik_arama, oturum, aramadan_grafa_git)
         danisman_ekranini_kur(danisman, oturum, aramadan_grafa_git)
-        ilk_uyari = eksik_veri_raporu(oturum["veri"])
+        rapor = oturum["veri_raporu"]
+        ilk_uyari = eksik_veri_raporu(rapor, ayrinti_siniri=8 if rapor.hatalar else 0)
         degerler = (len(oturum["veri"]), len(oturum["universiteler"]), len(alanlar), len(oturum["graflar"]))
         for etiket_bileseni, deger in zip(sayilar, degerler):
             etiket_bileseni.configure(text=str(deger))

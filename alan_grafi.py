@@ -12,11 +12,10 @@ def veriden_alan_grafi_kur(veri):
     graf=Graph("Alan–Alan")
     for akademisyen in veri.values():
         alanlar=akademisyen["alanlar"]
-        #tek alanı olan akademisyenlerin alanlarını da grafa ekliyoruz
+        #tek başına görülen alanların düğümleri kaybolmasın diye kenarlardan önce ekliyoruz
         for alan in alanlar:
             graf.dugum_ekle(alan,tur="alan")
-        #her akademisyen için her alan çiftini bir kez oluşturuyoruz
+        #ağırlık iki alanı birlikte çalışan akademisyen sayısı olduğu için her çifti bir kez sayıyoruz
         for birinci_alan,ikinci_alan in combinations(alanlar,2):
-            #iki alan birlikte görüldükçe kenar ağırlığını artırıyoruz
             graf.agirlik_artir(birinci_alan,ikinci_alan)
     return graf

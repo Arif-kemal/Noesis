@@ -6,12 +6,12 @@ import tkinter as tk
 from functools import partial
 from tkinter import ttk
 
+from akademisyen_alan import karsilastirma_anahtari
 from arayuz_arama import alan_cubugu, alan_filtresini_bul, ayir, kart_metni, panel_kur
 from arayuz_duzeni import HATA, IKINCIL, KART, SECILI, VURGU, etiket
 from arayuz_sorgu import onerili_girdi
 from arayuz_tablo import satira_sigdir, sayiyi_goster
-from danisman import danisman_oner
-from entegrasyon import ad_anahtari
+from danisman import danisman_oner, danisman_universitesini_bul
 
 
 def danisman_kartini_yaz(govde, sira, ad, kurum, skor, ortak_alanlar, grafi_ac):
@@ -132,21 +132,6 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
             yazilan_alani_ekle()
         return "break"
 
-    def universiteyi_bul(metin):
-        if not metin:
-            return None
-        anahtar = ad_anahtari(metin, "universite")
-        eslesenler = []
-        for ad in universiteler:
-            kurum = ad_anahtari(ad, "universite")
-            if anahtar == kurum:
-                return ad
-            if anahtar and anahtar in kurum:
-                eslesenler.append(ad)
-        if len(eslesenler) == 1:
-            return eslesenler[0]
-        raise ValueError("Üniversite bulunamadı veya birden fazla eşleşme var. Önerilerden bir üniversite seçin.")
-
     def onerileri_goster(olay=None):
         sonuc.pack_forget()
         mesaj_yaz("")
@@ -156,9 +141,9 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
             mesaj_yaz("Öneri almak için en az bir çalışma alanı seçin.")
             return "break"
         try:
-            kurum = universiteyi_bul(universite_girisi.get().strip())
+            kurum = danisman_universitesini_bul(universite_girisi.get(), universiteler)
         except ValueError as hata:
-            mesaj_yaz(str(hata))
+            mesaj_yaz(f"Üniversite bulunamadı veya seçim belirsiz.\n{hata}")
             return "break"
         if kurum:
             universite_girisi.delete(0, "end")
@@ -200,7 +185,8 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
     _, universite_girisi, universiteleri_ayarla, universite_onerilerini_gizle = onerili_girdi(
         universite_formu, "danisman_universite", onerileri_goster, degisince=girdi_degisti,
     )
-    universiteleri_ayarla("Üniversite tercihi · İsteğe bağlı", universiteler, "universite")
+    universiteleri_ayarla("Üniversite tercihi · İsteğe bağlı", universiteler, "universite",
+                         anahtar_islevi=karsilastirma_anahtari)
     kart_metni(govde, "Üniversite boş bırakılırsa tüm üniversiteler değerlendirilir.", IKINCIL, 10)
     etiketler.bind("<Configure>", etiketleri_yerlestir)
     etiketleri_yenile()

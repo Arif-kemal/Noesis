@@ -56,7 +56,7 @@ def sec(kutu, sira):
 class EntegrasyonTesti(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with patch.object(e, "veri_oku", wraps=e.veri_oku) as oku:
+        with patch.object(e, "veri_raporlu_oku", wraps=e.veri_raporlu_oku) as oku:
             cls.oturum = e.oturumu_yukle(JSON)
             oku.assert_called_once_with(JSON)
         cls.graflar = cls.oturum["graflar"]
