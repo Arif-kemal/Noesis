@@ -126,3 +126,9 @@ Bu dosya Kişi 4'ün sorumluluğundaki geliştirmeleri ve test sonuçlarını a�
 - **Düzeltmeler** · Birincil düğmeler ortak turuncu stili kullanır. Girdi düzenlenince önceki bağlantı tablosu, arama, sorgu veya danışman sonuçları gizlenir. Graf penceresi kapatılırken bekleyen çizim nedeniyle oluşan Tkinter hatası giderildi. Kullanım Rehberi ve README güncellendi.
 - **Testler** · Temiz Python 3.13.13 ortamına `requirements.txt` ile kurulum yapıldı. `pip check` ve gerçek Tkinter oturumundaki 34 kalıcı test geçti. Yedi ekran 980×810, 740×500 ve 2048×1209 boyutlarında kontrol edildi. Pyvis HTML üretimi, iki görünümün PNG kaydı ve yedi ekran görüntüsü doğrulandı.
 - **Yapay zekâ katkısı** · Codex görünüm seçimini, arayüz düzeltmelerini, regresyon testlerini ve kanıtları hazırladı.
+
+## Son entegrasyon düzeltmeleri
+
+- **Arama** · Tkinter ve terminal aramaları Kişi 2’nin ad çözümleyicisini kullanır. Türkçe harfler, fazla boşluklar, kısmi adlar ve desteklenen alan eş adları tanınır. Tam ad önceliklidir. Belirsiz kayıtlar otomatik seçilmez. Danışman sorgusuna özgün alan ve üniversite adları gönderilir.
+- **Doğrulama** · Güncel main `cc13a41a3210a8ea817c9987ff3c18bc74d58692` üzerinde 116 testten 111’i, düzeltme dalında 120 testten 115’i geçti. Atlanan test yok. Dört yeni regresyon testi, gerçek Tkinter kontrolleri, `compileall` ve `pip check` geçti. Windows alt süreçleri için testler `PYTHONUTF8=1` ile çalıştırıldı.
+- **Ekip tespiti** · Her iki çalıştırmada da veri yönetimindeki aynı beş test hata verdi. Dördü `veri_kaydet.py` içindeki salt okunur yedek dosyasına `fsync` çağrısında, biri veri yönetimi menü akışında `StopIteration` ile. Bu ekip dosyaları değiştirilmedi.

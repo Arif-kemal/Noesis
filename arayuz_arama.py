@@ -10,7 +10,7 @@ from tkinter import ttk
 from akademisyen_benzerlik import sorgu_5
 from arayuz_duzeni import ARKA_PLAN, IKINCIL, KART, KENARLIK, METIN, SECILI, VURGU, etiket, kart_kur, kart_simgesi
 from arayuz_tablo import JACCARD_ACIKLAMASI, sonuc_tablosu
-from entegrasyon import TUR_ADLARI, ad_anahtari
+from entegrasyon import TUR_ADLARI, ad_eslesmeleri, adi_coz
 from universite_alan import sorgu_6
 
 
@@ -23,26 +23,13 @@ ARAMA_IPUCU = "Aramak için bir isim yazın veya çalışma alanı seçin."
 def alan_filtresini_bul(alanlar, girilen):
     if not girilen or girilen == TUM_ALANLAR:
         return ""
-    anahtar = ad_anahtari(girilen, "alan")
-    eslesenler = []
-    for alan in alanlar:
-        ad = ad_anahtari(alan, "alan")
-        if anahtar == ad:
-            return alan
-        if anahtar and anahtar in ad:
-            eslesenler.append(alan)
-    if len(eslesenler) == 1:
-        return eslesenler[0]
-    raise ValueError("Çalışma alanı filtresi için listeden bir alan seçin.")
+    return adi_coz(girilen, alanlar, "alan")
 
 
 def kayitlari_ara(oturum, adlar, tur, girilen, filtre):
     kaynak, _, _, universite_grafi = oturum["graflar"]
-    aranan = ad_anahtari(girilen, tur)
-    sonuc = []
+    adaylar = []
     for ad in adlar:
-        if aranan not in ad_anahtari(ad, tur):
-            continue
         if filtre:
             alan_dugumu = ("alan", filtre)
             if tur == "akademisyen" and alan_dugumu not in kaynak.komsular((tur, ad)):
@@ -51,8 +38,8 @@ def kayitlari_ara(oturum, adlar, tur, girilen, filtre):
                 continue
             if tur == "alan" and ad != filtre:
                 continue
-        sonuc.append(ad)
-    return sonuc
+        adaylar.append(ad)
+    return ad_eslesmeleri(girilen, adaylar, tur)
 
 
 def panel_kur(ust):
@@ -307,8 +294,7 @@ def akademik_aramayi_kur(sayfa, oturum, grafi_ac):
         if not girilen or girilen == TUM_ALANLAR:
             eslesenler = alanlar
         else:
-            anahtar = ad_anahtari(girilen, "alan")
-            eslesenler = [alan for alan in alanlar if anahtar in ad_anahtari(alan, "alan")]
+            eslesenler = ad_eslesmeleri(girilen, alanlar, "alan")
         alan_filtresi.configure(values=[TUM_ALANLAR] + eslesenler)
 
     def temizle():
