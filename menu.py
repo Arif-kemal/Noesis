@@ -30,6 +30,7 @@ Noesis
 10. Danışman önerisi
 11. Alt graf çizimi
 12. Çıkış (0 da kullanılabilir)
+13. Akademisyen veri yönetimi
 """
 
 
@@ -191,6 +192,9 @@ def alt_graf_menusu(graflar):
 def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
     """veriyi bir kere yükler ve çıkış seçilene kadar menüyü çalıştırır"""
     try:
+        from veri_kaydet import bekleyen_kaydi_kurtar
+
+        bekleyen_kaydi_kurtar(dosya_yolu)
         oturum = oturumu_yukle(dosya_yolu)
         graf = oturum["graflar"][3]
     except FileNotFoundError:
@@ -217,6 +221,13 @@ def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
                 nadir_alanlari_yaz(graf)
             elif secim == "10":
                 danisman_onerilerini_yaz(oturum["veri"])
+            elif secim == "13":
+                from veri_topla import veri_yonetimi_menusu
+
+                if veri_yonetimi_menusu(dosya_yolu):
+                    oturum = oturumu_yukle(dosya_yolu)
+                    graf = oturum["graflar"][3]
+                    print("Veriler ve dört graf yeniden yüklendi.")
             elif secim in ("1", "2", "3", "4", "5", "8", "11"):
                 try:
                     if secim == "11":
@@ -226,7 +237,7 @@ def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
                 except ValueError as hata:
                     print(hata)
             else:
-                print("Geçersiz seçim. 1–12 arasında bir seçenek veya 0 girin.")
+                print("Geçersiz seçim. 1–13 arasında bir seçenek veya 0 girin.")
     except (EOFError, KeyboardInterrupt):
         print()
     print("Menü kapatıldı.")
