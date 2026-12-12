@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Arayüz teması ve pencere düzeni.
+"""kişi 4 sorumluluğu arayüz teması ve pencere düzeni
 
-Koyu temayı, ortak bileşenleri, ana sayfayı ve gezinme düzenini oluşturur.
-"""
+koyu temayı ortak arayüz elemanlarını ana sayfayı ve menü düzenini oluşturur"""
 
 import tkinter as tk
 from functools import partial
