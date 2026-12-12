@@ -1,7 +1,6 @@
-"""Kişi 4 sorumluluğu: Akademik arama sistemi.
+"""kişi 4 sorumluluğu akademik arama sistemi
 
-Akademisyen, üniversite ve çalışma alanı aramalarını, önerileri, filtreleri ve sonuç kartlarını yönetir.
-"""
+akademisyen üniversite ve alan aramalarını önerileri filtreleri ve sonuç kartlarını yönetir"""
 
 import tkinter as tk
 from functools import partial
@@ -165,7 +164,7 @@ def kayit_kartini_yaz(govde, oturum, tur, ad, universite_alanlari, grafi_ac):
 
 
 def akademik_aramayi_kur(sayfa, oturum, grafi_ac):
-    """Aramayı hazır oturum üzerinden yapar."""
+    """aramayı hazır oturumdaki verilerden yapar"""
     kayit_adlari = {
         "akademisyen": sorted(oturum["veri"]),
         "universite": sorted(ad for _, ad in oturum["graflar"][3].dugumler("universite")),
