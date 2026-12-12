@@ -19,7 +19,7 @@ from collections import deque
 
 from graph import Graph
 from models import Akademisyen, universiteleri_olustur
-from veri import veri_oku
+from veri import alan_etiketini_duzenle, veri_oku
 
 
 def grafi_kur(dosya_adi, *, tur_anahtarlari=False):
@@ -124,57 +124,74 @@ def karsilastirma_anahtari(metin):
     return " ".join(metin.casefold().split())
 
 
-def ismi_bul(girilen, isimler):
-    """Kullanıcının yazdığı ismi listede arar.
-    Büyük/küçük harfe (Türkçe İ dahil) ve baştaki/sondaki boşluklara bakmaz.
-    Bulursa verideki karşılığını (düğümün kendisini), bulamazsa None döndürür."""
-    aranan = karsilastirma_anahtari(girilen)
+def _turkce_kucuk_harf(metin):
+    metin = unicodedata.normalize("NFC", metin.strip())
+    #noktalı ve noktasız i ayrımını koruyarak küçük harfe çeviriyoruz
+    return metin.replace("I", "ı").replace("İ", "i").lower()
 
-    for isim in isimler:
-        if karsilastirma_anahtari(dugum_adi(isim)) == aranan:
-            return isim
 
+def _alan_arama_anahtari(alan):
+    _, yazim = alan_etiketini_duzenle(alan)
+    return karsilastirma_anahtari(yazim)
+
+
+def _tek_eslesme(eslesenler):
+    if len(eslesenler) > 1:
+        adlar = ", ".join(sorted({dugum_adi(isim) for isim in eslesenler}))
+        raise KayitBulunamadi(
+            f"Birden fazla kayıt eşleşti. Daha belirgin bir ad girin. Bunu mu demek istediniz: {adlar}?"
+        )
+    return eslesenler[0] if eslesenler else None
+
+
+def _tam_eslesme(girilen, isimler, arama_anahtari):
+    #önce birebir yazıma bakıp sonra harf farklarını sırayla kaldırıyoruz
+    for anahtar in (str.strip, _turkce_kucuk_harf, arama_anahtari):
+        aranan = anahtar(girilen)
+        eslesenler = [isim for isim in isimler if anahtar(dugum_adi(isim)) == aranan]
+        if eslesenler:
+            return _tek_eslesme(eslesenler)
     return None
 
 
+def ismi_bul(girilen, isimler):
+    """Öncelik sırasına göre tek bir tam eşleşme bulur."""
+    if not isinstance(girilen, str) or not girilen.strip():
+        return None
+    return _tam_eslesme(girilen, list(isimler), karsilastirma_anahtari)
+
+
 def ismi_coz(girilen, isimler, tur_adi):
-    """Sorgularda kullanılan isim arama. Sırasıyla dener:
-      1. Tam eşleşme (yazım farkları yok sayılarak, bkz. ismi_bul)
-      2. Girilen metni içeren TEK bir kayıt varsa onu kabul eder
-         ("bursa teknik" -> "Bursa Teknik Üniversitesi")
-    Bulamazsa KayitBulunamadi fırlatır; mesajda benzer isim önerileri olur.
-    tur_adi: hata mesajında geçecek ad ("akademisyen", "alan", "üniversite")."""
-    # Boş giriş ya da metin olmayan giriş (None gibi) programı çökertmesin
+    """Tam ve kısmi eşleşmeleri arar, belirsizlikte veya yazım hatasında öneri verir."""
     if not isinstance(girilen, str) or not girilen.strip():
         raise KayitBulunamadi(f"Lütfen bir {tur_adi} adı girin.")
-
-    isim = ismi_bul(girilen, isimler)
+    arama_anahtari = _alan_arama_anahtari if tur_adi == "alan" else karsilastirma_anahtari
+    isimler = list(isimler)
+    isim = _tam_eslesme(girilen, isimler, arama_anahtari)
     if isim is not None:
         return isim
-
-    # {anahtar: düğüm} sözlüğü: öneri ve kısmi arama için
+    aranan = arama_anahtari(girilen)
+    if not aranan:
+        raise KayitBulunamadi(f"Lütfen bir {tur_adi} adı girin.")
+    #aynı arama anahtarına gelen adları kaybetmemek için listede tutuyoruz
     anahtarlar = {}
     for isim in isimler:
-        anahtarlar[karsilastirma_anahtari(dugum_adi(isim))] = isim
-
-    aranan = karsilastirma_anahtari(girilen)
-
-    # Girilen metni içeren kayıtlar
-    icerenler = [anahtar for anahtar in anahtarlar if aranan in anahtar]
-    if len(icerenler) == 1:
-        return anahtarlar[icerenler[0]]
-
-    # Benzer yazılmış kayıtlar (yazım hatası için) + içerenlerden ilk üçü
-    benzerler = difflib.get_close_matches(aranan, list(anahtarlar), n=3, cutoff=0.6)
+        anahtar = arama_anahtari(dugum_adi(isim))
+        anahtarlar.setdefault(anahtar, []).append(isim)
+    eslesenler = []
+    for anahtar, adaylar in anahtarlar.items():
+        if aranan in anahtar:
+            eslesenler.extend(adaylar)
+    if eslesenler:
+        return _tek_eslesme(eslesenler)
+    #yazım hatası varsa yakın adları sadece öneri olarak gösteriyoruz
+    benzerler = difflib.get_close_matches(aranan, sorted(anahtarlar), n=3, cutoff=0.6)
     oneriler = []
-    for anahtar in benzerler + sorted(icerenler)[:3]:
-        oneri = dugum_adi(anahtarlar[anahtar])
-        if oneri not in oneriler:
-            oneriler.append(oneri)
-
+    for anahtar in benzerler:
+        oneriler.extend(sorted({dugum_adi(isim) for isim in anahtarlar[anahtar]}))
     mesaj = f"'{girilen}' adında bir {tur_adi} bulunamadı."
     if oneriler:
-        mesaj += " Bunu mu demek istediniz: " + ", ".join(oneriler[:5]) + "?"
+        mesaj += " Bunu mu demek istediniz: " + ", ".join(oneriler) + "?"
     raise KayitBulunamadi(mesaj)
 
 
