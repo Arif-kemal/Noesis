@@ -123,9 +123,14 @@ def hoca_bilgileri(dosya_adi):
 # ============================================================
 
 if __name__ == "__main__":
-    graf = grafi_kur("akademisyenler.json")
-    bilgiler = hoca_bilgileri("akademisyenler.json")
+    # Yollar bu dosyanın klasörüne göre kurulur; böylece betik başka bir
+    # klasörden çalıştırılsa da veriyi bulur, çıktıyı aynı yere yazar.
+    klasor = os.path.dirname(os.path.abspath(__file__))
+    veri_dosyasi = os.path.join(klasor, "akademisyenler.json")
+    graf = grafi_kur(veri_dosyasi)
+    bilgiler = hoca_bilgileri(veri_dosyasi)
 
-    dosya = etkilesimli_ciz(graf, "ciktilar/akademisyen_alan_etkilesimli.html", bilgiler)
+    cikti = os.path.join(klasor, "ciktilar", "akademisyen_alan_etkilesimli.html")
+    dosya = etkilesimli_ciz(graf, cikti, bilgiler)
     print("Kaydedildi:", dosya)
     print("Dosyaya çift tıklayınca tarayıcıda açılır.")

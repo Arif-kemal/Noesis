@@ -12,11 +12,14 @@ yazım farkları temizlenmiş halde.
 Çalıştırma (Noesis klasöründe):  py akademisyen_alan.py
 """
 
+import difflib
+import os
+import unicodedata
 from collections import deque
 
 from graph import Graph
 from models import Akademisyen, universiteleri_olustur
-from veri import veri_oku
+from veri import alan_etiketini_duzenle, veri_oku
 
 
 def grafi_kur(dosya_adi, *, tur_anahtarlari=False):
@@ -84,6 +87,16 @@ def veriden_akademisyenleri_yukle(veri):
 # YARDIMCILAR
 # ============================================================
 
+class KayitBulunamadi(ValueError):
+    """Aranan akademisyen / alan / üniversite veride yok (ya da boş girildi).
+    ValueError'dan türediği için "except ValueError" yazan kodlar da yakalar.
+    Mesajı kullanıcıya doğrudan gösterilebilir; benzer isim önerileri içerir."""
+
+
+# Türkçe harfleri İngilizce karşılıklarına çevirme tablosu
+_TR_HARF = str.maketrans("ıİşŞğĞüÜöÖçÇ", "iIsSgGuUoOcC")
+
+
 def dugum_adi(dugum):
     """Düğümün okunur adını döndürür.
     grafi_kur(..., tur_anahtarlari=True) ile kurulan grafta düğümler
@@ -94,30 +107,104 @@ def dugum_adi(dugum):
     return dugum
 
 
-def ismi_bul(girilen, isimler):
-    """Kullanıcının yazdığı ismi listede arar.
-    Büyük/küçük harfe ve baştaki/sondaki boşluklara bakmaz.
-    Bulursa verideki karşılığını (düğümün kendisini), bulamazsa None döndürür."""
-    aranan = girilen.strip().lower()
+def karsilastirma_anahtari(metin):
+    """İsimleri yazım farklarına bakmadan karşılaştırmak için anahtar üretir.
+    Şu farklar yok sayılır:
+      - büyük/küçük harf ("HAKKI" = "hakkı")
+      - Türkçe karakterler ("ismail hakki ozkan" = "İsmail Hakkı Özkan").
+        Türkçe klavyesi olmayan biri de arama yapabilsin diye.
+        Not: .lower() Türkçe "İ" harfinde yanlış sonuç verir ("i" + nokta);
+        harfleri önce tabloyla çevirdiğimiz için bu sorun oluşmaz.
+      - aksanlı harfler ("José" = "jose")
+      - baştaki/sondaki ve kelime aralarındaki fazla boşluklar"""
+    metin = metin.translate(_TR_HARF)
+    # NFKD: "é" harfini "e" + aksan işaretine ayırır; aksan işaretlerini atıyoruz
+    metin = unicodedata.normalize("NFKD", metin)
+    metin = "".join(harf for harf in metin if not unicodedata.combining(harf))
+    return " ".join(metin.casefold().split())
 
-    for isim in isimler:
-        if dugum_adi(isim).lower() == aranan:
-            return isim
 
+def _turkce_kucuk_harf(metin):
+    metin = unicodedata.normalize("NFC", metin.strip())
+    #noktalı ve noktasız i ayrımını koruyarak küçük harfe çeviriyoruz
+    return metin.replace("I", "ı").replace("İ", "i").lower()
+
+
+def _alan_arama_anahtari(alan):
+    _, yazim = alan_etiketini_duzenle(alan)
+    return karsilastirma_anahtari(yazim)
+
+
+def _tek_eslesme(eslesenler):
+    if len(eslesenler) > 1:
+        adlar = ", ".join(sorted({dugum_adi(isim) for isim in eslesenler}))
+        raise KayitBulunamadi(
+            f"Birden fazla kayıt eşleşti. Daha belirgin bir ad girin. Bunu mu demek istediniz: {adlar}?"
+        )
+    return eslesenler[0] if eslesenler else None
+
+
+def _tam_eslesme(girilen, isimler, arama_anahtari):
+    #önce birebir yazıma bakıp sonra harf farklarını sırayla kaldırıyoruz
+    for anahtar in (str.strip, _turkce_kucuk_harf, arama_anahtari):
+        aranan = anahtar(girilen)
+        eslesenler = [isim for isim in isimler if anahtar(dugum_adi(isim)) == aranan]
+        if eslesenler:
+            return _tek_eslesme(eslesenler)
     return None
+
+
+def ismi_bul(girilen, isimler):
+    """Öncelik sırasına göre tek bir tam eşleşme bulur."""
+    if not isinstance(girilen, str) or not girilen.strip():
+        return None
+    return _tam_eslesme(girilen, list(isimler), karsilastirma_anahtari)
+
+
+def ismi_coz(girilen, isimler, tur_adi):
+    """Tam ve kısmi eşleşmeleri arar, belirsizlikte veya yazım hatasında öneri verir."""
+    if not isinstance(girilen, str) or not girilen.strip():
+        raise KayitBulunamadi(f"Lütfen bir {tur_adi} adı girin.")
+    arama_anahtari = _alan_arama_anahtari if tur_adi == "alan" else karsilastirma_anahtari
+    isimler = list(isimler)
+    isim = _tam_eslesme(girilen, isimler, arama_anahtari)
+    if isim is not None:
+        return isim
+    aranan = arama_anahtari(girilen)
+    if not aranan:
+        raise KayitBulunamadi(f"Lütfen bir {tur_adi} adı girin.")
+    #aynı arama anahtarına gelen adları kaybetmemek için listede tutuyoruz
+    anahtarlar = {}
+    for isim in isimler:
+        anahtar = arama_anahtari(dugum_adi(isim))
+        anahtarlar.setdefault(anahtar, []).append(isim)
+    eslesenler = []
+    for anahtar, adaylar in anahtarlar.items():
+        if aranan in anahtar:
+            eslesenler.extend(adaylar)
+    if eslesenler:
+        return _tek_eslesme(eslesenler)
+    #yazım hatası varsa yakın adları sadece öneri olarak gösteriyoruz
+    benzerler = difflib.get_close_matches(aranan, sorted(anahtarlar), n=3, cutoff=0.6)
+    oneriler = []
+    for anahtar in benzerler:
+        oneriler.extend(sorted({dugum_adi(isim) for isim in anahtarlar[anahtar]}))
+    mesaj = f"'{girilen}' adında bir {tur_adi} bulunamadı."
+    if oneriler:
+        mesaj += " Bunu mu demek istediniz: " + ", ".join(oneriler) + "?"
+    raise KayitBulunamadi(mesaj)
 
 
 # ============================================================
 # SORGU 1: TEMEL SORGULAR
-# Bulunamayan bir isim girilirse ValueError fırlatılır.
-# Menü bunu try/except ile yakalayıp mesajı ekrana yazabilir.
+# Bulunamayan ya da boş bir isim girilirse KayitBulunamadi fırlatılır
+# (ValueError'dan türer). Menü bunu try/except ile yakalayıp mesajı
+# ekrana yazabilir.
 # ============================================================
 
 def alandaki_hocalar(graf, alan):
     """Bir alanda çalışan hocalar = o alan düğümünün komşuları."""
-    alan_adi = ismi_bul(alan, graf.dugumler("alan"))
-    if alan_adi is None:
-        raise ValueError(f"'{alan}' adında bir alan bulunamadı.")
+    alan_adi = ismi_coz(alan, graf.dugumler("alan"), "alan")
 
     hocalar = []
     for komsu in graf.komsular(alan_adi):
@@ -128,9 +215,7 @@ def alandaki_hocalar(graf, alan):
 
 def hocanin_alanlari(graf, hoca):
     """Bir hocanın alanları = o hoca düğümünün komşuları."""
-    hoca_adi = ismi_bul(hoca, graf.dugumler("akademisyen"))
-    if hoca_adi is None:
-        raise ValueError(f"'{hoca}' adında bir akademisyen bulunamadı.")
+    hoca_adi = ismi_coz(hoca, graf.dugumler("akademisyen"), "akademisyen")
 
     alanlar = []
     for komsu in graf.komsular(hoca_adi):
@@ -142,9 +227,7 @@ def hocanin_alanlari(graf, hoca):
 def universitedeki_hocalar(universiteler, universite):
     """Bir üniversitedeki hocalar. Universite nesnesinin listesinden okunur.
     universiteler: {üniversite adı: Universite nesnesi} sözlüğü."""
-    universite_adi = ismi_bul(universite, universiteler)
-    if universite_adi is None:
-        raise ValueError(f"'{universite}' adında bir üniversite bulunamadı.")
+    universite_adi = ismi_coz(universite, universiteler, "üniversite")
 
     hocalar = []
     for hoca in universiteler[universite_adi].akademisyenler:
@@ -161,13 +244,8 @@ def en_kisa_yol(graf, baslangic, hedef):
     """İki hoca arasındaki en kısa yolu BFS ile bulur.
     Örnek sonuç: ["Ayşe", "ML", "John", "Robotics", "Can"]
     Aralarında hiç bağlantı yoksa boş liste [] döndürür."""
-    baslangic_adi = ismi_bul(baslangic, graf.dugumler("akademisyen"))
-    if baslangic_adi is None:
-        raise ValueError(f"'{baslangic}' adında bir akademisyen bulunamadı.")
-
-    hedef_adi = ismi_bul(hedef, graf.dugumler("akademisyen"))
-    if hedef_adi is None:
-        raise ValueError(f"'{hedef}' adında bir akademisyen bulunamadı.")
+    baslangic_adi = ismi_coz(baslangic, graf.dugumler("akademisyen"), "akademisyen")
+    hedef_adi = ismi_coz(hedef, graf.dugumler("akademisyen"), "akademisyen")
 
     # onceki: her düğüme hangi düğümden geldiğimizi tutar.
     # Aynı zamanda "görüldü" listesi işini de görür:
@@ -254,8 +332,10 @@ def en_kalabalik_alanlar(graf, kac_tane=10):
 # ============================================================
 
 if __name__ == "__main__":
-    graf = grafi_kur("akademisyenler.json")
-    akademisyenler = akademisyenleri_yukle("akademisyenler.json")
+    # Veri yolu bu dosyanın klasörüne göre kurulur (başka klasörden de çalışsın).
+    veri_dosyasi = os.path.join(os.path.dirname(os.path.abspath(__file__)), "akademisyenler.json")
+    graf = grafi_kur(veri_dosyasi)
+    akademisyenler = akademisyenleri_yukle(veri_dosyasi)
     universiteler = universiteleri_olustur(akademisyenler)
 
     print(graf)
@@ -286,8 +366,14 @@ if __name__ == "__main__":
     for alan, derece in en_kalabalik_alanlar(graf, 5):
         print(f"  {derece} hoca  -  {alan}")
 
-    print("\n--- Hatalı giriş denemesi (program çökmemeli) ---")
-    try:
-        alandaki_hocalar(graf, "Uzay Madenciliği")
-    except ValueError as hata:
-        print("  Hata:", hata)
+    print("\n--- Hatalı giriş denemeleri (program çökmemeli) ---")
+    hatali_girisler = [
+        (alandaki_hocalar, graf, "Uzay Madenciliği"),
+        (alandaki_hocalar, graf, "Machin Lerning"),   # yazım hatası -> öneri
+        (hocanin_alanlari, graf, "   "),               # boş giriş
+    ]
+    for sorgu, kaynak, girdi in hatali_girisler:
+        try:
+            sorgu(kaynak, girdi)
+        except KayitBulunamadi as hata:
+            print("  Hata:", hata)

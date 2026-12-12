@@ -121,8 +121,7 @@ def ekip_sorgusu(oturum, numara, ad="", ikinci="", tur=""):
         if tur in TUR_ADLARI and not ad.strip():
             raise ValueError(f"{TUR_ADLARI[tur]} adı boş olamaz.")
         if tur == "alan":
-            alan = dugumu_bul(kaynak, tur, ad)
-            satirlar = akademisyen_alan.alandaki_hocalar(kaynak, akademisyen_alan.dugum_adi(alan))
+            satirlar = akademisyen_alan.alandaki_hocalar(kaynak, ad)
         elif tur == "akademisyen":
             satirlar = akademisyen_alan.hocanin_alanlari(kaynak, ad)
         elif tur == "universite":
