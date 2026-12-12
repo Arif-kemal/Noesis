@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 from contextlib import contextmanager
+from io import StringIO
 from pathlib import Path
 from tempfile import mkdtemp
 
@@ -80,6 +81,7 @@ def _geri_al(yollar,dizin):
         raise ValueError("Bekleyen veri işleminin yedek kaydı okunamadı.")
     islem=dizin/ad
     yedekler=[islem/f"once{uzanti}" for uzanti in (".json",".csv")]
+    #bir yedek eksikse diğer dosyanın da değişmemesi için ikisini yazmadan önce okuyoruz
     kopyalar=[yedek.read_bytes() for yedek in yedekler]
     for hedef,yedek,icerik in zip(yollar,yedekler,kopyalar):
         geri=islem/f"geri{yedek.suffix}"
@@ -105,6 +107,7 @@ def _cifti_oku(yollar):
     if any(not yol.is_file() for yol in yollar):
         raise ValueError("Aynı klasörde ve aynı adda hem JSON hem CSV dosyası bulunmalı.")
     kopyalar=tuple(yol.read_bytes() for yol in yollar)
+    #raporlu okumada elenen kayıtlar kaybolmasın diye kaydetmeden önce iki dosyayı da katı okuyoruz
     if veri_oku(yollar[0])!=veri_oku(yollar[1]):
         raise ValueError("Mevcut JSON ve CSV kayıtları farklı. Veri kaydı durduruldu.")
     return json.loads(kopyalar[0],object_pairs_hook=_json_nesnesi),kopyalar
@@ -120,7 +123,6 @@ def veri_cifti_oku(yol):
     return _cifti_oku(yollar)
 
 def _csv_icerigi(kayitlar,orijinal):
-    from io import StringIO
     tampon=StringIO(newline="")
     bitis="\r\n" if b"\r\n" in orijinal else "\n"
     yazici=csv.writer(tampon,lineterminator=bitis)
@@ -151,6 +153,7 @@ def verileri_kaydet(yol,once,ad,kayit):
             return False
         aday=ham.copy()
         aday[ad]=kayit
+        #doğrulama bitene kadar asıl dosyalara dokunmamak için adayları ayrı dizinde hazırlıyoruz
         islem=Path(mkdtemp(prefix="islem-",dir=dizin))
         json_yolu,csv_yolu=islem/"aday.json",islem/"aday.csv"
         _yaz(json_yolu,(json.dumps(aday,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode("utf-8"))
@@ -187,6 +190,7 @@ def verileri_kaydet(yol,once,ad,kayit):
             isaret.unlink()
             _esitle(dizin)
         except BaseException:
+            #iki dosyadan yalnızca biri değişmiş olsa bile eski çifti birlikte geri alıyoruz
             if not isaret.exists():
                 _yaz(isaret,islem.name.encode("ascii"))
             _geri_al(yollar,dizin)

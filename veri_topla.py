@@ -25,6 +25,7 @@ def _metni_dogrula(metin):
 def _ingilizce_alanlar(alanlar):
     sonuclar=[]
     for alan in alanlari_duzenle(alanlar):
+        #eş adı belli olmayan alanlarda tahmin yürütmek yerine yazımı kullanıcıya doğrulatıyoruz
         while ingilizce_gerekli(alan):
             print(f"İngilizce karşılığı doğrulanmalı: {alan}")
             giris=input("İngilizce etiket (boş = bu alanı atla): ").strip()
@@ -80,6 +81,7 @@ def _yazari_yaz(yazar):
     print(f'{yazar["ad"]} · {yazar["id"]} · {kurum} · {orcid} · toplam eser {sayi}')
 
 def _yazari_sec(ad,kimlik,profil):
+    #verilen kimlik doğrudan sorgulanabilir, ada göre aramada seçimi kullanıcıya bırakıyoruz
     if kimlik:
         yazar=openalex_yazar_getir(kimlik)
     else:
@@ -196,6 +198,7 @@ def _kaydi_onayla(yol,once,ad,kayit):
 def _kimlik_cakismasi(yol,kayitlar,once,kimlik):
     adlar=_kayitli_kimlikler(kayitlar).get(kimlik,[])
     if adlar:
+        #aynı kişiyi ikinci kez eklemek yerine kayıt tekse doğrulama menüsünü açıyoruz
         print(f"OpenAlex kimliği zaten kayıtlı: {', '.join(adlar)}")
         if len(adlar)==1 and _evet("Bu kaydın doğrulamasını açmak ister misiniz?"):
             return True,akademisyen_kontrol_et(yol,kayitlar,once,adlar[0])
@@ -205,6 +208,7 @@ def _ad_cakismasi(ad,kayitlar):
     if ad in kayitlar:
         print("Bu tam ad JSON’da zaten kayıt anahtarı. Aynı adla ikinci kayıt eklenemez.")
         return True
+    #türkçe harf farkı olası bir tekrar gösterebilir ama iki kişinin aynı olduğunu kanıtlamaz
     anahtar=karsilastirma_anahtari(ad)
     benzer=[isim for isim in kayitlar if karsilastirma_anahtari(isim)==anahtar]
     if benzer:

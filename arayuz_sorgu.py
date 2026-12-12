@@ -3,6 +3,7 @@
 on sorgunun girişlerini açıklamalarını ve sonuçlarını yönetir"""
 
 import tkinter as tk
+from functools import partial
 from tkinter import ttk
 
 import akademisyen_alan as akademisyen
@@ -139,7 +140,7 @@ def onerili_girdi(ust, ad, calistir, adaylari_ele=None, *, secilince=None, degis
     giris = ttk.Entry(alan, name=ad, textvariable=deger)
     giris.pack(fill="x", ipady=2)
     cerceve, oneriler = liste_kur(alan, ad + "_onerileri", 4)
-    adaylar, tur, coklu = [], "", False
+    adaylar, tur, coklu, ozel_anahtar = [], "", False, None
 
     def gizle():
         cerceve.pack_forget()
@@ -149,8 +150,9 @@ def onerili_girdi(ust, ad, calistir, adaylari_ele=None, *, secilince=None, degis
         metin = deger.get().rsplit(",", 1)[-1].strip() if coklu else deger.get().strip()
         if not adaylar or not metin:
             return
-        anahtar = ad_anahtari(metin, tur)
-        eslesenler = [isim for isim in adaylar if anahtar in ad_anahtari(isim, tur)]
+        anahtari_al = ozel_anahtar or partial(ad_anahtari, tur=tur)
+        anahtar = anahtari_al(metin)
+        eslesenler = [isim for isim in adaylar if anahtar and anahtar in anahtari_al(isim)]
         if adaylari_ele is not None:
             eslesenler = adaylari_ele(eslesenler)
         if eslesenler:
@@ -186,9 +188,10 @@ def onerili_girdi(ust, ad, calistir, adaylari_ele=None, *, secilince=None, degis
         gizle()
         return "break"
 
-    def ayarla(etiket_metni, isimler=(), kayit_turu="", coklu_alan=False):
-        nonlocal adaylar, tur, coklu
+    def ayarla(etiket_metni, isimler=(), kayit_turu="", coklu_alan=False, *, anahtar_islevi=None):
+        nonlocal adaylar, tur, coklu, ozel_anahtar
         adaylar, tur, coklu = isimler, kayit_turu, coklu_alan
+        ozel_anahtar = anahtar_islevi
         deger.set("")
         baslik.configure(text=etiket_metni)
         if etiket_metni:
@@ -278,7 +281,8 @@ def sorgu_ekranini_kur(sayfa, oturum, uyari=""):
             girdi_alani.pack(fill="x", before=dugme)
         adi_ayarla(birinci_baslik, adlar.get(alan, []), alan, no == 10)
         ikinci_tur = "universite" if no == 10 else "akademisyen"
-        ikinciyi_ayarla(ikinci_baslik, adlar[ikinci_tur], ikinci_tur)
+        ikinciyi_ayarla(ikinci_baslik, adlar[ikinci_tur], ikinci_tur,
+                        anahtar_islevi=akademisyen.karsilastirma_anahtari if no == 10 else None)
 
     def calistir(olay=None):
         if oturum is None:
