@@ -1,0 +1,766 @@
+{
+  "3D Modeling": [
+    "3D Shape Modeling",
+    "Interactive 3D Modeling",
+    "Sketch-Based Modeling"
+  ],
+  "3D Reconstruction": [
+    "3D Scene Reconstruction"
+  ],
+  "Abstract Interpretation": [
+    "Numerical Abstract Domains"
+  ],
+  "AI Ethics": [
+    "AI Fairness"
+  ],
+  "Algorithms": [
+    "Approximation Algorithms",
+    "Bandit Algorithms",
+    "Bioinformatics Algorithms",
+    "Clustering Algorithms",
+    "Distributed Algorithms",
+    "Evolutionary Algorithms",
+    "Graph Algorithms",
+    "High-Dimensional Data Algorithms",
+    "Online Algorithms",
+    "Parallel Algorithms",
+    "Planning and Scheduling Algorithms",
+    "Quantum Algorithms",
+    "Randomized Algorithms",
+    "Sketching Algorithms",
+    "Streaming Algorithms"
+  ],
+  "Artificial Intelligence": [
+    "AI Ethics",
+    "AI Safety",
+    "Automated Planning",
+    "Automated Reasoning",
+    "Computer Vision",
+    "Embodied AI",
+    "Explainable AI",
+    "Game-Playing AI",
+    "Generative AI",
+    "Knowledge Representation",
+    "Machine Learning",
+    "Multi-Agent Systems",
+    "Natural Language Processing",
+    "Trustworthy AI"
+  ],
+  "Auction Theory": [
+    "Combinatorial Auctions"
+  ],
+  "Automated Planning": [
+    "Hierarchical Planning"
+  ],
+  "Automated Reasoning": [
+    "Automated Theorem Proving",
+    "Neuro-Symbolic Reasoning"
+  ],
+  "Automated Software Testing": [
+    "Automated Test Generation"
+  ],
+  "Bioinformatics": [
+    "Bioinformatics Algorithms",
+    "Computational Genomics"
+  ],
+  "Biomedical Signal Processing": [
+    "EEG Signal Processing"
+  ],
+  "Biometrics": [
+    "Face Recognition"
+  ],
+  "Blockchain": [
+    "Blockchain Security"
+  ],
+  "Chaos-Based Cryptography": [
+    "Chaos-Based Image Encryption"
+  ],
+  "Cloud Computing": [
+    "Cloud Resource Scheduling",
+    "Cloud Security"
+  ],
+  "Cloud Security": [
+    "Cloud Network Security"
+  ],
+  "Compilers": [
+    "Compiler Construction",
+    "Compiler Optimization",
+    "Extensible Compilers"
+  ],
+  "Computational Biology": [
+    "Computational Genomics",
+    "Gene Regulatory Network Analysis"
+  ],
+  "Computational Complexity": [
+    "Complexity of Games and Puzzles",
+    "Quantum Complexity Theory"
+  ],
+  "Computational Genomics": [
+    "Genome Assembly",
+    "Read Mapping",
+    "Structural Variant Detection"
+  ],
+  "Computational Logic": [
+    "Description Logics",
+    "Logic Programming"
+  ],
+  "Computer Architecture": [
+    "Hardware–Software Co-Design",
+    "Memory Systems",
+    "Microarchitectural Security",
+    "Multicore Architectures",
+    "Multiprocessor Architecture"
+  ],
+  "Computer Graphics": [
+    "3D Modeling",
+    "Computer Animation",
+    "Geometry Processing",
+    "Rendering"
+  ],
+  "Computer Networks": [
+    "Congestion Control",
+    "Data Center Networking",
+    "Delay-Tolerant Networks",
+    "Intent-Based Networking",
+    "Network Architecture",
+    "Network Measurement",
+    "Network Optimization",
+    "Network Packet Processing",
+    "Network Security",
+    "Network Traffic Management",
+    "Peer-to-Peer Networks",
+    "Software-Defined Networking",
+    "Vehicular Networks",
+    "Wireless Networks"
+  ],
+  "Computer Vision": [
+    "3D Reconstruction",
+    "3D Shape Analysis",
+    "Cell Image Analysis",
+    "Event-Based Vision",
+    "Face Recognition",
+    "Facial Expression Recognition",
+    "Handwritten Text Recognition",
+    "Human Action Recognition",
+    "Human Pose Estimation",
+    "Image Classification",
+    "Image Segmentation",
+    "Medical Image Analysis",
+    "Robot Vision",
+    "Stereo Matching",
+    "Visual Tracking"
+  ],
+  "Concurrency Theory": [
+    "Process Calculi"
+  ],
+  "Control Theory": [
+    "Adaptive Control",
+    "Controller Synthesis",
+    "Distributed Control",
+    "Iterative Learning Control",
+    "Model-Based Control",
+    "Nonlinear Control",
+    "Output Feedback Control",
+    "Robot Manipulator Control",
+    "Robust Control"
+  ],
+  "Controller Synthesis": [
+    "Automatic Controller Synthesis"
+  ],
+  "Cryptography": [
+    "Chaos-Based Cryptography",
+    "Functional Encryption",
+    "Leakage-Resilient Cryptography",
+    "Public-Key Cryptography",
+    "Quantum Cryptography",
+    "Secure Multiparty Computation",
+    "Tamper-Resilient Cryptography",
+    "Theoretical Cryptography"
+  ],
+  "Cyber-Physical Systems": [
+    "Cyber-Physical Systems Security"
+  ],
+  "Cybersecurity": [
+    "Blockchain Security",
+    "Cloud Security",
+    "Cyber-Physical Systems Security",
+    "Language-Based Security",
+    "Microarchitectural Security",
+    "Network Security",
+    "Usable Security"
+  ],
+  "Data Management": [
+    "Data Cleaning and Integration",
+    "Data Modeling",
+    "Database Systems",
+    "Distributed Data Management",
+    "Research Data Management",
+    "Sensor Data Management",
+    "Spatiotemporal Data Management"
+  ],
+  "Data Mining": [
+    "Graph Mining",
+    "Text Mining",
+    "Web Mining"
+  ],
+  "Data Modeling": [
+    "Temporal Data Modeling"
+  ],
+  "Data Privacy": [
+    "Differential Privacy",
+    "Privacy-Preserving Machine Learning"
+  ],
+  "Data Structures": [
+    "Concurrent Data Structures",
+    "Dynamic Trees",
+    "Self-Adjusting Data Structures"
+  ],
+  "Data Visualization": [
+    "Scientific Visualization"
+  ],
+  "Data-Efficient Machine Learning": [
+    "Few-Shot Learning"
+  ],
+  "Database Performance": [
+    "Database Tuning"
+  ],
+  "Database Systems": [
+    "Active Databases",
+    "Column-Oriented Databases",
+    "Database Integrity",
+    "Database Performance",
+    "Distributed Databases",
+    "Graph Databases",
+    "In-Memory Databases",
+    "Multimedia Databases",
+    "Physical Database Design",
+    "Query Processing",
+    "Real-Time Databases"
+  ],
+  "Deep Learning": [
+    "Deep Reinforcement Learning",
+    "Distributed Deep Learning",
+    "Geometric Deep Learning"
+  ],
+  "Dialogue Systems": [
+    "Knowledge-Grounded Dialogue"
+  ],
+  "Digital Health": [
+    "Digital Mental Health",
+    "Mobile Health",
+    "Telemedicine"
+  ],
+  "Distributed Algorithms": [
+    "Distributed Consensus"
+  ],
+  "Distributed Computing": [
+    "Distributed Algorithms",
+    "Distributed Systems"
+  ],
+  "Distributed Data Management": [
+    "Distributed Databases"
+  ],
+  "Distributed Machine Learning": [
+    "Distributed Deep Learning",
+    "Federated Learning"
+  ],
+  "Distributed Systems": [
+    "Distributed Consensus",
+    "Distributed Data Management",
+    "Distributed Multimedia Systems",
+    "Dynamic Distributed Systems",
+    "Fault-Tolerant Distributed Systems",
+    "Secure Distributed Systems"
+  ],
+  "Edge Computing": [
+    "Edge AI",
+    "IoT Edge Computing"
+  ],
+  "Embedded Software": [
+    "Embedded Software Verification"
+  ],
+  "Embedded Systems": [
+    "Embedded Software"
+  ],
+  "Evolutionary Computation": [
+    "Evolutionary Algorithms"
+  ],
+  "Extended Reality Systems": [
+    "Augmented Reality",
+    "Mixed Reality",
+    "Virtual Reality"
+  ],
+  "Formal Methods": [
+    "Formal Specification",
+    "Formal Verification"
+  ],
+  "Formal Verification": [
+    "Model Checking",
+    "Program Verification",
+    "Protocol Verification",
+    "Rational Verification"
+  ],
+  "FPGA Computing": [
+    "FPGA Acceleration"
+  ],
+  "Functional Programming": [
+    "Functional Reactive Programming"
+  ],
+  "Generative Models": [
+    "3D Generative Models",
+    "Generative Image and Video Models"
+  ],
+  "Graph Algorithms": [
+    "Graph Layout Algorithms",
+    "Graph Matching",
+    "Graph Partitioning",
+    "Network Flow Algorithms",
+    "Parallel Graph Algorithms"
+  ],
+  "Graph Matching": [
+    "Subgraph Matching"
+  ],
+  "Graph Representation Learning": [
+    "Graph Neural Networks"
+  ],
+  "Hardware Acceleration": [
+    "FPGA Acceleration"
+  ],
+  "Human–Computer Interaction": [
+    "Accessible Interaction Design",
+    "Child-Computer Interaction",
+    "Computer-Supported Cooperative Work",
+    "Human–AI Interaction",
+    "Human–Robot Interaction",
+    "Multimodal Interfaces",
+    "Natural Language Interfaces",
+    "User Interface Design"
+  ],
+  "Hyperspectral Imaging": [
+    "Hyperspectral Image Classification"
+  ],
+  "Image and Video Quality Assessment": [
+    "Image Quality Assessment"
+  ],
+  "Image Classification": [
+    "Hyperspectral Image Classification",
+    "Remote Sensing Image Classification"
+  ],
+  "Image Processing": [
+    "Image Enhancement",
+    "Image Quality Assessment",
+    "Image Segmentation"
+  ],
+  "Image Segmentation": [
+    "Medical Image Segmentation"
+  ],
+  "Information Retrieval": [
+    "Multimedia Retrieval",
+    "Web Information Retrieval"
+  ],
+  "Information Security": [
+    "Access Control",
+    "Information Flow Control"
+  ],
+  "Internet of Things": [
+    "Industrial IoT",
+    "IoT Edge Computing"
+  ],
+  "Kernel Methods": [
+    "Kernel Two-Sample Tests"
+  ],
+  "Knowledge Graphs": [
+    "Knowledge Graph Completion"
+  ],
+  "Knowledge Representation": [
+    "Description Logics"
+  ],
+  "Latent Variable Models": [
+    "Probabilistic Latent Semantic Analysis"
+  ],
+  "Logic": [
+    "Computational Logic",
+    "Modal and Dynamic Logics",
+    "Separation Logic",
+    "Temporal Logic"
+  ],
+  "Machine Learning": [
+    "Adversarial Machine Learning",
+    "Bayesian Learning",
+    "Computational Learning Theory",
+    "Continual Learning",
+    "Data-Efficient Machine Learning",
+    "Deep Learning",
+    "Distributed Machine Learning",
+    "Ensemble Learning",
+    "Imitation Learning",
+    "Kernel Methods",
+    "Machine Learning Systems",
+    "Multi-View Learning",
+    "Multimodal Learning",
+    "Neural Networks",
+    "On-Device Machine Learning",
+    "Privacy-Preserving Machine Learning",
+    "Reinforcement Learning",
+    "Representation Learning",
+    "Robust Machine Learning",
+    "Semi-Supervised Learning",
+    "Statistical Machine Learning",
+    "Transfer Learning",
+    "Weakly Supervised Learning"
+  ],
+  "Mathematical Optimization": [
+    "Bayesian Optimization",
+    "Combinatorial Optimization",
+    "Derivative-Free Optimization",
+    "Multi-Objective Optimization",
+    "Parallel Optimization",
+    "Stochastic Optimization",
+    "Submodular Optimization"
+  ],
+  "Mechanism Design": [
+    "Auction Design"
+  ],
+  "Medical Image Analysis": [
+    "Digital Pathology Image Analysis",
+    "Medical Image Segmentation"
+  ],
+  "Medical Imaging": [
+    "Medical Image Analysis"
+  ],
+  "Medical Informatics": [
+    "Medical NLP"
+  ],
+  "Memory Systems": [
+    "Cache Coherence",
+    "Hybrid and Disaggregated Memory",
+    "Memory Hierarchy",
+    "Memory Prefetching"
+  ],
+  "Mobile Ad Hoc Networks": [
+    "Vehicular Ad Hoc Networks"
+  ],
+  "Model-Driven Engineering": [
+    "Model-Driven Software Engineering"
+  ],
+  "Model-Driven Software Engineering": [
+    "Model-Driven Web Engineering"
+  ],
+  "Multi-Agent Systems": [
+    "Multi-Agent Reinforcement Learning"
+  ],
+  "Multi-Robot Systems": [
+    "Swarm Robotics"
+  ],
+  "Multimedia Processing": [
+    "Video Coding"
+  ],
+  "Multimedia Retrieval": [
+    "Image Retrieval"
+  ],
+  "Multiprocessor Architecture": [
+    "Shared-Memory Multiprocessors"
+  ],
+  "Natural Language Processing": [
+    "Chinese Language Processing",
+    "Dialogue Systems",
+    "Information Extraction",
+    "Large Language Models",
+    "Machine Translation",
+    "Medical NLP",
+    "Multimodal NLP",
+    "Natural Language Interfaces",
+    "Natural Language Understanding",
+    "Sentiment Analysis",
+    "Speech Recognition",
+    "Syntactic Parsing",
+    "Text Classification",
+    "Text Summarization"
+  ],
+  "Network Analysis": [
+    "Social Network Analysis"
+  ],
+  "Network Measurement": [
+    "Internet Measurement",
+    "Passive Wi-Fi Measurement"
+  ],
+  "Network Optimization": [
+    "Communication Network Optimization",
+    "Radio Access Network Optimization"
+  ],
+  "Network Security": [
+    "Cloud Network Security",
+    "Wireless Intrusion Detection"
+  ],
+  "Neural Network Architectures": [
+    "Graph Neural Networks"
+  ],
+  "Neural Networks": [
+    "Neural Network Architectures"
+  ],
+  "Nonparametric Hypothesis Testing": [
+    "Kernel Two-Sample Tests"
+  ],
+  "Numerical Analysis": [
+    "Numerical Linear Algebra",
+    "Parallel Numerical Algorithms",
+    "Verified Numerics"
+  ],
+  "Numerical Linear Algebra": [
+    "Randomized Numerical Linear Algebra",
+    "Sparse Linear Systems"
+  ],
+  "Ontologies": [
+    "Biomedical Ontologies",
+    "Ontology Engineering",
+    "Ontology Languages",
+    "Ontology Reasoning"
+  ],
+  "Operating Systems": [
+    "Multikernel Operating Systems"
+  ],
+  "Parallel Algorithms": [
+    "Parallel Graph Algorithms",
+    "Parallel Numerical Algorithms",
+    "Parallel Prefix Sums"
+  ],
+  "Parallel and Distributed Computing": [
+    "Distributed Computing",
+    "Parallel Computing"
+  ],
+  "Parallel Computing": [
+    "Parallel Algorithms",
+    "Parallel Graph Processing",
+    "Parallel Optimization",
+    "Parallel Programming",
+    "Parallel Query Processing"
+  ],
+  "Parallel Optimization": [
+    "Parallel Surrogate Optimization"
+  ],
+  "Parallel Programming": [
+    "Data-Centric Parallel Programming",
+    "Parallel Programming Languages",
+    "Parallel Programming Models"
+  ],
+  "Pattern Recognition": [
+    "Statistical and Structural Pattern Recognition"
+  ],
+  "Peer-to-Peer Systems": [
+    "Peer-to-Peer File Systems",
+    "Peer-to-Peer Networks"
+  ],
+  "Probabilistic Inference": [
+    "Bayesian Inference"
+  ],
+  "Probabilistic Modeling": [
+    "Bayesian Modeling"
+  ],
+  "Process Calculi": [
+    "Stochastic Process Algebras"
+  ],
+  "Program Analysis": [
+    "Concurrent Program Analysis",
+    "Static Program Analysis",
+    "Symbolic Execution"
+  ],
+  "Programming Languages": [
+    "Compilers",
+    "Concurrent Programming",
+    "Domain-Specific Languages",
+    "Functional Programming",
+    "Program Analysis",
+    "Programming Language Design",
+    "Programming Language Semantics",
+    "Type Systems"
+  ],
+  "Public-Key Cryptography": [
+    "Digital Signatures"
+  ],
+  "Quantum Complexity Theory": [
+    "Hamiltonian Complexity"
+  ],
+  "Quantum Computing": [
+    "Quantum Algorithms",
+    "Quantum Complexity Theory"
+  ],
+  "Quantum Information": [
+    "Quantum Computing",
+    "Quantum Cryptography"
+  ],
+  "Query Processing": [
+    "Distributed Query Processing",
+    "Parallel Query Processing",
+    "Query Compilation",
+    "Query Optimization",
+    "Real-Time Query Processing"
+  ],
+  "Randomized Algorithms": [
+    "Randomized Numerical Linear Algebra"
+  ],
+  "Reactive Programming": [
+    "Functional Reactive Programming"
+  ],
+  "Real-Time Systems": [
+    "Real-Time Scheduling"
+  ],
+  "Reconfigurable Computing": [
+    "FPGA Computing"
+  ],
+  "Reinforcement Learning": [
+    "Deep Reinforcement Learning",
+    "Inverse Reinforcement Learning",
+    "Model-Based Reinforcement Learning",
+    "Multi-Agent Reinforcement Learning",
+    "Offline Reinforcement Learning",
+    "Reinforcement Learning in Robotics"
+  ],
+  "Remote Sensing": [
+    "Remote Sensing Image Analysis"
+  ],
+  "Remote Sensing Image Analysis": [
+    "Remote Sensing Image Classification"
+  ],
+  "Rendering": [
+    "Real-Time Rendering",
+    "Volume Rendering"
+  ],
+  "Representation Learning": [
+    "Graph Representation Learning"
+  ],
+  "Robot Learning": [
+    "Reinforcement Learning in Robotics"
+  ],
+  "Robot Manipulation": [
+    "Robot Manipulator Control"
+  ],
+  "Robotic Localization": [
+    "Simultaneous Localization and Mapping"
+  ],
+  "Robotics": [
+    "Cognitive Robotics",
+    "Humanoid Robots",
+    "Human–Robot Interaction",
+    "Modular Robotics",
+    "Multi-Robot Systems",
+    "Robot Dynamics",
+    "Robot Learning",
+    "Robot Manipulation",
+    "Robot Vision",
+    "Robotic Localization",
+    "Robotic Path Planning",
+    "Service Robotics",
+    "Social Robotics",
+    "Soft Robotics"
+  ],
+  "Secure Distributed Systems": [
+    "Secure Distributed Storage"
+  ],
+  "Self-Adjusting Data Structures": [
+    "Splay Trees"
+  ],
+  "Semantic Web": [
+    "Ontology-Based Query Answering"
+  ],
+  "Separation Logic": [
+    "Concurrent Separation Logic"
+  ],
+  "Signal Processing": [
+    "Biomedical Signal Processing",
+    "Speech Processing"
+  ],
+  "Simulation": [
+    "Multiscale Simulation",
+    "Social Simulation"
+  ],
+  "Software Engineering": [
+    "AI-Assisted Software Engineering",
+    "Automated Program Repair",
+    "Big Data Software Engineering",
+    "Empirical Software Engineering",
+    "Human Factors in Software Engineering",
+    "Mining Software Repositories",
+    "Model-Driven Software Engineering",
+    "Software Architecture",
+    "Software Effort Estimation",
+    "Software Engineering Education",
+    "Software Evolution",
+    "Software Maintenance",
+    "Software Metrics",
+    "Software Quality",
+    "Software Testing",
+    "Software Verification",
+    "Technical Debt"
+  ],
+  "Software Quality": [
+    "Software Defect Prediction",
+    "Software Reliability"
+  ],
+  "Software Testing": [
+    "Automated Software Testing",
+    "Compositional Testing",
+    "Intelligent Software Testing",
+    "Mobile Application Testing",
+    "Model-Based Testing",
+    "Mutation Testing"
+  ],
+  "Software Verification": [
+    "Embedded Software Verification",
+    "Program Verification"
+  ],
+  "Speech Processing": [
+    "Speech Recognition"
+  ],
+  "Static Program Analysis": [
+    "Abstract Interpretation"
+  ],
+  "Storage Systems": [
+    "Optical Data Storage",
+    "Peer-to-Peer File Systems",
+    "Secure Distributed Storage"
+  ],
+  "Syntactic Parsing": [
+    "Link Grammar Parsing"
+  ],
+  "Systems Biology": [
+    "Metabolic Network Analysis"
+  ],
+  "Text Mining": [
+    "Biomedical Text Mining",
+    "Topic Modeling"
+  ],
+  "Theoretical Computer Science": [
+    "Automata Theory",
+    "Computational Complexity",
+    "Concurrency Theory"
+  ],
+  "Theoretical Cryptography": [
+    "Cryptographic Lower Bounds",
+    "Indistinguishability Obfuscation",
+    "Zero-Knowledge Proofs"
+  ],
+  "Time Series Analysis": [
+    "Time-Series Modeling"
+  ],
+  "Topic Modeling": [
+    "Probabilistic Latent Semantic Analysis"
+  ],
+  "Transfer Learning": [
+    "Domain Adaptation"
+  ],
+  "Vehicular Networks": [
+    "Vehicular Ad Hoc Networks"
+  ],
+  "Web Information Retrieval": [
+    "Web Search"
+  ],
+  "Wireless Networks": [
+    "5G Wireless Networks",
+    "Cognitive Radio Networks",
+    "Mobile Ad Hoc Networks",
+    "Passive Wi-Fi Measurement",
+    "Wireless Intrusion Detection",
+    "Wireless Mesh Networks",
+    "Wireless Sensor Networks"
+  ]
+}

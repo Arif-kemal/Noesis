@@ -39,7 +39,7 @@ class SorguArayuzuTesti(unittest.TestCase):
         sec(secim, 2)
         self.b("calistir").invoke()
         tablo = self.b("sorgu_tablosu")
-        self.assertEqual(len(tablo.get_children()), 2599)
+        self.assertEqual(len(tablo.get_children()), 2616)
         ilk = tablo.item(tablo.get_children()[0], "values")
         self.assertIn("0,5833", ilk)
         self.assertIn("%58,33", ilk)
