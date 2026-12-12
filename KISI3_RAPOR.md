@@ -1,6 +1,6 @@
-# Noesis – Akademisyen Benzerlik Grafı
+# Noesis – Kişi3 Raporu
 
-**Kişi 3 – Proje raporu**
+
 
 ## 1. Amaç
 
