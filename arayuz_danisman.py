@@ -12,23 +12,27 @@ from arayuz_duzeni import HATA, IKINCIL, KART, SECILI, VURGU, etiket
 from arayuz_sorgu import onerili_girdi
 from arayuz_tablo import satira_sigdir, sayiyi_goster
 from danisman import danisman_oner, danisman_universitesini_bul
+from gelismis_danisman import gelismis_danisman_oner
 
 
-def danisman_kartini_yaz(govde, sira, ad, kurum, skor, ortak_alanlar, grafi_ac):
+def danisman_kartini_yaz(govde, sira, ad, kurum, skor, eslesen_alanlar, grafi_ac, *, gelismis=False):
     satir = tk.Frame(govde, bg=KART)
     satir.pack(fill="x")
     puan = tk.Frame(satir, bg=KART)
     puan.pack(side="right", padx=(8, 0), anchor="n")
-    etiket(puan, sayiyi_goster(skor, "skor"), KART, VURGU, 15, True,
+    puan_metni = f"{skor:.2f}/100".replace(".", ",") if gelismis else sayiyi_goster(skor, "skor")
+    etiket(puan, puan_metni, KART, VURGU, 15, True,
            name=f"danisman_skor_{sira}").pack(anchor="e")
-    etiket(puan, f'{sayiyi_goster(skor, "oran")} ortaklık', KART, IKINCIL, 10).pack(anchor="e")
+    if not gelismis:
+        etiket(puan, f'{sayiyi_goster(skor, "oran")} ortaklık', KART, IKINCIL, 10).pack(anchor="e")
     etiket(satir, str(sira), KART, IKINCIL, 11).pack(side="left", padx=(0, 8), anchor="n")
     bilgi = tk.Frame(satir, bg=KART)
     bilgi.pack(side="left", fill="x", expand=True)
+    alan_basligi = "Eşleşen alanlar" if gelismis else "Ortak alanlar"
     for metin, etiket_adi, kalin in (
         (ad, f"danisman_ad_{sira}", True),
         (kurum or "Üniversite bilgisi bulunmuyor", f"danisman_kurum_{sira}", False),
-        ("Ortak alanlar · " + ", ".join(ortak_alanlar), f"danisman_ortak_{sira}", False),
+        (f"{alan_basligi} · " + ", ".join(eslesen_alanlar), f"danisman_ortak_{sira}", False),
     ):
         yazi = etiket(bilgi, metin, KART, boyut=11 if kalin else 10, kalin=kalin,
                       name=etiket_adi, justify="left")
@@ -36,7 +40,7 @@ def danisman_kartini_yaz(govde, sira, ad, kurum, skor, ortak_alanlar, grafi_ac):
         satira_sigdir(yazi)
     ttk.Button(bilgi, text="Graf bağlantılarını incele", name=f"danisman_graf_{sira}",
                command=partial(grafi_ac, 0, "akademisyen", ad)).pack(anchor="w", pady=(1, 6))
-    alan_cubugu(govde, skor)
+    alan_cubugu(govde, skor / 100 if gelismis else skor)
     ayir(govde)
 
 
@@ -46,6 +50,10 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
     secilenler = []
     form, govde = panel_kur(sayfa)
     form.pack(fill="x", pady=(0, 11))
+    yontem = ttk.Combobox(govde, name="danisman_yontem", state="readonly",
+                          values=("Klasik danışman önerisi", "Gelişmiş danışman önerisi"))
+    yontem.current(0)
+    yontem.pack(fill="x", pady=(0, 9))
     alan_formu = tk.Frame(govde, bg=KART)
     alan_formu.pack(fill="x")
     etiketler = tk.Frame(govde, bg=KART)
@@ -61,10 +69,9 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
     aciklama = tk.Frame(sayfa, bg=SECILI, padx=13, pady=10)
     aciklama.pack(fill="x", pady=(0, 10))
     etiket(aciklama, "Sonuçları nasıl yorumlamalıyım?", SECILI, VURGU, 12, True).pack(fill="x")
-    yazi = etiket(aciklama,
-                  "Jaccard skoru, ortak alanların birleşik alanlara oranıdır. 0,06 = %6 ortaklık. "
-                  "Bu skor akademik başarı veya danışmanlık kalitesi puanı değildir.",
-                  SECILI, justify="left")
+    klasik_aciklama = ("Jaccard skoru, ortak alanların birleşik alanlara oranıdır. 0,06 = %6 ortaklık. "
+                       "Bu skor akademik başarı veya danışmanlık kalitesi puanı değildir.")
+    yazi = etiket(aciklama, klasik_aciklama, SECILI, justify="left")
     yazi.pack(fill="x", pady=(5, 0))
     satira_sigdir(yazi)
 
@@ -149,7 +156,13 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
             universite_girisi.delete(0, "end")
             universite_girisi.insert(0, kurum)
         universite_onerilerini_gizle()
-        satirlar = danisman_oner(oturum["veri"], secilenler, kurum)
+        gelismis = yontem.current() == 1
+        oner = gelismis_danisman_oner if gelismis else danisman_oner
+        try:
+            satirlar = oner(oturum["veri"], secilenler, kurum)
+        except (OSError, ValueError) as hata:
+            mesaj_yaz(str(hata))
+            return "break"
         if not satirlar:
             mesaj_yaz("Bu seçimlerle öneri bulunamadı. Çalışma alanlarını veya üniversiteyi değiştirin.", IKINCIL)
             return "break"
@@ -159,9 +172,8 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
         etiket(sonuc_govdesi, f"{len(satirlar)} öneri · Skora göre sıralı", KART, IKINCIL,
                name="danisman_sonuc_sayisi").pack(fill="x")
         ayir(sonuc_govdesi)
-        # sonuçların jaccard skoruna göre gelen sırasını koruyoruz
-        for sira, (ad, kurum, skor, ortak_alanlar) in enumerate(satirlar, 1):
-            danisman_kartini_yaz(sonuc_govdesi, sira, ad, kurum, skor, ortak_alanlar, grafi_ac)
+        for sira, (ad, kurum, skor, eslesen_alanlar) in enumerate(satirlar, 1):
+            danisman_kartini_yaz(sonuc_govdesi, sira, ad, kurum, skor, eslesen_alanlar, grafi_ac, gelismis=gelismis)
         sonuc.pack(fill="x", pady=(0, 11), before=aciklama)
         return "break"
 
@@ -178,6 +190,12 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
         sonuc.pack_forget()
         mesaj_yaz("")
 
+    def yontem_degisti(olay=None):
+        girdi_degisti()
+        aciklama_metni = "Gelişmiş puan alan uyumunu ve mevcut yayın verisini özetler."
+        yazi.configure(text=aciklama_metni if yontem.current() == 1 else klasik_aciklama)
+
+    yontem.bind("<<ComboboxSelected>>", yontem_degisti)
     _, alan_girisi, alan_adlarini_ayarla, _ = onerili_girdi(
         alan_formu, "danisman_alan", alan_enter, secilince=alani_ekle, degisince=girdi_degisti,
     )

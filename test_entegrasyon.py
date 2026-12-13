@@ -161,7 +161,7 @@ class EntegrasyonTesti(unittest.TestCase):
         girdiler = [
             "abc", "1", "1", ML, "1", "2", HOCA, "1", "3", BTU,
             "2", HOCA, HEDEF, "3", "1", "3", "4", "5", HOCA,
-            "6", BTU, "7", "", "8", "", "9", "", "10", ML, BTU, "0",
+            "6", BTU, "7", "", "8", "", "9", "", "10", "1", ML, BTU, "0",
         ]
         metin = self.cli(girdiler)
         self.assertIn("Geçersiz seçim", metin)
@@ -180,7 +180,7 @@ class EntegrasyonTesti(unittest.TestCase):
         with TemporaryDirectory() as dizin:
             yol = Path(dizin) / "eksik.json"
             yol.write_text(json.dumps({"Ayşe": {}}), encoding="utf-8")
-            metin = self.cli(["1", "3", "", "10", "Olmayan alan", "", "0"], yol)
+            metin = self.cli(["1", "3", "", "10", "1", "Olmayan alan", "", "0"], yol)
         self.assertEqual(metin.count("Eksik veri"), 1)
         self.assertIn("üniversite: 1", metin)
         self.assertIn("çalışma alanı: 1", metin)

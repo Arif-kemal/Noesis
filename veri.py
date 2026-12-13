@@ -231,6 +231,11 @@ def _alanlari_birlestir(kayitlar):
     for kayit in kayitlar.values():
         kayit["alanlar"]={yazimlar[anahtar] for anahtar in kayit["alanlar"]}
 
+def _ortalama_tutarli(ortalama,sayilar):
+    #kayıtlı değeri değiştirmeden tam sayı toplamıyla karşılaştırıyoruz
+    beklenen=Fraction(sum(sayilar[yil] for yil in _YILLAR),len(_YILLAR))
+    return abs(Fraction(ortalama)-beklenen)<=Fraction(1,10**9)
+
 def _eksikleri_bildir(kayit,konum,ad,uyarilar):
     for alan in _METIN_ALANLARI:
         if not (kayit[alan] or "").strip():
@@ -256,11 +261,8 @@ def _eksikleri_bildir(kayit,konum,ad,uyarilar):
     ortalama=uretkenlik["yillik_ortalama"]
     if ortalama is None:
         uyarilar.append(VeriSorunu(konum,ad,"yillik_ortalama","Yıllık ortalama eksik."))
-    elif not eksik_yillar:
-        #kayıtlı ortalamayı değiştirmeden tam sayı toplamıyla karşılaştırıyoruz
-        beklenen=Fraction(sum(sayilar.values()),len(_YILLAR))
-        if abs(Fraction(ortalama)-beklenen)>Fraction(1,10**9):
-            uyarilar.append(VeriSorunu(konum,ad,"yillik_ortalama","Kayıtlı ortalama yıllık sayılarla uyuşmuyor."))
+    elif not eksik_yillar and not _ortalama_tutarli(ortalama,sayilar):
+        uyarilar.append(VeriSorunu(konum,ad,"yillik_ortalama","Kayıtlı ortalama yıllık sayılarla uyuşmuyor."))
 
 def _veriyi_oku(dosya_yolu,raporlu):
     yol=Path(dosya_yolu)

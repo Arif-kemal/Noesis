@@ -26,12 +26,14 @@ def _yazimi_ekle(yazimlar,anahtar,alan):
     if onceki!=alan:
         raise ValueError(f"Normalizasyon çakışması: {onceki!r} ve {alan!r} aynı alanı gösteriyor.")
 
-def _bfs(komsuluk,baslangic):
+def _bfs(komsuluk,baslangic,sinir=None):
     kuyruk=deque([(baslangic,0)])
     ziyaret={baslangic}
     while kuyruk:
         alan,uzaklik=kuyruk.popleft()
         yield alan,uzaklik
+        if sinir is not None and uzaklik>=sinir:
+            continue
         for komsu in komsuluk[alan]:
             if komsu not in ziyaret:
                 #ilk erişimde ulaşılan uzaklık en kısa olduğu için her alanı bir kez kuyruğa alıyoruz
@@ -105,11 +107,22 @@ class _AlanHiyerarsisi:
     def tum_ust_alanlar(self,alan):
         return self._ulasabilen_alanlar(alan,self._ust)
 
-    def alan_uzakligi(self,baslangic,hedef,*,yon="alt"):
-        """Verilen yöndeki en kısa kenar sayısını, yol yoksa None döndürür."""
+    def _yon_komsulugu(self,yon):
         if yon not in ("alt","ust"):
             raise ValueError("Hiyerarşi arama yönü 'alt' veya 'ust' olmalı.")
-        komsuluk=self._alt if yon=="alt" else self._ust
+        return self._alt if yon=="alt" else self._ust
+
+    def alan_uzakliklari(self,baslangic,*,yon="alt",sinir=None):
+        """Ulaşılabilen alanları ve en kısa yönlü uzaklıklarını tek geçişte döndürür."""
+        komsuluk=self._yon_komsulugu(yon)
+        kaynak=_alan_anahtari(baslangic)
+        if kaynak not in komsuluk:
+            return {}
+        return {self._adlar[alan]:uzaklik for alan,uzaklik in _bfs(komsuluk,kaynak,sinir)}
+
+    def alan_uzakligi(self,baslangic,hedef,*,yon="alt"):
+        """Verilen yöndeki en kısa kenar sayısını, yol yoksa None döndürür."""
+        komsuluk=self._yon_komsulugu(yon)
         kaynak=_alan_anahtari(baslangic)
         hedef=_alan_anahtari(hedef)
         if kaynak not in komsuluk or hedef not in komsuluk:
