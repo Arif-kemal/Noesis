@@ -12,6 +12,7 @@ from entegrasyon import (
     GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul, ekip_sorgusu,
     eksik_veri_raporu, oturumu_yukle,
 )
+from gelismis_danisman import gelismis_danisman_oner
 from universite_alan import sorgu_6, sorgu_7, sorgu_9
 
 
@@ -81,20 +82,33 @@ def nadir_alanlari_yaz(graf):
 
 
 def danisman_onerilerini_yaz(akademisyenler):
+    print("1. Klasik danışman önerisi\n2. Gelişmiş danışman önerisi\n0. Geri dön")
+    yontem = input("Seçiminiz: ").strip()
+    if yontem == "0":
+        return
+    if yontem not in ("1", "2"):
+        print("Geçersiz seçim. 1, 2 veya 0 girin.")
+        return
+    gelismis = yontem == "2"
     alanlar = input("İlgi alanları (virgülle ayırın): ").split(",")
     universite = input("Üniversite adı (tümü için Enter): ")
     try:
-        sonuclar = danisman_oner(akademisyenler, alanlar, universite)
-    except ValueError as hata:
+        oner = gelismis_danisman_oner if gelismis else danisman_oner
+        sonuclar = oner(akademisyenler, alanlar, universite)
+    except (OSError, ValueError) as hata:
         print(hata)
         return
     if not sonuclar:
         print("Eşleşen danışman bulunamadı.")
         return
 
-    for ad, kurum, skor, ortak_alanlar in sonuclar:
+    for ad, kurum, skor, eslesen_alanlar in sonuclar:
         kurum = kurum or "Üniversite bilgisi yok"
-        print(f"{ad} · {kurum} · skor {skor:.4f} · ortak alanlar: {', '.join(ortak_alanlar)}")
+        alan_metni = ", ".join(eslesen_alanlar)
+        if gelismis:
+            print(f"{ad} · {kurum} · puan {skor:.2f}/100 · eşleşen alanlar: {alan_metni}")
+        else:
+            print(f"{ad} · {kurum} · skor {skor:.4f} · ortak alanlar: {alan_metni}")
 
 
 def listeden_sec(secenekler, istem):

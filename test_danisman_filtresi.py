@@ -73,7 +73,7 @@ class DanismanFiltresiTesti(unittest.TestCase):
             yol = Path(dizin) / "ornek.json"
             ornek_veriyi_yaz(yol)
             cikti = io.StringIO()
-            girdiler = ["10", "ML", "BURSA TEKNIK UNIVERSITESI", "10", "ML", "Teknik", "0"]
+            girdiler = ["10", "1", "ML", "BURSA TEKNIK UNIVERSITESI", "10", "1", "ML", "Teknik", "0"]
             with patch("builtins.input", side_effect=girdiler), redirect_stdout(cikti):
                 self.assertEqual(menu.menuyu_calistir(yol), 0)
         metin = cikti.getvalue()
