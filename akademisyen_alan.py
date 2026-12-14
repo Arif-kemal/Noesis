@@ -125,13 +125,13 @@ def karsilastirma_anahtari(metin):
 
 
 def _turkce_kucuk_harf(metin):
-    metin = unicodedata.normalize("NFC", metin.strip())
+    metin=unicodedata.normalize("NFC", " ".join(metin.split()))
     #noktalı ve noktasız i ayrımını koruyarak küçük harfe çeviriyoruz
     return metin.replace("I", "ı").replace("İ", "i").lower()
 
 
 def _alan_arama_anahtari(alan):
-    _, yazim = alan_etiketini_duzenle(alan)
+    _,yazim=alan_etiketini_duzenle(" ".join(alan.split()))
     return karsilastirma_anahtari(yazim)
 
 
@@ -144,21 +144,34 @@ def _tek_eslesme(eslesenler):
     return eslesenler[0] if eslesenler else None
 
 
-def _tam_eslesme(girilen, isimler, arama_anahtari):
+def _tam_eslesmeler(girilen,isimler,arama_anahtari):
     #önce birebir yazıma bakıp sonra harf farklarını sırayla kaldırıyoruz
-    for anahtar in (str.strip, _turkce_kucuk_harf, arama_anahtari):
-        aranan = anahtar(girilen)
-        eslesenler = [isim for isim in isimler if anahtar(dugum_adi(isim)) == aranan]
+    for anahtar in (str.strip,_turkce_kucuk_harf,arama_anahtari):
+        aranan=anahtar(girilen)
+        eslesenler=[isim for isim in isimler if anahtar(dugum_adi(isim))==aranan]
         if eslesenler:
-            return _tek_eslesme(eslesenler)
-    return None
+            return eslesenler
+    return []
 
 
 def ismi_bul(girilen, isimler):
     """Öncelik sırasına göre tek bir tam eşleşme bulur."""
     if not isinstance(girilen, str) or not girilen.strip():
         return None
-    return _tam_eslesme(girilen, list(isimler), karsilastirma_anahtari)
+    return _tek_eslesme(_tam_eslesmeler(girilen,list(isimler),karsilastirma_anahtari))
+
+
+def isim_eslesmeleri(girilen,isimler,tur_adi):
+    """En iyi eşleşme düzeyindeki özgün adları veya düğümleri döndürür."""
+    isimler=list(isimler)
+    if not girilen.strip():
+        return isimler
+    arama_anahtari=_alan_arama_anahtari if tur_adi=="alan" else karsilastirma_anahtari
+    tam=_tam_eslesmeler(girilen,isimler,arama_anahtari)
+    if tam:
+        return tam
+    aranan=arama_anahtari(girilen)
+    return [isim for isim in isimler if aranan and aranan in arama_anahtari(dugum_adi(isim))]
 
 
 def ismi_coz(girilen, isimler, tur_adi):
@@ -167,9 +180,9 @@ def ismi_coz(girilen, isimler, tur_adi):
         raise KayitBulunamadi(f"Lütfen bir {tur_adi} adı girin.")
     arama_anahtari = _alan_arama_anahtari if tur_adi == "alan" else karsilastirma_anahtari
     isimler = list(isimler)
-    isim = _tam_eslesme(girilen, isimler, arama_anahtari)
-    if isim is not None:
-        return isim
+    eslesenler=isim_eslesmeleri(girilen,isimler,tur_adi)
+    if eslesenler:
+        return _tek_eslesme(eslesenler)
     aranan = arama_anahtari(girilen)
     if not aranan:
         raise KayitBulunamadi(f"Lütfen bir {tur_adi} adı girin.")
@@ -178,12 +191,6 @@ def ismi_coz(girilen, isimler, tur_adi):
     for isim in isimler:
         anahtar = arama_anahtari(dugum_adi(isim))
         anahtarlar.setdefault(anahtar, []).append(isim)
-    eslesenler = []
-    for anahtar, adaylar in anahtarlar.items():
-        if aranan in anahtar:
-            eslesenler.extend(adaylar)
-    if eslesenler:
-        return _tek_eslesme(eslesenler)
     #yazım hatası varsa yakın adları sadece öneri olarak gösteriyoruz
     benzerler = difflib.get_close_matches(aranan, sorted(anahtarlar), n=3, cutoff=0.6)
     oneriler = []

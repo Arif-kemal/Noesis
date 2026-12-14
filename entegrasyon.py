@@ -11,7 +11,7 @@ import akademisyen_benzerlik as benzerlik
 from alan_grafi import veriden_alan_grafi_kur
 from models import universiteleri_olustur
 from universite_alan import veriden_graf_kur as universite_grafi_kur
-from veri import alan_etiketini_duzenle, veri_raporlu_oku
+from veri import veri_raporlu_oku
 
 
 GRAF_ADLARI = ("Akademisyen–Alan", "Akademisyen Benzerlik", "Alan–Alan", "Üniversite–Alan")
@@ -65,54 +65,59 @@ def eksik_veri_raporu(rapor, ayrinti_siniri=20):
     return "\n".join(satirlar)
 
 
-def ad_anahtari(ad, tur):
-    if tur == "alan":
-        return alan_etiketini_duzenle(ad)[0]
-    return benzerlik.universite_anahtari(ad)
+def adi_coz(ad,adaylar,tur):
+    return akademisyen_alan.ismi_coz(ad,adaylar,TUR_ADLARI[tur].lower())
 
 
 def dugumu_bul(graf, tur, ad):
-    if not ad.strip():
-        raise ValueError("Düğüm adı boş olamaz.")
-    anahtar = ad_anahtari(ad, tur)
-    for dugum in graf.dugumler(tur):
-        if ad_anahtari(akademisyen_alan.dugum_adi(dugum), tur) == anahtar:
-            return dugum
-    raise ValueError(f"{TUR_ADLARI[tur]} bulunamadı: {ad}")
+    return adi_coz(ad,graf.dugumler(tur),tur)
+
+
+def danisman_alanlarini_coz(metin,adaylar):
+    alanlar=[]
+    for alan in metin.split(","):
+        alan=alan.strip()
+        if not alan:
+            continue
+        eslesenler=akademisyen_alan.isim_eslesmeleri(alan,adaylar,"alan")
+        #bilinmeyen alanı da ilgi alanı sayıyoruz, belirsiz eşleşmede adayları gösteriyoruz
+        if eslesenler:
+            alan=adi_coz(alan,eslesenler,"alan")
+        alanlar.append(akademisyen_alan.dugum_adi(alan))
+    if not alanlar:
+        raise ValueError("En az bir ilgi alanı girin.")
+    return alanlar
+
+
+def kayitlari_ara(oturum,adaylar,tur,ad,alan):
+    kaynak,_,_,universite_grafi=oturum["graflar"]
+    uygun_adaylar=[]
+    for aday in adaylar:
+        isim=akademisyen_alan.dugum_adi(aday)
+        if alan:
+            if tur=="akademisyen" and ("alan",alan) not in kaynak.komsular((tur,isim)):
+                continue
+            if tur=="universite" and ("alan",alan) not in universite_grafi.komsular((tur,isim)):
+                continue
+            if tur=="alan" and isim!=alan:
+                continue
+        uygun_adaylar.append(aday)
+    return akademisyen_alan.isim_eslesmeleri(ad,uygun_adaylar,tur)
 
 
 def graf_aramasi(oturum, graf_no, tur, ad, alan=""):
     """seçilen grafta düğüm arar tek sonuç varsa bağlantılarını gösterir"""
     if tur not in GRAF_TURLERI[graf_no]:
         raise ValueError("Bu graf seçilen arama türünü desteklemiyor.")
-    if not ad and not alan:
+    if not ad.strip() and not alan.strip():
         raise ValueError("Aramak için bir ad veya çalışma alanı girin.")
-    kaynak, _, alan_grafi, universite_grafi = oturum["graflar"]
-    graf = oturum["graflar"][graf_no]
-    alan_dugumu = None
-    if alan:
-        alan_dugumu = dugumu_bul(alan_grafi, "alan", alan)
-    aranan = ad_anahtari(ad, tur)
-    eslesenler = []
-    for dugum in sorted(graf.dugumler(tur), key=akademisyen_alan.dugum_adi):
-        isim = akademisyen_alan.dugum_adi(dugum)
-        if aranan not in ad_anahtari(isim, tur):
-            continue
-        if alan_dugumu is not None:
-            if tur == "akademisyen" and ("alan", alan_dugumu) not in kaynak.komsular(("akademisyen", isim)):
-                continue
-            if tur == "universite" and ("alan", alan_dugumu) not in universite_grafi.komsular(("universite", isim)):
-                continue
-            if tur == "alan" and isim != alan_dugumu:
-                continue
-        eslesenler.append(dugum)
-
+    graf=oturum["graflar"][graf_no]
+    if alan.strip():
+        alan=dugumu_bul(oturum["graflar"][2],"alan",alan)
+    adaylar=sorted(graf.dugumler(tur),key=akademisyen_alan.dugum_adi)
+    eslesenler=kayitlari_ara(oturum,adaylar,tur,ad,alan.strip())
     if not eslesenler:
         return ["Eşleşen düğüm bulunamadı."]
-    for dugum in eslesenler:
-        if aranan == ad_anahtari(akademisyen_alan.dugum_adi(dugum), tur):
-            eslesenler = [dugum]
-            break
     if len(eslesenler) > 1:
         satirlar = [f"{len(eslesenler)} sonuç · İlişkileri görmek için tam adı arayın."]
         for dugum in eslesenler:

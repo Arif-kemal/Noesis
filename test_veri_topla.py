@@ -355,10 +355,13 @@ class VeriYonetimiTesti(unittest.TestCase):
 
     def test_menu_13_ve_ana_menuye_donus(self):
         for cikis in ("4","0"):
-            with self.subTest(cikis=cikis),patch("builtins.input",side_effect=["13",cikis,"4","12"]):
+            with self.subTest(cikis=cikis),patch("builtins.input",side_effect=["12","0","13",cikis,"4","0"]):
                 with redirect_stdout(io.StringIO()) as cikti:
                     self.assertEqual(menu.menuyu_calistir(self.csv),0)
-                self.assertIn("Akademisyen veri yönetimi",cikti.getvalue())
+                self.assertIn("1. Yeni akademisyen ekle",cikti.getvalue())
+                self.assertIn("2. Akademisyen bilgilerini kontrol et",cikti.getvalue())
+                self.assertIn("3. Yayın bilgilerini güncelle",cikti.getvalue())
+                self.assertIn("4. Ana menüye dön",cikti.getvalue())
                 self.assertIn("Bileşen sayısı",cikti.getvalue())
 
 
@@ -377,7 +380,7 @@ class TamAkisTesti(unittest.TestCase):
                     "bolum":"Computer Science","unvan":"Professor","profil_alanlari":["ML","Noesis Test Area"]}
             yazar={**YAZAR,"ad":ad,"id":"A99999999999","kurumlar":[profil["universite"]]}
             girdiler=["13","1",ad,"https://example.edu/profile",yazar["id"],"e","1","",
-                      "1","1","2",ad,"6",profil["universite"],"12"]
+                      "1","1","2",ad,"6",profil["universite"],"0"]
             with patch("veri_topla.profil_bilgilerini_cek",return_value=profil):
                 with patch("veri_topla.openalex_yazar_getir",return_value=yazar):
                     with patch("veri_topla.yayin_sayilarini_getir",return_value=SAYILAR):

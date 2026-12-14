@@ -132,6 +132,27 @@ class _AlanHiyerarsisi:
                 return uzaklik
         return None
 
+    def en_kisa_yol(self,baslangic,hedef):
+        """Üst alandan alt alana giden en kısa yolu alan adlarıyla döndürür."""
+        kaynak=_alan_anahtari(baslangic)
+        hedef=_alan_anahtari(hedef)
+        if kaynak not in self._alt or hedef not in self._alt:
+            return ()
+        #hedefe kalan kenar sayısını bulmak için grafı ters yönde geziyoruz
+        uzakliklar={}
+        for alan,uzaklik in _bfs(self._ust,hedef):
+            uzakliklar[alan]=uzaklik
+            if alan==kaynak:
+                break
+        if kaynak not in uzakliklar:
+            return ()
+        yol=[self._adlar[kaynak]]
+        while kaynak!=hedef:
+            kalan=uzakliklar[kaynak]-1
+            kaynak=next(alan for alan in self._alt[kaynak] if uzakliklar.get(alan)==kalan)
+            yol.append(self._adlar[kaynak])
+        return tuple(yol)
+
     def dongu_var_mi(self):
         return len(self._sira)!=len(self._adlar)
 
@@ -143,7 +164,7 @@ class _AlanHiyerarsisi:
                 derinlik[cocuk]=max(derinlik[cocuk],derinlik[ebeveyn]+1)
         return max(derinlik.values(),default=0)
 
-def hiyerarsi_kur(iliski,alanlar=None):
+def hiyerarsi_kur(iliski,alanlar=None,*,ek_alanlar=()):
     """Komşuluk sözlüğünden graf kurar. Verilen envanter ilişkisi olmayan alanları da ekler."""
     if not isinstance(iliski,dict):
         raise ValueError("Alan hiyerarşisi, üst alanları alt alan listelerine bağlayan bir nesne olmalı.")
@@ -169,7 +190,10 @@ def hiyerarsi_kur(iliski,alanlar=None):
             komsular.add(alt_anahtar)
         alt_komsular[ust_anahtar]=komsular
     if alanlar is None:
-        ozgun_yazimlar=dosya_yazimlari
+        ozgun_yazimlar=dosya_yazimlari.copy()
+    #oturumdaki ek alanları kayıtlı ilişkileri değiştirmeden envantere katıyoruz
+    for alan in ek_alanlar:
+        ozgun_yazimlar.setdefault(_alan_anahtari(alan),alan)
     for anahtar,alan in dosya_yazimlari.items():
         if anahtar not in ozgun_yazimlar and not alt_komsular.get(anahtar):
             raise ValueError(f"Envanterde olmayan {alan!r} alanı yapısal üst alan olarak en az bir alt alana sahip olmalı.")
@@ -177,7 +201,7 @@ def hiyerarsi_kur(iliski,alanlar=None):
     adlar={anahtar:alan_etiketini_duzenle(alan)[1] for anahtar,alan in (dosya_yazimlari|ozgun_yazimlar).items()}
     return _AlanHiyerarsisi(adlar,alt_komsular,ozgun_yazimlar.keys())
 
-def hiyerarsi_oku(dosya_yolu=_HIYERARSI_DOSYASI,*,alanlar=None):
+def hiyerarsi_oku(dosya_yolu=_HIYERARSI_DOSYASI,*,alanlar=None,ek_alanlar=()):
     """UTF-8 hiyerarşi dosyasını okur ve varsayılan olarak Noesis alan envanterini kullanır."""
     try:
         with Path(dosya_yolu).open(encoding="utf-8-sig") as dosya:
@@ -188,4 +212,6 @@ def hiyerarsi_oku(dosya_yolu=_HIYERARSI_DOSYASI,*,alanlar=None):
         raise ValueError("Hiyerarşi dosyası UTF-8 kodlamasında okunamadı.") from hata
     except RecursionError as hata:
         raise ValueError("Hiyerarşi dosyasında aşırı iç içe JSON yapısı var.") from hata
-    return hiyerarsi_kur(iliski,alan_envanteri() if alanlar is None else alanlar)
+    if alanlar is None:
+        alanlar=alan_envanteri()
+    return hiyerarsi_kur(iliski,alanlar,ek_alanlar=ek_alanlar)

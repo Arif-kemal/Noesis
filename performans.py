@@ -84,13 +84,10 @@ def performans_olc(akademisyen_alan_grafi, tekrar=7):
     }
 
 
-def ana():
-    from pathlib import Path
+def performans_karsilastirmasini_yaz(graf):
     from platform import platform, python_version
-    from akademisyen_alan import grafi_kur
     from graph import Graph
 
-    graf = grafi_kur(Path(__file__).with_name("akademisyenler.json"), tur_anahtarlari=True)
     hocalar = sorted(graf.dugumler("akademisyen"))
     senaryolar = {}
     for ad, n in (("Küçük", 25), ("Orta", 100)):
@@ -113,17 +110,28 @@ def ana():
             yogun.kenar_ekle(hoca, alan)
     senaryolar["Yoğun"] = yogun
 
-    print(f"Python {python_version()} | {platform()} | 1 ısınma, 7 tekrar")
-    print("Veri | Kişi | Tüm çift | Aday | İndeks ziyareti | Brute ms | İndeks ms | Katsayı | Azalma %")
-    for ad, kaynak in senaryolar.items():
-        sonuc = performans_olc(kaynak)
-        print(
-            f"{ad} | {sonuc['akademisyen_sayisi']} | {sonuc['tum_ciftler']} | "
-            f"{sonuc['ortak_alanli_ciftler']} | {sonuc['indeks_cift_ziyaretleri']} | "
-            f"{sonuc['brute_force_saniye'] * 1000:.3f} | "
-            f"{sonuc['inverted_index_saniye'] * 1000:.3f} | "
-            f"{sonuc['hizlanma']:.2f} | {sonuc['sure_azalmasi_yuzde']:.2f}"
-        )
+    print(f"Python {python_version()} · {platform()}")
+    print("Tam tarama (Brute Force) ve ters indeks (Inverted Index)")
+    print("Süreler milisaniye cinsinden medyandır (1 ısınma, 7 tekrar).")
+    print("Veri   | Kişi | Tüm çift | Ortak alanlı | İndeks ziyareti | Tam tarama | Ters indeks | Katsayı | Azalma %")
+    for ad,kaynak in senaryolar.items():
+        sonuc=performans_olc(kaynak)
+        hizlanma,azalma=sonuc["hizlanma"],sonuc["sure_azalmasi_yuzde"]
+        hiz_metni=f"{hizlanma:.2f}" if hizlanma is not None else "—"
+        azalma_metni=f"{azalma:.2f}" if azalma is not None else "—"
+        print(f"{ad:<6} | {sonuc['akademisyen_sayisi']:>4} | {sonuc['tum_ciftler']:>8} | "
+              f"{sonuc['ortak_alanli_ciftler']:>12} | {sonuc['indeks_cift_ziyaretleri']:>15} | "
+              f"{sonuc['brute_force_saniye']*1000:>10.3f} | {sonuc['inverted_index_saniye']*1000:>11.3f} | "
+              f"{hiz_metni:>7} | {azalma_metni:>8}")
+    print("İki yöntem de aynı benzerlik sonuçlarını üretti.")
+
+
+def ana():
+    from pathlib import Path
+    from akademisyen_alan import grafi_kur
+
+    graf=grafi_kur(Path(__file__).with_name("akademisyenler.json"),tur_anahtarlari=True)
+    performans_karsilastirmasini_yaz(graf)
 
 
 if __name__ == "__main__":

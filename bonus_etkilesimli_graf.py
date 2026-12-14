@@ -16,11 +16,12 @@ Gerekli kütüphaneler (bir kez kurulur):  py -m pip install pyvis networkx
 """
 
 import os
+from html import escape
 
 import networkx as nx
 from pyvis.network import Network
 
-from akademisyen_alan import grafi_kur
+from akademisyen_alan import dugum_adi, grafi_kur
 from veri import veri_oku
 
 
@@ -58,34 +59,29 @@ def etkilesimli_ciz(graf, dosya_adi, ek_bilgiler=None, etiket_esigi=8):
             sira = len(tur_renkleri) % len(RENKLER)
             tur_renkleri[tur] = RENKLER[sira]
 
-    # 3) Düğümleri ekle
-    for dugum in graf.dugumler():
-        tur = graf.tur(dugum)
-        derece = graf.derece(dugum)
+    #aynı adı taşıyan farklı türdeki düğümleri ayırmak için kimlikleri numaralandırıyoruz
+    kimlikler={dugum:i for i,dugum in enumerate(graf.dugumler())}
+    for dugum,kimlik in kimlikler.items():
+        tur=graf.tur(dugum)
+        derece=graf.derece(dugum)
+        ad=str(dugum_adi(dugum))
+        bilgi=f"{ad}\nTür: {tur}\nDerece: {derece}"
+        ayrinti=ek_bilgiler.get(dugum)
+        if ayrinti is None and tur=="akademisyen":
+            ayrinti=ek_bilgiler.get(ad)
+        if ayrinti:
+            bilgi+="\n"+ayrinti
+        etiket=ad if derece>=etiket_esigi else " "
+        x=konumlar[dugum][0]*BUYUTME
+        y=konumlar[dugum][1]*BUYUTME
+        net.add_node(kimlik,label=etiket,title=escape(bilgi).replace("\n","<br>"),
+                     color=tur_renkleri[tur],size=5+derece,x=x,y=y,physics=False)
 
-        # Fareyle üstüne gelince çıkacak bilgi kutusu
-        bilgi = f"{dugum}\nTür: {tur}\nDerece: {derece}"
-        if dugum in ek_bilgiler:
-            bilgi = bilgi + "\n" + ek_bilgiler[dugum]
-
-        # Büyük düğümlerin adı hep görünsün, küçüklerin adı gizli kalsın
-        if derece >= etiket_esigi:
-            etiket = str(dugum)
+    for a,b,agirlik in graf.kenarlar():
+        if agirlik==1:
+            net.add_edge(kimlikler[a],kimlikler[b],color="#cccccc")
         else:
-            etiket = " "
-
-        x = konumlar[dugum][0] * BUYUTME
-        y = konumlar[dugum][1] * BUYUTME
-        net.add_node(str(dugum), label=etiket, title=bilgi,
-                     color=tur_renkleri[tur], size=5 + derece,
-                     x=x, y=y, physics=False)   # physics=False: yerinde dursun
-
-    # 4) Kenarları ekle (soluk gri). Ağırlıklı graflarda ağırlık arttıkça çizgi kalınlaşır.
-    for a, b, agirlik in graf.kenarlar():
-        if agirlik == 1:
-            net.add_edge(str(a), str(b), color="#cccccc")
-        else:
-            net.add_edge(str(a), str(b), width=agirlik, color="#cccccc",
+            net.add_edge(kimlikler[a],kimlikler[b],width=agirlik,color="#cccccc",
                          title=f"Ağırlık: {agirlik}")
     net.toggle_physics(False)                 # yerleşim hazır, fizik hesabına gerek yok
 
@@ -105,16 +101,16 @@ def etkilesimli_ciz(graf, dosya_adi, ek_bilgiler=None, etiket_esigi=8):
 def hoca_bilgileri(dosya_adi):
     """Akademisyen–Alan grafı için bilgi kutusuna eklenecek hoca bilgileri:
     unvan, üniversite ve bölüm."""
-    veri = veri_oku(dosya_adi)
+    return veriden_hoca_bilgileri(veri_oku(dosya_adi))
 
-    bilgiler = {}
-    for hoca_adi in veri:
-        kayit = veri[hoca_adi]
-        unvan = kayit["unvan"] or "-"
-        universite = kayit["universite"] or "-"
-        bolum = kayit["bolum"] or "-"
-        bilgiler[hoca_adi] = f"Unvan: {unvan}\nÜniversite: {universite}\nBölüm: {bolum}"
 
+def veriden_hoca_bilgileri(veri):
+    bilgiler={}
+    for hoca_adi,kayit in veri.items():
+        unvan=kayit["unvan"] or "-"
+        universite=kayit["universite"] or "-"
+        bolum=kayit["bolum"] or "-"
+        bilgiler[hoca_adi]=f"Unvan: {unvan}\nÜniversite: {universite}\nBölüm: {bolum}"
     return bilgiler
 
 
