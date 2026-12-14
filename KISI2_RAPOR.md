@@ -136,3 +136,7 @@ Bulunamayan bir isim girildiğinde sorgular `KayitBulunamadi` hatası fırlatır
 
 **Kaynaklar:** Python belgeleri (`collections.deque`, `dataclasses`, `difflib`, `unicodedata`); NetworkX, Matplotlib ve pyvis belgeleri; proje şartnamesi ve ekip görev dağılımı belgesi.
 
+## Yapay Zekâ Kullanım Beyanı
+
+Projenin geliştirilmesi sırasında graf yapısının oluşturulması, Akademisyen–Alan grafının modellenmesi ve BFS tabanlı sorguların geliştirilmesi gibi konularda yapay zekâ desteğinden yararlanılmıştır. Ayrıca Graph ve OOP sınıflarının düzenlenmesi, kod hatalarının giderilmesi, ekip çalışmalarının entegrasyonu ve test süreçlerinde Claude kullanılmıştır. Kodların anlaşılması, düzenlenmesi ve sonuçların doğrulanması aşamalarında da yapay zekâdan destek alınmıştır.
+
