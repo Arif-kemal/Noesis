@@ -7,12 +7,12 @@ from functools import partial
 from tkinter import ttk
 
 from akademisyen_alan import dugum_adi
-from arayuz_arama import TUM_ALANLAR, alan_filtresini_bul, kart_metni, kayitlari_ara, liste_kur, panel_kur
+from arayuz_arama import TUM_ALANLAR, alan_filtresini_bul, kart_metni, liste_kur, panel_kur
 from arayuz_duzeni import ARKA_PLAN, HATA, IKINCIL, KART, VURGU, etiket, kart_simgesi
 from arayuz_graf_cizim import alt_graf_penceresi_ac
 from arayuz_sorgu import onerili_girdi
 from arayuz_tablo import jaccard_bilgisi, satira_sigdir, sonuc_tablosu
-from entegrasyon import GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, ad_anahtari, dugumu_bul
+from entegrasyon import GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul, kayitlari_ara
 
 
 GRAF_BILGILERI = (
@@ -162,11 +162,6 @@ def graf_ekranini_kur(sayfa, oturum, sayfanin_ustune_git):
                 raise ValueError("Bir düğüm adı yazın veya çalışma alanı filtresi seçin.")
             adlar = sorted(dugum_adi(dugum) for dugum in graf.dugumler(tur))
             eslesenler = kayitlari_ara(oturum, adlar, tur, aranan, alan)
-            anahtar = ad_anahtari(aranan, tur)
-            for ad in eslesenler:
-                if ad_anahtari(ad, tur) == anahtar:
-                    baglantilari_goster(dugumu_bul(graf, tur, ad))
-                    return
             if len(eslesenler) == 1:
                 baglantilari_goster(dugumu_bul(graf, tur, eslesenler[0]))
             elif eslesenler:

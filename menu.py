@@ -9,14 +9,18 @@ from pathlib import Path
 
 from danisman import danisman_oner
 from entegrasyon import (
-    GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, dugumu_bul, ekip_sorgusu,
+    GRAF_ADLARI, GRAF_TURLERI, TUR_ADLARI, adi_coz, danisman_alanlarini_coz, dugumu_bul, ekip_sorgusu,
     eksik_veri_raporu, oturumu_yukle,
 )
 from gelismis_danisman import gelismis_danisman_oner
+from hiyerarsi import hiyerarsi_oku
+from performans import performans_karsilastirmasini_yaz
+from topluluk import topluluklari_bul
 from universite_alan import sorgu_6, sorgu_7, sorgu_9
 
 
 VARSAYILAN_VERI = Path(__file__).with_name("akademisyenler.json")
+CIKTI_KLASORU=Path(__file__).with_name("ciktilar")
 MENU = """
 Noesis
 1. Akademisyen ve çalışma alanı listelemeleri
@@ -30,8 +34,17 @@ Noesis
 9. Nadir çalışma alanları
 10. Danışman önerisi
 11. Alt graf çizimi
-12. Çıkış (0 da kullanılabilir)
+12. Ek özellikler
 13. Akademisyen veri yönetimi
+0. Çıkış
+"""
+EK_MENU="""
+Ek özellikler
+1. Performans karşılaştırması
+2. Topluluk tespiti
+3. Etkileşimli graf görselleştirme
+4. Araştırma alanı hiyerarşisi
+0. Ana menüye dön
 """
 
 
@@ -39,10 +52,11 @@ def universitelerin_alanlarini_yaz(graf):
     sonuclar = sorgu_6(graf)
     ad = input("Üniversite adı (tümü için Enter): ").strip()
     if ad:
-        if ad not in sonuclar:
-            print(f"Üniversite bulunamadı: {ad}")
+        try:
+            universiteler=[adi_coz(ad,sonuclar,"universite")]
+        except ValueError as hata:
+            print(hata)
             return
-        universiteler = [ad]
     else:
         universiteler = list(sonuclar)
 
@@ -81,8 +95,8 @@ def nadir_alanlari_yaz(graf):
         print(f"{alan} · {sayi} üniversite · {', '.join(universiteler)}")
 
 
-def danisman_onerilerini_yaz(akademisyenler):
-    print("1. Klasik danışman önerisi\n2. Gelişmiş danışman önerisi\n0. Geri dön")
+def danisman_onerilerini_yaz(oturum):
+    print("1. Klasik danışman önerisi\n2. Gelişmiş danışman önerisi\n0. Ana menüye dön")
     yontem = input("Seçiminiz: ").strip()
     if yontem == "0":
         return
@@ -90,11 +104,17 @@ def danisman_onerilerini_yaz(akademisyenler):
         print("Geçersiz seçim. 1, 2 veya 0 girin.")
         return
     gelismis = yontem == "2"
-    alanlar = input("İlgi alanları (virgülle ayırın): ").split(",")
+    metin=input("İlgi alanları (virgülle ayırın): ")
     universite = input("Üniversite adı (tümü için Enter): ")
     try:
-        oner = gelismis_danisman_oner if gelismis else danisman_oner
-        sonuclar = oner(akademisyenler, alanlar, universite)
+        adaylar=oturum["graflar"][2].dugumler("alan")
+        if gelismis:
+            hiyerarsi=hiyerarsi_oku(ek_alanlar=adaylar)
+            alanlar=danisman_alanlarini_coz(metin,hiyerarsi.alanlar())
+            sonuclar=gelismis_danisman_oner(oturum["veri"],alanlar,universite,hiyerarsi=hiyerarsi)
+        else:
+            alanlar=danisman_alanlarini_coz(metin,adaylar)
+            sonuclar=danisman_oner(oturum["veri"],alanlar,universite)
     except (OSError, ValueError) as hata:
         print(hata)
         return
@@ -207,6 +227,75 @@ def alt_graf_menusu(graflar):
         print("Geçersiz çizim biçimi.")
 
 
+def topluluklari_yaz(oturum):
+    sonuclar=topluluklari_bul(oturum["graflar"][1],oturum["veri"])
+    print(f"Topluluk sayısı: {len(sonuclar)}")
+    gosterilenler=gosterilecek_sonuclar(sonuclar) if len(sonuclar)>10 else sonuclar
+    for i,topluluk in enumerate(gosterilenler,start=1):
+        uyeler=topluluk["uyeler"]
+        ornekler=", ".join(uyeler[:3])
+        print(f"{i}. topluluk · {len(uyeler)} akademisyen · {ornekler}")
+
+
+def etkilesimli_grafi_kaydet(oturum):
+    from bonus_etkilesimli_graf import etkilesimli_ciz, veriden_hoca_bilgileri
+
+    graf_no=listeden_sec(GRAF_ADLARI,"Graf: ")
+    adlar=("akademisyen_alan","akademisyen_benzerlik","alan_alan","universite_alan")
+    yol=CIKTI_KLASORU/f"{adlar[graf_no]}_etkilesimli.html"
+    bilgiler=veriden_hoca_bilgileri(oturum["veri"]) if graf_no in (0,1) else None
+    etkilesimli_ciz(oturum["graflar"][graf_no],yol,bilgiler)
+    print(f"Etkileşimli graf kaydedildi: {yol.resolve()}")
+
+
+def hiyerarsiyi_yaz(hiyerarsi):
+    alanlar=hiyerarsi.alanlar()
+    alan=adi_coz(input("Araştırma alanı: "),alanlar,"alan")
+    print(alan)
+    for baslik,sonuc in (
+        ("Doğrudan üst alanlar",hiyerarsi.ust_alanlar(alan)),
+        ("Doğrudan alt alanlar",hiyerarsi.alt_alanlar(alan)),
+        ("Tüm üst alanlar",hiyerarsi.tum_ust_alanlar(alan)),
+        ("Tüm alt alanlar",hiyerarsi.tum_alt_alanlar(alan)),
+    ):
+        print(f"{baslik}: {', '.join(sonuc) or 'Yok'}")
+    hedef=input("Yönlü yol için hedef alan (dönmek için Enter): ").strip()
+    if hedef:
+        hedef=adi_coz(hedef,alanlar,"alan")
+        yol=hiyerarsi.en_kisa_yol(alan,hedef)
+        if yol:
+            print(f"En kısa yönlü yol ({len(yol)-1} kenar): {' → '.join(yol)}")
+        else:
+            print(f"{alan} → {hedef} yönünde yol bulunamadı.")
+
+
+def ek_ozellikler_menusu(oturum):
+    hiyerarsi=None
+    while True:
+        print(EK_MENU)
+        secim=input("Seçiminiz: ").strip()
+        try:
+            if secim=="0":
+                return
+            if secim=="1":
+                performans_karsilastirmasini_yaz(oturum["graflar"][0])
+            elif secim=="2":
+                topluluklari_yaz(oturum)
+            elif secim=="3":
+                etkilesimli_grafi_kaydet(oturum)
+            elif secim=="4":
+                if hiyerarsi is None:
+                    hiyerarsi=hiyerarsi_oku(ek_alanlar=oturum["graflar"][2].dugumler("alan"))
+                hiyerarsiyi_yaz(hiyerarsi)
+            else:
+                print("Geçersiz seçim. 1–4 arasında bir seçenek veya 0 girin.")
+        except ImportError as hata:
+            print(f"Bu özellik için gerekli bir Python paketi yüklenemedi ({hata}). "
+                  "Bağımlılıkları requirements.txt dosyasından kurun.")
+        except (OSError,ValueError,RuntimeError,AssertionError) as hata:
+            print(hata)
+
+
 def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
     """veriyi bir kere yükler ve çıkış seçilene kadar menüyü çalıştırır"""
     try:
@@ -227,7 +316,7 @@ def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
         while True:
             print(MENU)
             secim = input("Seçiminiz: ").strip()
-            if secim in ("0", "12"):
+            if secim=="0":
                 break
             elif secim == "6":
                 universitelerin_alanlarini_yaz(graf)
@@ -236,7 +325,9 @@ def menuyu_calistir(dosya_yolu=VARSAYILAN_VERI):
             elif secim == "9":
                 nadir_alanlari_yaz(graf)
             elif secim == "10":
-                danisman_onerilerini_yaz(oturum["veri"])
+                danisman_onerilerini_yaz(oturum)
+            elif secim=="12":
+                ek_ozellikler_menusu(oturum)
             elif secim == "13":
                 if oturum["veri_raporu"].reddedilen_kayit:
                     print("Veri yönetimi kapalı. Önce dosyadaki hatalı kayıtları düzeltip menüyü yeniden başlatın.")

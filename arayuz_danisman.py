@@ -6,7 +6,6 @@ import tkinter as tk
 from functools import partial
 from tkinter import ttk
 
-from akademisyen_alan import karsilastirma_anahtari
 from arayuz_arama import alan_cubugu, alan_filtresini_bul, ayir, kart_metni, panel_kur
 from arayuz_duzeni import HATA, IKINCIL, KART, SECILI, VURGU, etiket
 from arayuz_sorgu import onerili_girdi
@@ -127,8 +126,9 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
     def yazilan_alani_ekle():
         try:
             alan = alan_filtresini_bul(alanlar, alan_girisi.get().strip())
-        except ValueError:
-            alan = ""
+        except ValueError as hata:
+            mesaj_yaz(f"Çalışma alanı bulunamadı veya seçim belirsiz.\n{hata}")
+            return False
         if alan:
             return alani_ekle(alan)
         mesaj_yaz("Çalışma alanı bulunamadı. Önerilerden bir alan seçin.")
@@ -203,8 +203,7 @@ def danisman_ekranini_kur(sayfa, oturum, grafi_ac):
     _, universite_girisi, universiteleri_ayarla, universite_onerilerini_gizle = onerili_girdi(
         universite_formu, "danisman_universite", onerileri_goster, degisince=girdi_degisti,
     )
-    universiteleri_ayarla("Üniversite tercihi · İsteğe bağlı", universiteler, "universite",
-                         anahtar_islevi=karsilastirma_anahtari)
+    universiteleri_ayarla("Üniversite tercihi · İsteğe bağlı",universiteler,"universite")
     kart_metni(govde, "Üniversite boş bırakılırsa tüm üniversiteler değerlendirilir.", IKINCIL, 10)
     etiketler.bind("<Configure>", etiketleri_yerlestir)
     etiketleri_yenile()

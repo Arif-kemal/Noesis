@@ -1,8 +1,20 @@
 .env
 .env.*
+.directory
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
 .venv/
 venv/
 
+/ciktilar/
+/alt_graf.png
+*.tmp
+*.bak
+*~
+.aws/
+credentials.json
+*.key
+*.pem
 .noesis-veri-*/

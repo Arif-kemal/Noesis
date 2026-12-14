@@ -174,7 +174,7 @@ class GelismisDanismanArayuzTesti(unittest.TestCase):
         with patch("builtins.input",side_effect=girdiler),redirect_stdout(cikti):
             self.assertEqual(menu.menuyu_calistir(yol),0)
         metin=cikti.getvalue()
-        self.assertIn("0. Geri dön",metin)
+        self.assertIn("0. Ana menüye dön",metin)
         self.assertEqual(metin.count("Eşleşen danışman bulunamadı."),1)
         self.assertIn(f"Ada · {BTU} · puan ",metin)
         self.assertIn("/100 · eşleşen alanlar: Deep Learning",metin)
